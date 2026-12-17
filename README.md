@@ -11,6 +11,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/04-dominio-dados-integracoes.md
 - docs/05-loja-e-agendamento.md
 - docs/06-decisoes-roadmap.md
+- docs/07-ux-ui-painel-administrativo.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
