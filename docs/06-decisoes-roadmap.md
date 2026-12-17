@@ -10,6 +10,10 @@
 - Segurança e privacidade desde o início.
 - Loja pública, área do cliente e painel administrativo.
 - Home personalizável pelo painel.
+- Painel administrativo modular por áreas funcionais, com módulos separados para clientes, fornecedores, configurações da plataforma e configurações da loja virtual.
+- Configurações da loja virtual incluem home, seções, banners, campanhas e aparência.
+- UX administrativa moderna e intuitiva, baseada em shadcn/ui com customizações pontuais.
+- Componentes e padrões reutilizáveis para reduzir duplicação e manter consistência, sem abstrações artificiais.
 - Cliente pode comprar peças avulsas e agendar assistência.
 - Pagamento online Pix/cartão é requisito.
 - Agendamento configurável por serviço: automático, manual ou híbrido.
@@ -21,6 +25,8 @@
 - Cancelamento, troca, devolução e reembolso.
 - Provedor de notificações.
 - Perfis e permissões administrativas.
+- Mapa de navegação, arquitetura de informação e permissões por módulo/ação do painel.
+- Direção visual, tokens e padrões do design system.
 - Regras de cadastro de clientes e veículos.
 - Política de privacidade, termos e retenção.
 - Identidade visual e conteúdo inicial.
@@ -34,7 +40,7 @@
 Confirmar Supabase saudável; inspecionar CRM; definir isolamento; revisar Vercel/repositório; criar aplicação; configurar ambientes, lint, typecheck e testes.
 
 ### Fase 1 — Identidade e administração
-Autenticação, autorização, perfis, painel e auditoria.
+Autenticação, autorização, perfis, shell do painel, navegação modular, design system reutilizável, permissões por módulo/ação e auditoria.
 
 ### Fase 2 — Catálogo e estoque
 Produtos, categorias, especificações, compatibilidade, fornecedores, cotações e movimentações.
