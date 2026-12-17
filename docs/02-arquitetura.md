@@ -81,3 +81,13 @@ Testes unitários de domínio, testes de aplicação, integração de repositór
 - Usar operações atômicas quando pedido, pagamento e estoque precisarem permanecer consistentes.
 - Projetar idempotência para webhooks e operações repetíveis.
 - Não criar microserviços sem motivação comprovada.
+
+
+## Domínios de comércio, frete e pagamento
+Separar responsabilidades em módulos: `pricing` (preço vigente, promoções e composição de valores); `shipping` (cotação, regras, seleção e rastreio de entrega); `carriers` (cadastro e configuração das transportadoras e serviços); `checkout` (orquestração da compra e cálculo do total); e `payments` (meios, tentativas, parcelamento oferecido pelo provedor, confirmação e estorno). Cada integração externa será acessada por uma porta/interface e implementada por adapter. Exemplos: `ShippingRateProvider`/`ShippingProvider`, `CarrierServiceAdapter` e `PaymentGateway`. Os casos de uso não dependerão de SDKs específicos.
+
+O módulo de transportadoras manterá cadastro administrativo de parceiros, serviços habilitados, identificadores externos, modalidades, regiões atendidas, regras de despacho, credenciais protegidas e status de integração. Credenciais nunca serão exibidas novamente em texto puro nem armazenadas no frontend. A disponibilidade do cadastro não implica integração automática: cada transportadora exige adapter/API ou operação manual suportada.
+
+O cálculo de frete receberá CEP de origem/destino, dimensões e peso do pacote, valor declarado e demais dados exigidos pelo provedor. Deve retornar opções, custo, prazo estimado, validade da cotação e identificação do serviço. O sistema não deve inventar prazo/preço quando a cotação estiver indisponível. Recalcular ou validar a cotação no servidor no fechamento do pedido; registrar a cotação escolhida no pedido para preservar o histórico.
+
+O domínio de parcelamento deve distinguir condições apresentadas pelo gateway/emissor, quantidade de parcelas, valor por parcela, juros e custo efetivo. Não prometer parcelamento sem confirmação das regras do provedor e da configuração comercial. Preço, descontos, frete e total final são calculados e validados no servidor.
