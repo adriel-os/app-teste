@@ -1,0 +1,68 @@
+# 03 — Segurança da informação e privacidade
+
+## Objetivo
+Proteger dados pessoais, credenciais, pedidos, pagamentos, agenda e informações operacionais. Este documento é uma linha de base, não certificação nem garantia de imunidade; controles precisam ser implementados, testados e revisados.
+
+## Identidade e senhas
+- Usar Supabase Auth ou solução equivalente validada.
+- Nunca armazenar senha em texto puro nem criar algoritmo próprio.
+- Exigir autenticação nas áreas privadas.
+- Aplicar autorização por papel e escopo; autenticação não concede acesso irrestrito.
+- Prever recuperação de conta, revogação de sessões e expiração adequada.
+- Considerar MFA obrigatório para administradores.
+- Não usar metadados editáveis pelo usuário como fonte de autorização.
+
+## Dados e criptografia
+- TLS/HTTPS em todas as comunicações.
+- Criptografia em repouso oferecida pela infraestrutura, confirmando escopo do provedor/plano.
+- Criptografia adicional na aplicação para campos sensíveis quando a análise de risco justificar.
+- Gestão, rotação e separação de chaves por ambiente.
+- Minimização de dados, retenção definida e atendimento aos direitos aplicáveis da LGPD.
+- Não registrar dados pessoais, tokens, senhas ou segredos sem necessidade.
+
+Senhas são responsabilidade do provedor de identidade, armazenadas com hash seguro; não são criptografadas e guardadas pela aplicação.
+
+## Supabase/PostgreSQL
+- RLS em todas as tabelas expostas pela Data API.
+- Políticas específicas por operação, perfil e propriedade do registro.
+- Testes contra acesso cruzado entre contas (IDOR/BOLA).
+- Revisão de views, funções, triggers e permissões.
+- Nunca expor service_role ou secret key no navegador.
+- Chaves publishable/client-side só com RLS e grants corretamente configurados.
+- Segredos em variáveis de ambiente protegidas; nunca no GitHub.
+- Privilégio mínimo e backups com restauração testada.
+
+## Aplicação e APIs
+- Validar dados no servidor.
+- Autenticar e autorizar cada operação sensível.
+- Cookies seguros: HttpOnly, Secure e SameSite conforme o fluxo.
+- CORS restritivo, headers de segurança e CSP adequada.
+- Consultas parametrizadas/SDK seguro contra SQL injection.
+- Escapar conteúdo conforme contexto para reduzir XSS.
+- Rate limiting em login, cadastro, recuperação, busca e endpoints sensíveis.
+- Limitar payload e uploads.
+- Recalcular preço, total e disponibilidade no servidor; não confiar no navegador.
+
+## DDoS e disponibilidade
+Usar CDN, firewall/WAF e proteções antiabuso da hospedagem; rate limiting por IP/conta/rota; monitorar picos, erros e consumo; definir resposta a incidentes. Mitigação depende da infraestrutura e do plano contratado: não prometer proteção absoluta.
+
+## Pagamentos
+Usar gateway; não armazenar número completo do cartão ou CVV. Preferir checkout hospedado/tokenização. Validar assinatura dos webhooks, processar de forma idempotente e validar pedido, valor e moeda. Nunca confirmar pagamento apenas pelo retorno do navegador.
+
+## Auditoria e cadeia de suprimentos
+Auditar alterações de preço, estoque, permissões, cancelamentos, reembolsos e agenda. Restringir logs e evitar segredos. Atualizar dependências, revisar vulnerabilidades, fixar versões, proteger branch principal e separar ambientes.
+
+## LGPD
+Mapear dados, finalidade, base legal, compartilhamento, retenção e direitos dos titulares. Definir política de privacidade, termos e processo de incidentes antes da abertura pública.
+
+## Checklist de produção
+- [ ] RLS habilitada e testada em tabelas expostas.
+- [ ] Testes de autorização entre usuários e perfis.
+- [ ] MFA para administradores, quando suportado.
+- [ ] Segredos fora do repositório e do bundle do navegador.
+- [ ] Webhooks autenticados e idempotentes.
+- [ ] Rate limiting e proteção de borda.
+- [ ] Backup e restauração testados.
+- [ ] Logs sem segredos e com acesso restrito.
+- [ ] Privacidade e termos revisados.
+- [ ] Testes de segurança e dependências executados.
