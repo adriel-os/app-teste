@@ -90,3 +90,17 @@ Entidades candidatas: `Carrier`, `CarrierService`, `Package`, `ShippingQuote`, `
 - Definir política de validade de cotação e divergência de preço.
 - Definir fluxo manual de cotação/expedição para transportadoras sem integração.
 - Definir política de cancelamento, devolução, reembolso e logística reversa.
+
+## Origem de expedição: cadastro principal da loja no CRM
+A origem do frete será obtida automaticamente do cadastro principal da loja no CRM. Esse cadastro será a fonte de verdade para a empresa e suas unidades, permitindo registrar matriz e filiais com endereços e CEPs próprios. Não cadastrar novamente esses endereços no módulo de transportadoras e não fixar um endereço de origem no código.
+
+O fluxo será:
+1. O pedido/checkout identifica a unidade que fará a expedição.
+2. O sistema consulta o cadastro central do CRM para obter endereço e CEP da unidade.
+3. Valida que a unidade está ativa e habilitada para expedição.
+4. Envia origem, destino e dados do pacote ao adapter do serviço de frete.
+5. Registra a unidade e um snapshot do endereço de origem junto à cotação e ao pedido.
+
+A unidade expedidora poderá ser escolhida por regra operacional ou pela equipe. A regra exata ainda não foi decidida. Opções a avaliar: matriz como padrão, filial que possui o estoque disponível, unidade selecionada manualmente ou regra combinada. O cálculo deve usar a unidade real que vai despachar o pacote, não necessariamente a matriz.
+
+A arquitetura terá uma porta para consultar unidades/locais de expedição no CRM, por exemplo `FulfillmentLocationProvider`. O adapter fará a leitura do cadastro existente sem acoplar o domínio de frete ao esquema específico do CRM. Antes de qualquer alteração no banco, inspecionar tabelas e relacionamentos existentes e propor reaproveitamento/isolamento, preservando os dados atuais.
