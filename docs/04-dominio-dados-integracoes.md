@@ -63,3 +63,11 @@ Portas previstas: `ShippingRateProvider` para cotação; `ShippingLabelProvider`
 A cotação deve ser tratada como dado temporal: registrar valor, prazo informado, serviço, origem/destino e validade no momento da compra. O total final é calculado no servidor e deve incluir itens, descontos, frete e encargos aplicáveis. O cliente confirma o pedido somente após visualizar o resumo. Alterações posteriores precisam de política explícita e trilha de auditoria.
 
 O cadastro de transportadoras no painel pode contemplar transportadora, serviços/modalidades, regiões, parâmetros operacionais e integração. Segredos de API ficam em armazenamento seguro no servidor, com acesso restrito e rotação; não em tabelas públicas nem no navegador. Se não houver API disponível, permitir fluxo manual claramente identificado, sem simular cotação automática.
+
+
+## Empresa, matriz, filiais e origem de expedição
+O cadastro principal da loja/empresa no CRM é a fonte oficial dos dados da operação. Deve contemplar a matriz e permitir cadastrar múltiplas filiais/unidades. Conceitos de domínio: `Store` ou `Company`, `StoreUnit` (matriz/filial), `StoreAddress` e `FulfillmentLocation` (unidade habilitada para expedir pedidos). Uma unidade poderá estar cadastrada sem necessariamente estar habilitada para expedição.
+
+O cálculo de frete não usará CEP/endereço hardcoded nem endereço informado livremente no frontend como origem. O caso de uso identifica a unidade de expedição do pedido, consulta seu endereço ativo no cadastro central do CRM e envia os dados necessários ao `ShippingRateProvider`. Deve validar que a unidade está ativa e habilitada para expedição. Para auditoria, gravar no pedido e na cotação um snapshot do endereço de origem, CEP, unidade, transportadora/serviço, valor, prazo e validade informados naquele momento.
+
+A integração deverá consumir o cadastro por uma interface (por exemplo, `StoreUnitRepository` ou `FulfillmentLocationProvider`), mantendo o módulo de frete desacoplado do formato interno do CRM. Não duplicar cadastro de matriz/filiais no módulo de transportadoras. Antes de criar ou alterar tabelas, inspecionar o CRM existente e preservar seus dados; avaliar reutilização das entidades atuais ou extensão isolada após aprovação.
