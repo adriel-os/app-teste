@@ -15,13 +15,19 @@
 - UX administrativa moderna e intuitiva, baseada em shadcn/ui com customizações pontuais.
 - Componentes e padrões reutilizáveis para reduzir duplicação e manter consistência, sem abstrações artificiais.
 - Cliente pode comprar peças avulsas e agendar assistência.
+- Produto da vitrine abre página de detalhes com preço, especificações, disponibilidade, entrega/frete e meios de pagamento.
+- Frete, transportadoras, composição de preços/parcelamento, checkout e pagamentos terão domínios separados e adapters para provedores externos.
+- O painel terá cadastro e configuração de transportadoras e seus serviços; integrações serão habilitadas por adapter/API ou fluxo manual claramente identificado.
+- Checkout apresentará itens, descontos, frete e total final; valores e cotação serão validados no servidor e registrados no pedido.
 - Pagamento online Pix/cartão é requisito.
 - Agendamento configurável por serviço: automático, manual ou híbrido.
 - Escopo: peças, acessórios e assistência para patinetes, bicicletas elétricas e scooters; sem venda de veículos novos, aluguel, bicicletas convencionais ou abertura de células de bateria.
 
 ## Pendências
 - Gateway de pagamento.
-- Frete/entrega e retirada.
+- Escolha de provedores/adapters de frete e transportadoras.
+- Frete/entrega e retirada: regras comerciais, embalagem, regiões, cotação, etiquetas e rastreio.
+- Regras de parcelamento e apresentação das condições do gateway.
 - Cancelamento, troca, devolução e reembolso.
 - Provedor de notificações.
 - Perfis e permissões administrativas.
