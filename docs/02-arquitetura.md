@@ -62,6 +62,15 @@ O mesmo princípio vale para pagamentos, notificações, frete, mídia e outras 
 ## Módulos
 Catálogo e especificações; clientes e identidade; veículos; estoque; fornecedores e cotações; serviços e agendamento; ordens de serviço e diagnóstico; pedidos e checkout; pagamentos e reembolsos; conteúdo da home; auditoria e notificações.
 
+## Arquitetura da interface administrativa e design system
+O painel administrativo seguirá organização modular tanto no código quanto na navegação. Cada área de negócio terá módulo próprio (clientes, fornecedores, catálogo, estoque, agenda, ordens de serviço, pedidos etc.). Configurações gerais da plataforma e configurações da loja virtual serão módulos distintos. A configuração da loja concentrará edição da home, seções, banners, campanhas e aparência.
+
+A interface utilizará shadcn/ui e Tailwind CSS como base, com primitives compartilhadas em src/components/ui/ e padrões compostos reutilizáveis em camada compartilhada. Componentes específicos de domínio permanecem dentro do módulo correspondente. Customizar componentes shadcn/ui quando houver necessidade real de usabilidade, acessibilidade ou identidade visual. Evitar duplicação e abstrações genéricas prematuras.
+
+A experiência deve priorizar hierarquia visual clara, navegação previsível, feedback de ações, estados de carregamento/vazio/erro, formulários consistentes, acessibilidade e responsividade. O visual deve ser moderno e expressivo sem sacrificar legibilidade. Reutilização não significa forçar um componente único para casos distintos: compartilhar padrões estáveis e manter variações explícitas.
+
+A separação dos módulos não exige microfrontends nem microserviços; será implementada dentro do monólito modular. Ver docs/07-ux-ui-painel-administrativo.md.
+
 ## Qualidade
 Testes unitários de domínio, testes de aplicação, integração de repositórios/adaptadores e testes ponta a ponta. Lint, typecheck e testes em CI. Fixar versões e versionar lockfile.
 
