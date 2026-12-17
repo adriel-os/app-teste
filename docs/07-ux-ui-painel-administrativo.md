@@ -16,7 +16,8 @@ Módulos previstos:
 - **Serviços e agenda:** serviços, duração, capacidade, disponibilidade e agendamentos.
 - **Oficina / ordens de serviço:** diagnóstico, orçamento, aprovação, execução, peças utilizadas e entrega.
 - **Pedidos e vendas:** pedidos, separação, entrega/retirada e status.
-- **Pagamentos:** transações, conciliação, estornos e registros.
+- **Transportadoras e frete:** cadastro de transportadoras, serviços, regiões, configurações de integração, modalidades e acompanhamento de cotações/expedições.
+- **Pagamentos:** transações, conciliação, estornos, meios habilitados e condições de parcelamento suportadas.
 - **Conteúdo:** banners, campanhas e conteúdos publicados.
 - **Configurações da loja virtual:** módulo próprio para editar a home, ordenar/ativar seções, destaques, categorias, banners, campanhas e aparência da loja pública.
 - **Configurações da plataforma:** módulo separado para parâmetros gerais, usuários, perfis, permissões, integrações, notificações e preferências operacionais.
