@@ -43,3 +43,18 @@ Disponibilidade calculada no servidor e protegida contra reservas concorrentes; 
 
 ## Integração operacional
 Pedidos e ordens de serviço compartilham estoque. Peças podem ser reservadas para pedido ou serviço; baixas e devoluções mantêm histórico. Agenda deve respeitar capacidade real da oficina.
+
+
+## Página de detalhes do produto
+Ao clicar em um produto/oferta da vitrine, abrir uma página dedicada de detalhes com imagens, nome, descrição, preço, disponibilidade, especificações técnicas, compatibilidade confirmada, condições comerciais e chamada para compra. A página deve permitir informar CEP ou selecionar endereço salvo para consultar entrega.
+
+## Frete, transportadoras e total do pedido
+O cliente consulta opções de entrega com preço e prazo estimado. A cotação considera destino e dados reais do pacote (peso e dimensões), além dos parâmetros exigidos pela transportadora. Exibir transportadora/serviço, custo e prazo; deixar claro quando a informação for estimada. O checkout mostra resumo dos produtos, descontos, frete e total final antes da confirmação. Validar a cotação novamente no servidor e registrar um snapshot no pedido. Se o provedor estiver indisponível, informar a indisponibilidade e oferecer somente alternativas efetivamente configuradas, como retirada ou cotação manual, se habilitadas.
+
+O painel terá cadastro próprio de transportadoras e serviços, com configuração de integração, modalidades e status. A existência do cadastro não garante integração: cada serviço externo exige adapter específico ou operação manual identificada.
+
+## Pagamento e parcelamento na página do produto/checkout
+Exibir meios de pagamento habilitados (Pix e cartão, conforme requisito já definido) e condições de parcelamento efetivamente retornadas pelo gateway ou configuradas e validadas para o provedor. Informar número de parcelas, valor por parcela e juros quando houver. A página de produto pode apresentar condições indicativas; o checkout confirma os valores finais. Não inventar parcelamento nem juros. Não armazenar número completo do cartão ou CVV.
+
+## Composição do valor final
+O servidor calcula e valida preço dos itens, descontos, frete e total. O navegador apenas apresenta a cotação e o resumo recebidos; nunca é fonte confiável para preço, frete, estoque ou status de pagamento.
