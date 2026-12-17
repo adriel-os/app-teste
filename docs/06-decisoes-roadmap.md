@@ -79,3 +79,14 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 4. Não executar DDL antes de inspecionar CRM e propor isolamento.
 5. Separar decisões confirmadas de hipóteses e pendências.
 6. Fazer alterações pequenas, testáveis e documentadas.
+
+
+### Nova decisão — origem logística
+- A origem do cálculo de frete será obtida do cadastro principal da loja no CRM.
+- O cadastro central deverá representar matriz e filiais/unidades, com endereço e CEP próprios.
+- A unidade que expede o pedido será usada como origem da cotação; não haverá endereço de origem fixo no código nem duplicação do cadastro no módulo de frete.
+- A cotação/pedido guardarão snapshot da unidade e endereço de origem utilizados.
+
+### Pendências relacionadas
+- Definir regra de seleção da unidade expedidora: matriz padrão, filial com estoque, proximidade/rota ou escolha operacional.
+- Confirmar quais unidades estarão habilitadas para expedição e quais modalidades cada uma poderá oferecer.
