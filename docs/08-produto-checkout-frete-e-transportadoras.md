@@ -1,0 +1,92 @@
+# 08 — Produto, checkout, frete e transportadoras
+
+## Objetivo
+Descrever a experiência de compra da loja virtual e os limites de domínio para preço, checkout, logística e pagamento, mantendo independência de provedores externos.
+
+## Jornada da vitrine ao pedido
+1. Cliente navega pela vitrine, busca ou categoria.
+2. Ao selecionar uma oferta, acessa a página de detalhes do produto.
+3. Consulta imagens, descrição, especificações, compatibilidade confirmada, preço e disponibilidade.
+4. Informa CEP ou seleciona endereço salvo para consultar entrega.
+5. O sistema apresenta opções reais de transportadora/serviço, custo e prazo estimado, quando disponíveis.
+6. O cliente escolhe a modalidade e segue ao checkout.
+7. O checkout apresenta itens, descontos, frete, meios de pagamento, parcelamento e total final.
+8. Antes de criar/capturar o pagamento, o servidor valida preço, estoque, promoção, cotação e total.
+9. O pedido guarda snapshot dos itens, valores, endereço, frete, transportadora/serviço e condições apresentadas.
+10. O pagamento é confirmado por retorno autenticado do provedor/webhook, nunca apenas pelo redirecionamento do navegador.
+
+## Página de detalhes do produto
+A página deve apresentar:
+- Galeria de imagens e informações claras do produto.
+- Preço vigente, disponibilidade e eventuais condições promocionais.
+- Descrição, especificações técnicas e compatibilidade confirmada.
+- Opções de pagamento e condições de parcelamento que possam ser efetivamente sustentadas pelo gateway/configuração.
+- Campo de CEP ou seleção de endereço para simular entrega.
+- Ação de adicionar ao carrinho e indicação de itens/variações selecionadas.
+A página pode mostrar condições de entrega e pagamento como estimativas informativas; o checkout deve validar e apresentar o valor final vigente.
+
+## Domínios e responsabilidades
+### Catálogo (`catalog`)
+Identidade e conteúdo do produto, imagens, especificações, variantes e compatibilidade. Não calcula frete nem executa pagamento.
+
+### Precificação (`pricing`)
+Preço vigente, regras de preço, promoções, descontos e composição monetária dos itens. Deve fornecer resultados ao checkout sem depender da interface.
+
+### Frete (`shipping`)
+Casos de uso de cotação, seleção da modalidade, validação de cotação e acompanhamento logístico. Não deve conhecer SDKs de transportadoras.
+
+### Transportadoras (`carriers`)
+Cadastro e administração de parceiros, serviços/modalidades, códigos externos, regiões atendidas, parâmetros e estado da integração. O cadastro administrativo é separado do adapter técnico que conversa com cada API.
+
+### Checkout (`checkout`)
+Orquestra a compra: valida carrinho, cliente/endereço, preço, descontos, estoque, cotação de frete, opções de pagamento e total. Coordena módulos por interfaces, sem absorver as regras internas de cada domínio.
+
+### Pagamentos (`payments`)
+Meios habilitados, criação de intenção/tentativa, condições de parcelamento suportadas, confirmação, conciliação e estornos. Não guarda dados completos do cartão ou CVV.
+
+## Ports e adapters
+Interfaces conceituais:
+- `ShippingRateProvider`: consultar tarifas, modalidades e prazo estimado.
+- `ShippingLabelProvider`: emitir etiqueta, quando o serviço suportar.
+- `TrackingProvider`: consultar eventos e status de rastreio.
+- `CarrierRepository`: persistir e consultar transportadoras e serviços cadastrados.
+- `PricingPolicy` ou `PriceCalculator`: obter preço e descontos válidos.
+- `InstallmentTermsProvider`: obter condições de parcelamento realmente disponíveis.
+- `PaymentGateway`: iniciar e consultar pagamentos, confirmar eventos e solicitar estornos.
+Cada provedor terá adapter próprio. A aplicação e o domínio dependem das interfaces; SDKs e detalhes HTTP ficam em infrastructure. Trocar provedor exige implementar/configurar outro adapter e validar diferenças operacionais, não é uma troca automática sem ajustes.
+
+## Cotação de frete
+Entradas típicas: CEP de origem e destino, peso, dimensões, quantidade de volumes, valor declarado e dados adicionais exigidos pelo serviço. Saída: transportadora, serviço/modalidade, custo, prazo estimado, identificador externo, validade da cotação e eventuais restrições.
+
+Regras:
+- Peso e dimensões devem vir dos dados de embalagem/produto e ser validados; não presumir medidas ausentes.
+- Não inventar tarifas, prazos, cobertura ou disponibilidade.
+- Cotação é temporal: guardar o valor e o prazo apresentados, provedor, serviço, destino e validade.
+- Validar/recalcular no servidor no momento de fechar o pedido.
+- Se a integração falhar, informar indisponibilidade e oferecer apenas alternativas configuradas, como retirada ou cotação manual.
+- Política para diferença de tarifa após a cotação precisa ser definida antes do lançamento.
+
+## Cadastro administrativo de transportadoras
+O módulo administrativo deve permitir cadastrar transportadoras e serviços, habilitar/desabilitar modalidades, definir dados operacionais, regiões/cobertura quando suportado, parâmetros de integração e ambiente de teste/produção. Deve exibir estado da conexão, última sincronização/erro e instruções operacionais sem revelar segredos.
+
+Credenciais e tokens de API ficam em armazenamento seguro no servidor, com acesso restrito, rotação e auditoria. Não enviar segredos ao browser, não incluí-los em logs e não armazená-los em tabelas acessíveis publicamente. Transportadoras sem API podem ser geridas por fluxo manual, explicitamente identificado; não apresentar isso como cálculo automático.
+
+## Parcelamento e meios de pagamento
+Pix e cartão são requisitos já definidos, mas o gateway ainda não foi escolhido. As condições de parcelamento podem depender do gateway, adquirente, bandeira, valor mínimo, número de parcelas e política comercial. Exibir número de parcelas, valor por parcela e juros somente quando confirmados pela fonte/configuração válida. Definir se há juros para o cliente, parcela mínima e quem absorve custos é pendência comercial.
+
+Não armazenar número completo do cartão, CVV ou dados de autenticação sensíveis. Preferir checkout hospedado ou tokenização do provedor. Webhooks devem ser autenticados, idempotentes e auditáveis.
+
+## Composição e integridade do total
+O total final é calculado no servidor: subtotal dos itens menos descontos aplicáveis, mais frete e demais encargos explicitamente previstos. O navegador não é fonte de verdade para preço, desconto, frete, estoque, parcelas ou estado do pagamento. A confirmação do pedido deve guardar um snapshot para auditoria e atendimento.
+
+## Dados conceituais
+Entidades candidatas: `Carrier`, `CarrierService`, `Package`, `ShippingQuote`, `Shipment`, `ShipmentEvent`, `ShippingAddressSnapshot`, `PriceRule`, `Promotion`, `InstallmentOption`, `CheckoutSession` e `OrderTotalsSnapshot`. São conceitos, não autorização para criar tabelas: primeiro inspecionar o Supabase CRM existente e obter aprovação para o isolamento/modelagem.
+
+## Pendências antes da implementação
+- Escolher provedor(es) de frete e verificar cobertura/API/contrato.
+- Definir origem de expedição, política de embalagem e dimensões/pesos dos produtos.
+- Definir entrega, retirada, frete grátis, regiões e regras de cobrança.
+- Escolher gateway e confirmar parcelamento, juros, taxas e limites.
+- Definir política de validade de cotação e divergência de preço.
+- Definir fluxo manual de cotação/expedição para transportadoras sem integração.
+- Definir política de cancelamento, devolução, reembolso e logística reversa.
