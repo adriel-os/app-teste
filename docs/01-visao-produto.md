@@ -1,0 +1,39 @@
+# 01 — Visão do produto e regras de negócio
+
+## Objetivo
+Construir uma plataforma integrada para uma loja/oficina em Fortaleza, CE, especializada em peças, acessórios e assistência técnica de mobilidade elétrica. A plataforma atenderá a operação interna e o relacionamento/transações com clientes pela internet.
+
+## Escopo comercial
+- Venda de peças e acessórios para patinetes elétricos, bicicletas elétricas e scooters elétricas.
+- Assistência técnica desses veículos.
+- Atendimento a marcas conhecidas e modelos genéricos/importados, inclusive os vendidos em marketplaces.
+- Não vender veículos novos na fase inicial.
+- Não alugar veículos.
+- Não atender bicicletas convencionais.
+- Não abrir nem recuperar células de baterias; somente troca de conjunto completo e componentes periféricos, com destinação segura.
+
+Marcas citadas como referências, não como ranking ou lista fechada: Xiaomi, Segway/Ninebot, Two Dogs, Foston, Atrio, Caloi, Oggi, Duos, Sense, Shineray, VMoto e modelos genéricos chineses.
+
+## Catálogo técnico
+Organizar por tipo de componente, especificação e compatibilidade, não apenas por marca. Peças padronizadas podem servir a vários modelos quando a compatibilidade for confirmada. Displays, controladores, motores, chicotes e baterias exigem validação específica.
+
+Registrar conforme aplicável: tensão, corrente, potência, conectores, pinagem, polaridade, protocolo, dimensões, montagem, sensores, modelos compatíveis confirmados e fonte da confirmação. Não inferir compatibilidade apenas por tensão nominal, aparência ou nome comercial.
+
+## Áreas da plataforma
+### Área pública
+Home/loja virtual, catálogo pesquisável, páginas de produtos e serviços, carrinho, checkout, cadastro/login, solicitação de serviço, contato, endereço e horários.
+
+### Área do cliente
+Dados e endereços, cadastro de veículos, pedidos, pagamentos, agendamentos e histórico de serviços.
+
+### Área administrativa
+Produtos, categorias, especificações, estoque, movimentações, fornecedores, cotações, clientes, veículos, serviços, agenda, ordens de serviço, pedidos, pagamentos, conteúdo da home e configurações.
+
+## Estoque e operação
+Vendas online e consumo de peças em ordens de serviço devem compartilhar a mesma fonte de estoque. Controlar reservas, baixas, devoluções e ajustes com histórico. Estoque inicial estimado em R$ 12.000, sujeito a cotações. Baterias e motores completos preferencialmente sob encomenda no início.
+
+## Preços
+Foi considerada hipótese inicial de acréscimo de 30% sobre custo: preço = custo × 1,30. Isso equivale a margem bruta de 23,08% sobre a receita, antes de despesas e tributos. A regra deve ser configurável, não fixa.
+
+## Experiência
+O cliente deve conseguir explorar produtos, comprar peças avulsas e agendar assistência em uma experiência coerente. A equipe administra tudo em um painel integrado.
