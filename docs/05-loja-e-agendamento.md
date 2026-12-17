@@ -58,3 +58,9 @@ Exibir meios de pagamento habilitados (Pix e cartão, conforme requisito já def
 
 ## Composição do valor final
 O servidor calcula e valida preço dos itens, descontos, frete e total. O navegador apenas apresenta a cotação e o resumo recebidos; nunca é fonte confiável para preço, frete, estoque ou status de pagamento.
+
+
+## Origem do frete baseada no cadastro da loja no CRM
+A origem das cotações será obtida do cadastro principal da loja no CRM, que manterá matriz e filiais. A unidade que efetivamente separa/expede o pedido será a origem logística. O sistema buscará seu endereço e CEP no cadastro, sem exigir que o cliente informe a origem e sem fixar o endereço da loja no código.
+
+A unidade de expedição deverá estar ativa e habilitada para expedir. A política para selecionar a unidade (matriz por padrão, filial mais adequada, disponibilidade de estoque ou escolha operacional) será configurável e ainda precisa ser definida. A cotação e o pedido guardarão snapshot da unidade e endereço de origem usados, para manter o histórico mesmo após alterações cadastrais.
