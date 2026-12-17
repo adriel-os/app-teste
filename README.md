@@ -1,0 +1,34 @@
+# Plataforma de loja virtual e assistência técnica de mobilidade elétrica
+
+Repositório do projeto app-teste. O nome será mantido.
+
+A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviços, agendamento, área do cliente e painel administrativo para gestão de produtos, estoque, fornecedores, oficina e conteúdo da home.
+
+## Documentação
+- docs/01-visao-produto.md
+- docs/02-arquitetura.md
+- docs/03-seguranca.md
+- docs/04-dominio-dados-integracoes.md
+- docs/05-loja-e-agendamento.md
+- docs/06-decisoes-roadmap.md
+
+## Stack proposta
+- Next.js, React e TypeScript
+- shadcn/ui e Tailwind CSS
+- Supabase, PostgreSQL e Supabase Auth
+- Vercel para hospedagem
+- GitHub para versionamento
+
+## Estado e cautelas
+O projeto Supabase escolhido é CRM Platform Development, ref dggscdehvumxtaggxmci, região sa-east-1. A restauração foi solicitada e chegou a reportar COMING_UP; confirmar ACTIVE_HEALTHY antes de qualquer operação. Inspecionar tabelas e políticas existentes para preservar o CRM antes de criar estruturas da loja.
+
+O projeto Vercel app-teste foi vinculado ao repositório, mas o primeiro deploy falhou porque o repositório estava vazio. A inclusão de código-fonte e configuração ainda é necessária.
+
+## Princípios
+1. Monólito modular, sem microserviços prematuros.
+2. DDD e Clean Architecture de forma pragmática.
+3. Domínio independente de Next.js, Supabase e provedores externos.
+4. Segurança, privacidade, autorização e auditoria desde o início.
+5. Compatibilidade técnica de peças sempre validada.
+6. Não armazenar dados completos de cartão.
+7. Nunca versionar chaves secretas ou service-role.
