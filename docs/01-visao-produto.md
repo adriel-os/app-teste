@@ -37,3 +37,7 @@ Foi considerada hipótese inicial de acréscimo de 30% sobre custo: preço = cus
 
 ## Experiência
 O cliente deve conseguir explorar produtos, comprar peças avulsas e agendar assistência em uma experiência coerente. A equipe administra tudo em um painel integrado.
+
+
+## Experiência de compra e logística
+Ao selecionar um produto na vitrine, o cliente acessará uma página de detalhes com imagens, descrição, especificações, compatibilidade confirmada, preço, disponibilidade, opções de pagamento e cálculo de frete. O checkout apresentará o resumo dos itens, frete, descontos aplicáveis e total final antes da confirmação. O cliente poderá consultar opções de entrega/transportadora, prazo e custo conforme CEP/endereço e características do pacote. A plataforma terá módulos próprios para frete, transportadoras, cálculo de preços e pagamentos, desacoplados de provedores específicos.
