@@ -46,3 +46,20 @@ Projeto CRM Platform Development:
 - PostgreSQL 17, conforme consulta anterior.
 
 A restauração foi solicitada e o projeto chegou a reportar COMING_UP. Confirmar estado ACTIVE_HEALTHY antes de operar. Antes de DDL: listar schemas/tabelas/policies, inspecionar objetos, preservar CRM e propor schema isolado ou prefixo dedicado. Não criar tabelas nem migrations antes dessa inspeção e aprovação.
+
+
+## Comércio, checkout e logística
+Entidades conceituais adicionais:
+- `ShippingAddress` / endereço de entrega (pode reutilizar endereço do cliente com snapshot no pedido).
+- `Package` / dados de embalagem, peso e dimensões.
+- `Carrier` e `CarrierService` / transportadora e modalidades/serviços contratados.
+- `ShippingQuote` / cotação, origem/destino, custo, prazo estimado, validade, provedor e serviço selecionado.
+- `Shipment` / expedição, código de rastreio, eventos e status.
+- `PriceRule`, `Promotion` e `InstallmentOption` / regras comerciais e condições de parcelamento, conforme a fonte efetiva.
+- `CheckoutSession` / sessão de checkout e snapshot dos valores apresentados.
+
+Portas previstas: `ShippingRateProvider` para cotação; `ShippingLabelProvider` para etiqueta quando suportado; `TrackingProvider` para rastreio; `CarrierRepository` para cadastro; `PricingPolicy` para composição de preços; e `PaymentGateway` para pagamento e consulta de condições de parcelamento. Um adapter por provedor/transportadora, sem importar SDK externo no domínio.
+
+A cotação deve ser tratada como dado temporal: registrar valor, prazo informado, serviço, origem/destino e validade no momento da compra. O total final é calculado no servidor e deve incluir itens, descontos, frete e encargos aplicáveis. O cliente confirma o pedido somente após visualizar o resumo. Alterações posteriores precisam de política explícita e trilha de auditoria.
+
+O cadastro de transportadoras no painel pode contemplar transportadora, serviços/modalidades, regiões, parâmetros operacionais e integração. Segredos de API ficam em armazenamento seguro no servidor, com acesso restrito e rotação; não em tabelas públicas nem no navegador. Se não houver API disponível, permitir fluxo manual claramente identificado, sem simular cotação automática.
