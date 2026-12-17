@@ -1,0 +1,106 @@
+# 07 — UX/UI e painel administrativo modular
+
+## Objetivo
+Definir princípios de experiência, interface e organização do sistema administrativo (CRM/ERP operacional). O painel deve permitir que a equipe encontre e execute tarefas com rapidez, mantendo uma experiência moderna, intuitiva, consistente e visualmente interessante.
+
+## Decisão de modularidade
+O painel será dividido em módulos funcionais independentes na navegação e na organização do código. Cada módulo terá responsabilidade clara e poderá evoluir sem concentrar toda a lógica em telas gigantes.
+
+Módulos previstos:
+- **Visão geral:** indicadores operacionais e atalhos relevantes por perfil.
+- **Clientes:** cadastro, contatos, endereços, histórico e relacionamento.
+- **Veículos:** patinetes, bicicletas elétricas e scooters vinculados aos clientes.
+- **Fornecedores:** cadastro, contatos, condições, histórico e cotações.
+- **Catálogo e produtos:** categorias, atributos técnicos e compatibilidade.
+- **Estoque:** saldos, reservas, movimentações, ajustes e rastreabilidade.
+- **Serviços e agenda:** serviços, duração, capacidade, disponibilidade e agendamentos.
+- **Oficina / ordens de serviço:** diagnóstico, orçamento, aprovação, execução, peças utilizadas e entrega.
+- **Pedidos e vendas:** pedidos, separação, entrega/retirada e status.
+- **Pagamentos:** transações, conciliação, estornos e registros.
+- **Conteúdo:** banners, campanhas e conteúdos publicados.
+- **Configurações da loja virtual:** módulo próprio para editar a home, ordenar/ativar seções, destaques, categorias, banners, campanhas e aparência da loja pública.
+- **Configurações da plataforma:** módulo separado para parâmetros gerais, usuários, perfis, permissões, integrações, notificações e preferências operacionais.
+- **Relatórios e auditoria:** consultas gerenciais e trilha de ações, com acesso controlado.
+
+A lista poderá ser refinada conforme os casos de uso reais. Nem toda tela ou aba precisa virar um módulo de domínio.
+
+## Arquitetura de navegação
+- Shell administrativo consistente, com navegação lateral ou estrutura equivalente, cabeçalho contextual e área principal de trabalho.
+- Agrupar módulos por contexto operacional, evitando uma lista excessiva e plana.
+- Cada módulo terá páginas, filtros, detalhes e ações próprias.
+- Exibir apenas módulos e ações autorizados; a autorização real deve ser aplicada no servidor e no banco.
+- Usar rotas previsíveis, breadcrumbs, títulos, descrições curtas e ações primárias claras.
+
+## Direção de UX e linguagem visual
+A interface deve ser moderna e intuitiva, evitando monotonia sem recorrer a decoração que prejudique o trabalho. Usar hierarquia tipográfica, espaçamento, contraste, ícones consistentes, cards e gráficos quando agregarem significado, tabelas operacionais eficientes e feedback visual de estado. Variar a composição conforme a tarefa, mantendo padrões reconhecíveis.
+
+Princípios:
+1. **Clareza primeiro:** nomes familiares, ações explícitas e informação prioritária em destaque.
+2. **Eficiência operacional:** reduzir cliques e digitação em tarefas frequentes; filtros, busca e ações em lote quando fizerem sentido.
+3. **Consistência:** padrões compartilhados para formulários, tabelas, diálogos, alertas, status e feedback.
+4. **Contexto:** mostrar informações relacionadas sem sobrecarregar a tela.
+5. **Feedback:** tratar carregamento, vazio, sucesso, erro, confirmação e processamento.
+6. **Acessibilidade:** teclado, foco visível, rótulos, contraste e semântica.
+7. **Responsividade:** priorizar desktop para rotinas densas sem tornar tablet/celular inutilizáveis.
+8. **Personalidade visual com propósito:** variedade visual deve reforçar compreensão, não competir com os dados.
+
+## Componentes e design system
+- Base: **shadcn/ui + Tailwind CSS**.
+- Componentes shadcn/ui serão incorporados ao repositório e poderão ser customizados quando necessário.
+- Criar componentes compartilhados para padrões recorrentes: campos, grupos de formulário, busca/filtros, tabelas, paginação, badges de status, diálogos, notificações, cabeçalhos, estados vazios e cartões de resumo.
+- Manter primitives genéricas em src/components/ui/ e padrões compostos em src/components/shared/.
+- Componentes específicos de negócio ficam no módulo correspondente, por exemplo src/modules/customers/presentation/.
+- Preferir composição e variantes explícitas a componentes gigantes cheios de condicionais.
+- Evitar duplicação, mas não criar abstrações genéricas antes de haver repetição e estabilidade suficientes.
+- Definir tokens para cores semânticas, tipografia, espaçamento, bordas, elevação, estados e temas.
+- Componentes visuais não devem consultar Supabase nem conter regras de negócio; recebem dados e callbacks por contratos claros.
+
+## Organização de código sugerida
+```text
+src/
+  app/
+    (admin)/admin/
+      layout.tsx
+      page.tsx
+      customers/
+      suppliers/
+      store-settings/
+      platform-settings/
+  components/
+    ui/          # primitives shadcn/ui customizadas
+    shared/      # padrões reutilizáveis entre módulos
+  modules/
+    customers/presentation/
+    suppliers/presentation/
+    store-settings/presentation/
+    platform-settings/presentation/
+```
+A estrutura é ilustrativa e será ajustada ao App Router. Cada módulo completo terá suas camadas domain/application/infrastructure conforme a necessidade; a apresentação não deve concentrar regras de negócio.
+
+## Configurações da loja versus configurações da plataforma
+- **Loja virtual:** conteúdo e apresentação pública — home, seções, banners, campanhas, destaques, categorias e aparência.
+- **Plataforma:** operação e governança — usuários internos, papéis, permissões, integrações, notificações, parâmetros gerais e auditoria.
+A separação deve aparecer na navegação, nos limites de código e nas permissões.
+
+## Segurança e autorização
+- Acesso ao painel exige autenticação.
+- Autorização por perfil, módulo e ação, com princípio do menor privilégio.
+- Validar permissões no servidor e nas políticas do banco; não confiar em controles apenas visuais.
+- Registrar operações sensíveis em auditoria, como alterações de permissões, estoque, preços, pagamentos e configurações.
+- Proteger rotas e APIs administrativas contra acesso direto e IDOR.
+- MFA para administradores é recomendado conforme suporte do provedor.
+
+## Critérios de qualidade
+- Componentes compartilhados têm propósito e contrato claros.
+- Formulários e tabelas mantêm comportamento consistente.
+- Componentes são testados nos estados relevantes e com teclado/acessibilidade.
+- Regras de negócio permanecem fora dos componentes React.
+- Mudanças em navegação, módulos ou design system são refletidas neste documento e na arquitetura.
+- Validar UX com fluxos reais: localizar cliente, consultar fornecedor, editar produto, ajustar estoque, agendar serviço, abrir ordem de serviço e editar a home.
+
+## Pendências para detalhamento
+- Mapa final de módulos e submenus.
+- Perfis administrativos e matriz de permissões.
+- Identidade visual, tema claro/escuro e tokens.
+- Wireframes dos fluxos prioritários.
+- Regras de dashboard e indicadores por perfil.
