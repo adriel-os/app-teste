@@ -91,3 +91,9 @@ O módulo de transportadoras manterá cadastro administrativo de parceiros, serv
 O cálculo de frete receberá CEP de origem/destino, dimensões e peso do pacote, valor declarado e demais dados exigidos pelo provedor. Deve retornar opções, custo, prazo estimado, validade da cotação e identificação do serviço. O sistema não deve inventar prazo/preço quando a cotação estiver indisponível. Recalcular ou validar a cotação no servidor no fechamento do pedido; registrar a cotação escolhida no pedido para preservar o histórico.
 
 O domínio de parcelamento deve distinguir condições apresentadas pelo gateway/emissor, quantidade de parcelas, valor por parcela, juros e custo efetivo. Não prometer parcelamento sem confirmação das regras do provedor e da configuração comercial. Preço, descontos, frete e total final são calculados e validados no servidor.
+
+
+## Cadastro central da loja e origem logística
+O cadastro principal da loja no CRM será a fonte de verdade para os dados institucionais e operacionais da empresa. Esse cadastro deverá suportar uma ou mais unidades, distinguindo matriz e filiais. Cada unidade terá endereço completo, CEP, contatos, situação ativa/inativa e dados operacionais de expedição. O módulo de logística consultará essa estrutura por meio de uma porta de aplicação, sem manter endereço de origem fixo em código ou duplicar cadastro de loja.
+
+Na cotação, o caso de uso receberá a unidade de expedição selecionada para o pedido e obterá dela o endereço de origem. A seleção poderá ser automática por regra operacional ou explícita pela equipe; a política de escolha da unidade ainda será configurada. O endereço efetivamente usado será registrado como snapshot no pedido/cotação para preservar histórico mesmo que o cadastro da unidade mude.
