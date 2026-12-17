@@ -27,7 +27,7 @@ Home/loja virtual, catálogo pesquisável, páginas de produtos e serviços, car
 Dados e endereços, cadastro de veículos, pedidos, pagamentos, agendamentos e histórico de serviços.
 
 ### Área administrativa
-Produtos, categorias, especificações, estoque, movimentações, fornecedores, cotações, clientes, veículos, serviços, agenda, ordens de serviço, pedidos, pagamentos, conteúdo da home e configurações.
+A área administrativa será modular, com módulos separados para clientes, fornecedores, catálogo/produtos, estoque, veículos, serviços, agenda, ordens de serviço, pedidos, pagamentos, conteúdo e configurações. As configurações da loja virtual terão módulo próprio, incluindo edição da home, seções, banners, campanhas e aparência. A experiência será moderna, intuitiva e não monótona, com componentes reutilizáveis e customizações pontuais quando agregarem valor. Detalhes em docs/07-ux-ui-painel-administrativo.md.
 
 ## Estoque e operação
 Vendas online e consumo de peças em ordens de serviço devem compartilhar a mesma fonte de estoque. Controlar reservas, baixas, devoluções e ajustes com histórico. Estoque inicial estimado em R$ 12.000, sujeito a cotações. Baterias e motores completos preferencialmente sob encomenda no início.
