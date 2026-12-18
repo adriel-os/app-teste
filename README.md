@@ -36,3 +36,6 @@ O projeto Vercel app-teste foi vinculado ao repositório, mas o primeiro deploy 
 7. Nunca versionar chaves secretas ou service-role.
 
 - docs/09-checkout-unico-e-pedidos-por-unidade.md
+
+## Regra comercial e seleção de unidade
+O cliente compra da empresa em um único checkout e pagamento. Na primeira versão, a escolha automática da unidade de estoque/expedição prioriza o menor custo total de entrega, considerando também prazo e restrições. A escolha manual pelo cliente poderá ser avaliada futuramente. Ver docs/09-checkout-unico-e-pedidos-por-unidade.md.
