@@ -1,7 +1,7 @@
 # 12 — Cadastro de clientes, login social e validação cadastral
 
 ## Experiência de cadastro
-A loja permitirá cadastro direto e acesso rápido por Google e Facebook. No cadastro direto, o cliente informa o e-mail e recebe um código de uso único para confirmar a posse do endereço. Depois completa dados básicos, contatos, CPF, endereço residencial e um ou mais endereços de entrega. Poderá manter endereço padrão e escolher outro por pedido.
+No MVP, a loja permitirá somente cadastro manual diretamente na plataforma. O cadastro direto, o cliente informa o e-mail e recebe um código de uso único para confirmar a posse do endereço. Depois completa dados básicos, contatos, CPF, endereço residencial e um ou mais endereços de entrega. Poderá manter endereço padrão e escolher outro por pedido.
 
 O código de e-mail deve expirar, ser invalidado após uso, ter limite de tentativas e reenvios, ser armazenado protegido e nunca aparecer em logs. As mensagens não devem revelar se um e-mail já possui conta.
 
@@ -25,8 +25,8 @@ CPF, nome, e-mail, telefone e endereço são dados pessoais. Aplicar proteção 
 CustomerAccount, CustomerProfile, CustomerContact, CustomerAddress, ExternalIdentity, EmailVerificationChallenge, CustomerTaxIdentity e IdentityVerificationAttempt. São conceitos de domínio, não autorização para criar tabelas. Antes de qualquer DDL, inspecionar o Supabase/CRM, preservar dados, propor isolamento e obter aprovação.
 
 ## Critérios de aceite
-- Cadastro direto confirma e-mail por código de uso único.
-- Google e Facebook usam adapters e vinculam identidades externas com segurança.
+- Cadastro manual permite registrar e validar os dados exigidos.
+- Google e Facebook permanecem desabilitados e não são apresentados no MVP.
 - Cliente gerencia endereço residencial e endereços de entrega.
 - Nome completo é obrigatório e tem pelo menos duas palavras; nomes presentes na blacklist ativa são rejeitados.
 - CPF é validado localmente por formato e dígitos, sem consulta externa de titularidade.
@@ -43,3 +43,13 @@ CustomerAccount, CustomerProfile, CustomerContact, CustomerAddress, ExternalIden
 - Equipe autorizada administra a blacklist com histórico.
 - CPF é validado localmente por formato/dígitos, sem consulta externa de titularidade.
 - Interface e processos não afirmam que o nome foi oficialmente confirmado.
+## Escopo do MVP e integrações futuras
+No MVP, o único método de cadastro/autenticação adicional previsto para clientes será o cadastro manual diretamente na plataforma, com formulário próprio e validações cadastrais descritas neste documento. Login/cadastro social por Google e Facebook fica fora do MVP e não deverá ser disponibilizado ao cliente nesta primeira entrega.
+
+A arquitetura, porém, deverá permitir habilitar essas integrações posteriormente como plugins/adapters independentes. Na configuração geral do módulo de clientes haverá uma seção de integrações de cadastro/autenticação, com controles individuais:
+- Google: desabilitado por padrão.
+- Facebook: desabilitado por padrão.
+
+A ativação será uma decisão explícita de administrador autorizado. Enquanto desabilitado, o provedor não poderá iniciar fluxo OAuth, aparecer como opção de cadastro/login na loja nem receber chamadas. Ao habilitar futuramente, exigir configuração e validação das credenciais/URLs de callback no servidor, teste de conexão e confirmação da ativação. Desabilitar deve retirar imediatamente a opção da interface e impedir novos fluxos; tratar sessões já autenticadas conforme política de sessão definida.
+
+Os adapters poderão ser preparados na arquitetura, mas não será necessário concluir nem publicar os fluxos sociais no MVP. Não manter integrações sociais ativas por padrão.
