@@ -90,3 +90,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 ### Pendências relacionadas
 - Definir regra de seleção da unidade expedidora: matriz padrão, filial com estoque, proximidade/rota ou escolha operacional.
 - Confirmar quais unidades estarão habilitadas para expedição e quais modalidades cada uma poderá oferecer.
+
+
+### Nova decisão — estoque distribuído e frete mais vantajoso
+- Cada matriz/filial terá estoque independente por produto/variante.
+- Na cotação, o sistema consultará as unidades com estoque disponível e elegível para expedição.
+- Se o mesmo produto estiver em mais de uma unidade, comparar as origens e oferecer a opção de frete mais vantajosa ao cliente.
+- Critério inicial: menor custo total de entrega; prazo estimado como critério secundário, sujeito a política configurável e restrições operacionais.
+- Avaliar envio de uma unidade ou múltiplas remessas; não dividir automaticamente sem comparar custo/prazo e informar o cliente.
+- Reservar estoque por unidade e registrar alocações, remessas e snapshots das cotações/endereço no pedido.
