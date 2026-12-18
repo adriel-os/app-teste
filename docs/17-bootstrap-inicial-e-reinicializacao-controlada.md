@@ -220,7 +220,7 @@ A reinicialização é uma operação de alto risco e deve ser tratada como aç�
 - Para **reinicialização completa**, exigir duas contas individuais distintas: um proprietário inicia a solicitação e outro administrador de segurança, previamente autorizado, aprova. O solicitante não pode aprovar a própria operação.
 - As duas pessoas devem autenticar-se novamente, cada uma com MFA próprio e sessão independente. Não aceitar duas aprovações da mesma conta, navegador ou sessão.
 - A aprovação deve estar vinculada criptograficamente à solicitação, ao ambiente, ao escopo exato, ao modo completo e ao identificador/checksum do backup. Qualquer alteração nesses dados invalida as aprovações.
-- Se não houver segundo aprovador cadastrado e validado, a reinicialização completa fica indisponível. Não criar atalho de emergência que permita a uma única conta apagar tudo.
+- Se não houver segundo aprovador cadastrado e validado, aplicar exclusivamente a exceção de administrador único descrita adiante: código temporário por e-mail verificado, reautenticação, MFA, janela de espera e demais controles. Nunca permitir que uma única conta execute a exclusão apenas com senha ou código de e-mail.
 - Para reabertura preservando dados, exigir proprietário, reautenticação forte, MFA e confirmação reforçada; a operação também é auditada.
 
 ### Autenticação forte e proteção de sessão
