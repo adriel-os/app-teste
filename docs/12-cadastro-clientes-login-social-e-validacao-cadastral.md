@@ -10,14 +10,10 @@ Criar portas desacopladas SocialIdentityProvider/ExternalIdentityProvider e adap
 
 Login social não substitui coleta de CPF, dados fiscais ou endereço. Não presumir que Google ou Facebook forneçam esses dados.
 
-## CPF e nome civil
-Distinguir:
-1. Validação sintática: formato e dígitos verificadores. Não comprova existência, titularidade ou nome.
-2. Validação de identidade: confirmação de CPF e nome civil por fonte/provedor autorizado e adequado à finalidade.
+## CPF e nome completo
+O campo de nome completo será obrigatório, não poderá ficar vazio e deverá conter pelo menos duas palavras. A plataforma aplicará uma blacklist administrável de nomes proibidos. A comparação normalizará maiúsculas/minúsculas, acentos e espaços excedentes; inicialmente será feita sobre o nome completo, evitando bloquear nomes legítimos por coincidência de uma palavra isolada. A equipe autorizada poderá incluir, editar, ativar e desativar entradas, com motivo interno e histórico de alterações.
 
-Criar porta CpfIdentityVerificationProvider e integrar somente fontes cujo acesso e uso estejam autorizados. Não consultar bases restritas nem fazer scraping. Se a validação oficial não estiver disponível, manter estado não verificado; não apresentar o nome digitado como nome civil oficialmente confirmado.
-
-Após confirmação confiável, preservar o nome civil verificado para uso fiscal. Correções passam por nova validação e auditoria. A necessidade de CPF em cada documento/operação fiscal deve ser validada com contador e provedor fiscal; dígitos válidos, isoladamente, não autorizam tratar o cadastro como identidade fiscal confirmada.
+O CPF terá validação local de formato e dígitos verificadores. Não haverá consulta oficial de titularidade nem confirmação externa de que o nome informado corresponde ao registro civil. A blacklist é uma regra de moderação cadastral: não comprova identidade nem garante que o nome seja o nome civil oficial. Essa limitação deverá ser considerada na operação fiscal e validada com o contador.
 
 ## Endereços e contatos
 Manter endereço residencial e um ou mais endereços de entrega como registros associados ao cliente, com destinatário, CEP, logradouro, número, complemento, bairro, cidade e UF. Permitir descrição, endereço padrão e edição. O pedido guarda snapshot do endereço e destinatário utilizados no checkout, mesmo se o perfil for alterado depois.
@@ -32,7 +28,18 @@ CustomerAccount, CustomerProfile, CustomerContact, CustomerAddress, ExternalIden
 - Cadastro direto confirma e-mail por código de uso único.
 - Google e Facebook usam adapters e vinculam identidades externas com segurança.
 - Cliente gerencia endereço residencial e endereços de entrega.
-- CPF tem validação de dígitos separada da validação de titularidade/nome.
-- Nome digitado não é tratado como nome fiscal oficialmente confirmado sem fonte confiável.
+- Nome completo é obrigatório e tem pelo menos duas palavras; nomes presentes na blacklist ativa são rejeitados.
+- CPF é validado localmente por formato e dígitos, sem consulta externa de titularidade.
 - Checkout e integração fiscal usam dados validados e snapshots necessários.
 - CPF, tokens e códigos são protegidos e excluídos de logs/analytics.
+
+## Entidades conceituais adicionais
+- ProhibitedCustomerName: entrada de blacklist, forma normalizada, estado, motivo interno e auditoria.
+
+## Critérios de aceite revisados
+- Campo nome completo obrigatório, não vazio e com pelo menos duas palavras.
+- Entradas que correspondam à blacklist ativa são rejeitadas.
+- Normalização evita contornar a lista apenas mudando caixa, acentos ou espaços.
+- Equipe autorizada administra a blacklist com histórico.
+- CPF é validado localmente por formato/dígitos, sem consulta externa de titularidade.
+- Interface e processos não afirmam que o nome foi oficialmente confirmado.
