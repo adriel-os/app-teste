@@ -83,3 +83,5 @@ Categorias e subcategorias serão mantidas em uma única tabela auto-referenciad
 
 ## Bootstrap inicial e reinicialização controlada
 No primeiro acesso, um wizard coleta os dados da loja e cria o primeiro administrador proprietário via Supabase Auth; carrega categorias hierárquicas e produtos demonstrativos não publicados, sem preço ou estoque fictício. Concluído o bootstrap, a rota fica bloqueada e não roda novamente em deploys. Somente o proprietário poderá reabrir o assistente pelo painel, com reautenticação, MFA, backup e confirmação. A reinicialização preserva dados operacionais por padrão; limpeza total é separada e fora do MVP. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+A reinicialização será configurável a cada execução: reabrir o bootstrap preservando dados ou reinicializar completamente. A opção completa exige backup integral armazenado fora do banco/projeto, verificação de integridade e possibilidade de restauração antes de apagar; ao concluir, o estado volta a pending e o endereço principal apresenta o wizard. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
