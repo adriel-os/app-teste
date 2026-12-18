@@ -82,3 +82,7 @@ A lista de nomes proibidos será mantida somente por usuários administrativos a
 
 ## Segurança do bootstrap e reinicialização da plataforma
 A senha do primeiro administrador será recebida apenas por formulário HTTPS e processada pelo Supabase Auth; não armazenar senha, hash próprio, tokens ou segredos em tabelas de perfil, seeds, logs, analytics, arquivos ou variáveis públicas. A rota de primeiro acesso deve validar no servidor estado persistente pending e impedir concorrência/duplicação. Após completed, bloquear reentrada pública. A reabertura exige papel proprietário, sessão recente, reautenticação, MFA, backup verificado, confirmação reforçada e auditoria. O comportamento padrão preserva pedidos, clientes, pagamentos, estoque, OS e documentos fiscais. Limpeza total é operação separada, desabilitada no MVP. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+## Backup obrigatório antes de reinicialização destrutiva
+A reinicialização completa exige backup integral armazenado fora do banco/projeto que será limpo, criptografado e com acesso restrito. Validar integridade e, quando tecnicamente viável, testar restauração em ambiente isolado antes de permitir a limpeza. Se backup ou verificação falhar, bloquear a operação destrutiva. Registrar escopo, ambiente, versão do esquema, checksum e resultado sem expor credenciais ou URLs assinadas. Após limpeza, invalidar sessões conforme escopo e manter backup pelo prazo aprovado. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
