@@ -4,9 +4,9 @@ Repositório do projeto `app-teste`. O produto reunirá loja virtual de peças e
 
 ## Estado atual do repositório
 
-**Atenção: o repositório contém documentação, não a aplicação implementada.** Na revisão de 17/12/2026, a raiz possuía README e `docs/`; não foram encontrados `package.json`, `src/`, `app/`, projetos Expo ou workflows de CI. A única branch encontrada era `main`, sem proteção ativa. Portanto, não considerar um deployment antigo como prova de que a aplicação está pronta ou funcional.
+**Atenção: o repositório contém documentação, não a aplicação implementada.** Na revisão documental de 17/12/2026, não havia evidência de estrutura funcional Next.js/Expo, API, migrations de negócio ou CI. Não considerar um deployment antigo como prova de que a aplicação está pronta ou funcional.
 
-Antes de iniciar desenvolvimento, criar a estrutura de código, proteção de branches, CI e ambientes seguindo os documentos 18, 20, 21, 22 e 23.
+A implementação deve seguir o plano de fases e os gates dos documentos 27 e 28. Deploys no Vercel serão controlados e agrupados por release candidate; não haverá publicação a cada commit.
 
 ## Topologia Supabase aprovada
 
@@ -22,7 +22,7 @@ Ambientes lógicos por schema PostgreSQL:
 
 O projeto antigo do CRM (`dggscdehvumxtaggxmci`) permanece separado, intocado e não será reaproveitado.
 
-**Importante:** schemas não isolam automaticamente Auth, Storage, Edge Functions, secrets, configuração da Data API, backups ou outros recursos de projeto. A API da aplicação deve fixar o schema no backend de cada ambiente; navegador e apps mobile nunca podem selecionar o schema. A PoC deve demonstrar que as credenciais operacionais de DEV/STAGING não conseguem acessar produção. Ver docs 20, 21 e 23.
+**Importante:** schemas não isolam automaticamente Auth, Storage, Edge Functions, secrets, configuração da Data API, backups ou outros recursos de projeto. A API deve fixar o schema no backend de cada ambiente; navegador e apps mobile nunca podem selecionar o schema. A PoC deve demonstrar que credenciais operacionais de DEV/STAGING não conseguem acessar produção. Ver docs 20 e 21.
 
 ## Canais e stack proposta
 
@@ -44,12 +44,12 @@ Os quatro canais (loja Web, painel Web, App Cliente e App Equipe/Admin) comparti
 - Estoque por unidade com razão de movimentos, reservas e rastreabilidade por serial onde aplicável.
 - Compras internas inicialmente manuais e recebimento vinculado a pedido/documento fiscal conferido.
 - Catálogo técnico com categorias, atributos tipados e compatibilidade confirmada.
-- CMS visual para montar a home com seções tipadas, banners, vitrines de produto, categorias, serviços e conteúdo editorial; cabeçalho, topo, menus e rodapé configurados como estrutura global.
-- Seções responsivas e preview desktop/tablet/mobile; publicação com histórico e restauração.
-- Personalização dos tokens semânticos Light e Dark; preferência do usuário Light/Dark/System.
+- CMS visual para montar a home com seções tipadas e responsivas; cabeçalho, topo, menus e rodapé como estruturas globais.
+- Temas Light/Dark com tokens semânticos e preferência individual.
 - API única para Web e ambos os apps.
 - App Cliente para navegação, compra, pedidos, veículos e assistência.
 - App Equipe/Admin com paridade das ações administrativas aprovadas na Web.
+- Privacidade, consentimentos, cookies, direitos dos titulares e snapshots transacionais conforme doc 26.
 
 ## Princípios
 
@@ -65,6 +65,7 @@ Os quatro canais (loja Web, painel Web, App Cliente e App Equipe/Admin) comparti
 10. Migrations são versionadas no GitHub e não são editadas depois de aplicadas.
 11. Mudanças destrutivas exigem aprovação, backup/restore testado e plano de recuperação.
 12. CMS e temas aceitam configurações tipadas e validadas, não código arbitrário.
+13. Desenvolvimento e testes rotineiros ocorrem localmente/CI; deploy só após gate de release candidate.
 
 ## Documentação
 
@@ -95,8 +96,15 @@ Os quatro canais (loja Web, painel Web, App Cliente e App Equipe/Admin) comparti
 - [22 — Plano mestre de estratégias para as pendências](docs/22-plano-mestre-estrategias-pendencias-mvp-e-mercado.md)
 - [23 — Auditoria conceitual: CMS, temas, API e mobile](docs/23-auditoria-conceitual-cms-temas-api-e-mobile.md)
 - [24 — Especificação de implementação mobile React Native](docs/24-especificacao-implementacao-mobile-react-native.md)
+- [25 — Marketing, campanhas, afiliados, analytics e consolidação](docs/25-marketing-campanhas-afiliados-analytics-e-consolidacao.md)
+- [26 — Privacidade, consentimentos, cookies, direitos e registros de pedidos](docs/26-privacidade-consentimentos-cookies-direitos-e-registros-de-pedidos.md)
+- [27 — Plano mestre de implementação local e deploy controlado](docs/27-plano-mestre-implementacao-local-releases-e-deploy-controlado.md)
+- [28 — Auditoria de requisitos e definição proposta do MVP](docs/28-auditoria-requisitos-e-definicao-proposta-do-mvp.md)
 
 ## Estado de implementação
 
-Os documentos descrevem decisões e requisitos, não comprovam que tabelas, schemas, policies, APIs, apps ou integrações já existam. Não executar alterações remotas no Supabase nem migrations sem autorização específica e evidência de aprovação dos gates aplicáveis.
-\n- [25 — Marketing, campanhas, afiliados, analytics e consolidação](docs/25-marketing-campanhas-afiliados-analytics-e-consolidacao.md)\n
+Os documentos descrevem decisões e requisitos; não comprovam que tabelas, schemas, policies, APIs, apps ou integrações existam. Não executar alterações remotas no Supabase nem migrations sem autorização específica e evidência de aprovação dos gates aplicáveis. Configurações do Vercel/GitHub e deployments também dependem de autorização específica.
+
+## Estratégia de releases
+
+Desenvolvimento, correções e testes frequentes serão feitos localmente e em CI sem deploy. Uma versão só será publicada em Preview quando estiver integrada, passar os critérios de prontidão e for explicitamente aprovada para homologação. Produção exige aprovação adicional. Ver docs 27 e 28.
