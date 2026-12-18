@@ -65,3 +65,13 @@ Esses nomes são conceitos de domínio, não autorização para criar tabelas. A
 - Validar emissão fiscal por estabelecimento com contador e provedor fiscal.
 - Definir comunicação ao cliente para remessas e notas fiscais múltiplas.
 - Definir política para cancelamento parcial de itens/unidades.
+
+## Política inicial de escolha da unidade
+
+Na primeira versão, a escolha da unidade de atendimento será automática e transparente para o cliente. O cliente não precisará selecionar matriz ou filial nem será apresentado a cada unidade como um vendedor diferente. O sistema representa a compra como uma relação comercial única com a empresa lojista; matriz e filiais são unidades internas de estoque, atendimento e expedição.
+
+O motor de fulfillment escolherá automaticamente a combinação elegível de unidades, considerando disponibilidade e reserva de estoque, cobertura logística, custo total de frete e prazo estimado, além de restrições operacionais. A política inicial prioriza o menor custo total de entrega e usa o prazo como critério secundário/desempate, conforme as regras de otimização descritas neste documento. A escolha será reavaliada no servidor antes da confirmação, e o checkout informará claramente se a compra resultar em mais de um pacote ou prazo.
+
+A possibilidade de o cliente escolher uma unidade de preferência fica fora do escopo inicial. Poderá ser avaliada futuramente, sem alterar o princípio de checkout e pagamento únicos.
+
+A expressão "mesmo lojista" descreve a experiência comercial unificada e a marca/empresa apresentada ao cliente. O cadastro fiscal e a identificação do estabelecimento responsável em cada operação devem continuar corretos; a interface única não elimina obrigações fiscais ou cadastrais próprias de matriz e filiais. A configuração final deve ser validada com contador e provedor fiscal.
