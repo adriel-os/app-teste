@@ -119,3 +119,25 @@ O motor poderá comparar:
 Não dividir o pedido automaticamente só porque há estoque em unidades diferentes. Comparar o frete total e o prazo por remessa; mostrar claramente ao cliente quando a compra será dividida, quantos pacotes haverá e os prazos estimados. A alternativa escolhida deve ser a melhor entre as opções realmente cotadas e disponíveis, não uma promessa de menor preço absoluto em todo o mercado.
 
 O estoque será reservado por unidade, com controle de concorrência. Na confirmação do pedido, revalidar saldos e cotações no servidor. Se a alternativa escolhida deixar de existir ou mudar de preço/prazo, atualizar o resumo e pedir nova confirmação quando houver diferença material. Registrar no pedido as unidades de origem, itens/quantidades alocados, snapshots de endereços, cotações e custos por remessa.
+
+## Checkout único e pedidos internos por unidade
+Mesmo quando os itens do carrinho forem atendidos por lojas diferentes, o cliente deverá concluir uma única compra, em um único checkout e com uma única ação de pagamento pelo total consolidado. A experiência pública não deve obrigar o cliente a repetir carrinho, endereço ou pagamento para cada filial.
+
+Após o motor de fulfillment definir as unidades que atenderão os itens, o sistema criará:
+- Um **pedido principal** (pedido-pai), que representa a compra comercial do cliente, consolida itens, descontos, fretes, total e pagamento e oferece uma visão unificada do pedido.
+- Um **pedido interno filho por unidade expedidora**, contendo somente os itens/quantidades atribuídos àquela loja. Cada filho terá reserva/baixa de estoque local, separação, expedição, rastreamento, status operacional e referência ao estabelecimento emissor.
+
+Se o carrinho for atendido por três unidades, por exemplo, haverá um pedido principal e três pedidos-filhos. O cliente paga uma vez; cada unidade recebe sua tarefa operacional. O pedido principal agrega o andamento dos filhos e informa claramente quando haverá pacotes, prazos ou documentos fiscais diferentes.
+
+## Pagamento centralizado e alocação financeira
+Criar uma única transação/intenção de pagamento para o total do checkout, conforme suporte do gateway escolhido. Os pedidos-filhos não devem iniciar cobranças próprias. Internamente, registrar quanto do valor consolidado corresponde a cada filho (itens, descontos e frete atribuídos), para conciliação, relatórios, repasses internos e tratamento de cancelamentos/devoluções.
+
+Webhooks e confirmações atualizam a transação principal de forma idempotente; o estado de pagamento é refletido nos filhos conforme regra de negócio. Reembolso parcial deve apontar para os itens/pedido-filho correspondentes, mantendo o vínculo com a transação original e respeitando os recursos do gateway. Se o gateway não suportar determinado fluxo parcial, a aplicação deve tratar a limitação explicitamente, sem simular sucesso.
+
+## Emissão fiscal por unidade
+A estrutura deverá suportar documentos fiscais vinculados aos pedidos-filhos e ao estabelecimento responsável pela venda/expedição, permitindo mais de um documento fiscal associado a uma única compra do cliente. A intenção operacional é que cada unidade responsável emita a documentação correspondente aos itens que atende.
+
+A regra fiscal final precisa ser validada com o contador e com o provedor fiscal considerando o cadastro real da matriz/filiais, CNPJ e inscrições estaduais, regime tributário, local de saída, natureza da operação e regras aplicáveis. Não presumir que a emissão por unidade é automaticamente obrigatória ou válida em todos os cenários. A implementação deve permitir configurar o estabelecimento emitente e guardar chave, número, série, protocolo, status e referência ao XML/documento fiscal, sem duplicar dados fiscais sensíveis desnecessários.
+
+## Exemplo ilustrativo
+Um cliente compra três itens no mesmo checkout. Dois itens são separados pela matriz e um pela filial. O sistema cria um pedido principal, dois pedidos-filhos, uma única transação de pagamento e, conforme validação fiscal, documentos fiscais emitidos pelos estabelecimentos correspondentes. O cliente acompanha tudo em uma única área, mas a equipe da matriz e da filial executa suas respectivas tarefas.
