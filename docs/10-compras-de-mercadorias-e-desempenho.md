@@ -111,3 +111,15 @@ Na primeira implementação, o fluxo de pedido de compra, recebimento e lançame
 - Previsão de demanda por inteligência artificial.
 - Emissão de pedido de compra pelo Bling sem validação do fluxo/API.
 - Escrituração fiscal/contábil substituída pelo CRM.
+
+## Regra operacional confirmada — controle interno 100% manual
+
+O módulo de compras é exclusivamente um controle interno da empresa. Não haverá envio automático de pedidos a fornecedores, aprovação automatizada, integração de compra externa obrigatória nem automação de aquisição. A equipe registra manualmente o pedido de compra e acompanha seu atendimento.
+
+**Regra obrigatória para entrada de mercadoria:** no fluxo de compras, o sistema só permitirá registrar a entrada da nota fiscal de compra e efetivar a atualização do estoque quando existir um pedido de compra interno correspondente e a nota fiscal de compra estiver vinculada a ele. Não será permitido usar esse fluxo para lançar entrada de estoque avulsa sem pedido de compra correspondente e documento fiscal de compra.
+
+O pedido de compra deve ser relacionado à nota fiscal que o atende. A conferência compara fornecedor, unidade destinatária, produtos, quantidades e valores. A entrada no estoque será limitada às quantidades dos itens da nota efetivamente conciliadas com o pedido e aceitas na conferência. Se a nota atender apenas parte do pedido, registrar recebimento parcial e manter o saldo pendente; notas adicionais poderão atender o restante, sempre vinculadas ao mesmo pedido, conforme a operação permitir. Divergências bloqueiam a efetivação automática da entrada até resolução por usuário autorizado, com justificativa e auditoria.
+
+O pedido é criado e mantido manualmente como registro de controle. Seus estados refletem o acompanhamento interno (rascunho, emitido/registrado, parcialmente atendido, aguardando nota/conferência, concluído ou cancelado); o sistema não envia o pedido ao fornecedor. A data de emissão/registro e a previsão informada manualmente serão usadas nos indicadores de prazo. O lead time será calculado entre a data registrada do pedido e as datas reais de recebimento vinculadas às notas.
+
+Essa regra é específica do fluxo de entrada de mercadorias por compras. Não elimina outros movimentos de estoque legítimos já previstos, como ajustes, devoluções ou transferências, que devem possuir seus próprios motivos, permissões e trilhas de auditoria.
