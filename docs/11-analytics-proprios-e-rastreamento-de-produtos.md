@@ -60,3 +60,18 @@ Documentar fórmula, janela temporal, fuso horário, filtros e origem. Para praz
 
 ## Fora do escopo inicial
 Fingerprinting, rastreamento cross-site, venda/compartilhamento de comportamento com terceiros, identificação nominal de visitantes anônimos e modelos preditivos não aprovados.
+
+
+---
+
+## Expansão: Marketing, atribuição e consolidação
+
+O analytics de produto integra-se ao módulo administrativo Marketing, que também administra campanhas, links curtos, QR Codes, códigos de panfletagem, afiliados, atribuição e relatórios. A especificação normativa está em `docs/25-marketing-campanhas-afiliados-analytics-e-consolidacao.md`.
+
+O rastreamento deve distinguir visitante anônimo pseudônimo, usuário autenticado, sessão, evento e pedido. A identidade autenticada vem da sessão validada pelo backend; nunca aceitar user_id informado pelo navegador/app. Após login, a associação da sessão anônima recente é limitada e depende de finalidade/base legal e política de privacidade. Logout encerra a associação.
+
+A ingestão deve priorizar eventos relevantes em lotes, com deduplicação, rate limit, schema allowlisted e idempotência. Não registrar mousemove, cada scroll/tecla, renders ou estados cosméticos. Compras e eventos financeiros são registrados pelo backend a partir de transações confirmadas.
+
+Criar agregados diários e mensais para produto, categoria, campanha e canal. Dashboards devem consultar agregados e fontes transacionais, não varrer eventos brutos. Eventos brutos terão retenção curta configurável; a proposta inicial de até 90 dias precisa de validação de privacidade/jurídica. Agregados só podem ser retidos como históricos prolongados quando efetivamente não identificáveis.
+
+A consolidação manual terá simulação, execução idempotente, lock, lotes, reconciliação e auditoria. O expurgo é uma ação separada e só pode ocorrer após verificar agregados. Falha ou divergência bloqueia exclusão. Nunca apagar pedidos, pagamentos, estoque, documentos fiscais, auditoria obrigatória ou evidências financeiras/contratuais de afiliados pela rotina de analytics.
