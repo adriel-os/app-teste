@@ -193,3 +193,21 @@ O saldo pode ser armazenado como projeção para consulta rápida, mas deve ser 
 - Definir matriz inicial de serialização e eventual controle por lote/validade.
 - Definir alçadas de aprovação para ajustes, divergências, perdas e inventários.
 - Definir método de custeio com contador/responsável financeiro.
+
+
+## Fluxo operacional detalhado de recebimento
+
+O recebimento de mercadorias por compra começa no pedido interno e não permite entrada avulsa. A sequência operacional é:
+
+1. **Abrir recebimento:** selecionar pedido de compra, unidade destinatária e fornecedor; carregar linhas e quantidades ainda pendentes.
+2. **Vincular documento fiscal:** registrar os dados/chave da nota e relacioná-la ao pedido. Impedir reutilização indevida do mesmo documento.
+3. **Conferência documental:** comparar fornecedor, estabelecimento/unidade destinatária, produtos/variantes, quantidades e valores com o pedido e a nota. Divergências ficam pendentes.
+4. **Conferência física:** informar por linha quantidades recebidas, aceitas, rejeitadas/avariadas e observações; aceitar recebimento parcial.
+5. **Identificação:** para categorias serializadas, cadastrar cada unidade e seu serial; para categorias com controle por lote, registrar lote/validade. Não inventar serial ausente.
+6. **Inspeção e liberação:** itens que exigem inspeção ou estejam avariados ficam bloqueados/em quarentena. Somente quantidades aceitas e liberadas podem compor o disponível.
+7. **Efetivar entrada:** em uma operação transacional e idempotente, criar GoodsReceipt/Lines e InventoryMovement/Lines, vincular pedido, nota, unidade, responsável e unidades serializadas/lotes; atualizar a projeção de saldo.
+8. **Atualizar pendências:** marcar pedido como parcialmente atendido ou concluído, preservando saldo a receber e permitindo notas/recebimentos adicionais vinculados ao mesmo pedido.
+
+Excesso, substituição, falta, preço divergente, fornecedor ou unidade incorretos não são aceitos silenciosamente. A resolução exige usuário autorizado, justificativa e auditoria; a quantidade divergente não entra no estoque até decisão. Reprocessamentos não podem gerar movimentos duplicados. O recebimento deve permitir anexar comprovantes e registrar data/hora, operador e conferente.
+
+O fluxo acima trata do recebimento por compras. Devoluções de clientes, retorno de OS, ajustes e transferências continuam sendo movimentos separados, com seus próprios motivos e permissões.
