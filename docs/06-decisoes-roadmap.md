@@ -160,3 +160,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - CPF terá somente validação local de formato e dígitos verificadores.
 - A blacklist não comprova identidade nem garante que o nome digitado corresponda ao nome civil oficial; não apresentar o cadastro como oficialmente verificado.
 - Detalhes revisados em docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+### Decisão de escopo — cadastro manual no MVP e plugins sociais futuros
+- No MVP, implementar somente cadastro manual de clientes diretamente na plataforma.
+- Google e Facebook ficam fora do MVP, sem opções visíveis ao cliente e sem fluxos OAuth ativos.
+- Na configuração geral do módulo de clientes haverá uma seção de integrações de cadastro/autenticação com controles individuais para Google e Facebook.
+- Ambos os plugins devem iniciar desabilitados por padrão; somente administrador autorizado poderá habilitá-los futuramente após configuração segura de credenciais/callbacks e teste.
+- Quando desabilitado, o provedor não pode iniciar autenticação nem aparecer na loja. Desativar impede novos fluxos.
+- Manter arquitetura preparada para adapters, sem obrigar a implementação dos provedores sociais no MVP.
+- Especificação: docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
