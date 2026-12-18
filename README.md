@@ -17,6 +17,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/10-compras-de-mercadorias-e-desempenho.md
 - docs/11-analytics-proprios-e-rastreamento-de-produtos.md
 - docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md
+- docs/13-jornada-navegacao-loja-checkout.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
@@ -59,3 +60,6 @@ Cadastro manual no MVP, validação local do CPF, nome completo obrigatório com
 
 ## Escopo de cadastro no MVP
 O MVP terá cadastro manual de clientes na própria plataforma. Google e Facebook serão plugins opcionais futuros, controlados nas configurações gerais do módulo de clientes e desabilitados por padrão. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+## Jornada de navegação e checkout
+A loja terá navegação sem login, busca e carrinho persistentes, detalhes de produto com recomendações contextuais, painel lateral ao adicionar ao carrinho e checkout curto. Metas de UX: 6–7 ações para cliente recorrente com dados salvos e 8–10 para primeiro pedido, além do preenchimento dos dados. Compra como visitante e momento de confirmação de e-mail seguem pendentes de decisão. Ver docs/13-jornada-navegacao-loja-checkout.md.
