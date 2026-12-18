@@ -34,3 +34,5 @@ O projeto Vercel app-teste foi vinculado ao repositório, mas o primeiro deploy 
 5. Compatibilidade técnica de peças sempre validada.
 6. Não armazenar dados completos de cartão.
 7. Nunca versionar chaves secretas ou service-role.
+
+- docs/09-checkout-unico-e-pedidos-por-unidade.md
