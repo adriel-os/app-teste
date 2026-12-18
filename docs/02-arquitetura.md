@@ -119,3 +119,9 @@ Na primeira versão, a unidade expedidora será selecionada automaticamente pelo
 A seleção automática considera estoque reservável, cobertura e restrições logísticas, custo total de entrega e prazo estimado. A política inicial prioriza o menor custo total e usa prazo como critério secundário/desempate. O checkout deve apresentar o resultado consolidado e informar eventuais múltiplas remessas. A escolha manual pelo cliente fica como possibilidade futura, fora do escopo inicial.
 
 A experiência comercial unificada não dispensa a identificação correta do estabelecimento responsável nem a validação das regras fiscais aplicáveis a matriz e filiais.
+
+## Adapter inicial de integração com Bling
+
+Bling será a primeira integração prevista para envio/sincronização de pedidos e retorno das informações de documentos fiscais emitidos. Implementar adapter de infraestrutura (por exemplo, `BlingAdapter`) por trás de portas independentes, como `OrderErpProvider` e `FiscalProvider`. O domínio e os casos de uso não importarão SDKs, modelos nem detalhes HTTP do Bling.
+
+O adapter fará mapeamento de dados, autenticação segura, envio, consulta/recepção de resultados, normalização, correlação de IDs e registro de status. Separar status de envio do pedido e status de emissão fiscal; só considerar nota emitida após confirmação verificável. Projetar idempotência, retentativas controladas e reconciliação. Validar documentação vigente, permissões, limites e o fluxo suportado para matriz/filiais antes de implementar; não presumir que a API realiza automaticamente a divisão fiscal por estabelecimento.
