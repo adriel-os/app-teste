@@ -123,3 +123,17 @@ O pedido de compra deve ser relacionado à nota fiscal que o atende. A conferên
 O pedido é criado e mantido manualmente como registro de controle. Seus estados refletem o acompanhamento interno (rascunho, emitido/registrado, parcialmente atendido, aguardando nota/conferência, concluído ou cancelado); o sistema não envia o pedido ao fornecedor. A data de emissão/registro e a previsão informada manualmente serão usadas nos indicadores de prazo. O lead time será calculado entre a data registrada do pedido e as datas reais de recebimento vinculadas às notas.
 
 Essa regra é específica do fluxo de entrada de mercadorias por compras. Não elimina outros movimentos de estoque legítimos já previstos, como ajustes, devoluções ou transferências, que devem possuir seus próprios motivos, permissões e trilhas de auditoria.
+
+
+## Etapas operacionais do recebimento de mercadorias
+O recebimento será iniciado a partir de um pedido de compra existente e da nota fiscal vinculada, sem fluxo de entrada avulsa por compras:
+1. Selecionar pedido de compra, unidade destinatária e fornecedor; carregar itens e saldos ainda não recebidos.
+2. Registrar documento fiscal e vinculá-lo ao pedido; validar identificação e impedir duplicidade de documento.
+3. Conferir fornecedor, unidade, produtos/variantes, quantidades e valores da nota contra o pedido.
+4. Registrar conferência física por item: quantidade recebida, aceita, rejeitada/avariada e observações; permitir recebimento parcial.
+5. Se houver divergência, manter a linha/quantidade em pendência e bloquear sua entrada até resolução autorizada e auditada.
+6. Para itens serializados, registrar cada unidade individualmente e validar duplicidade; para itens por lote, registrar lote/validade quando a categoria exigir.
+7. Confirmar recebimento das quantidades conciliadas e aceitas; o módulo inventory cria movimento de entrada idempotente na unidade destinatária e atualiza o saldo correspondente.
+8. Atualizar o pedido como parcialmente atendido ou concluído, mantendo quantidades pendentes e histórico de notas/recebimentos.
+
+O registro deverá guardar responsável e data/hora de cada etapa. A entrada física pode ficar em conferência/quarentena quando houver inspeção pendente; só quantidades liberadas ficam disponíveis para venda ou consumo em OS. Detalhes de estoque em docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
