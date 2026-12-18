@@ -215,3 +215,11 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Reabertura será possível somente por ação explícita no painel administrativo, exclusiva do proprietário, com reautenticação, MFA, backup, confirmação reforçada e auditoria.
 - Reabrir o assistente preserva dados operacionais por padrão; limpeza total será ação separada, desabilitada no MVP.
 - Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+### Decisão — modos configuráveis de reinicialização da plataforma
+- A cada solicitação, o proprietário escolhe entre reabrir o bootstrap preservando os dados ou reinicialização completa com apagamento do escopo confirmado.
+- A reinicialização completa só pode prosseguir após backup integral armazenado fora do banco/projeto a apagar, verificação de integridade e possibilidade de restauração; falha ou ausência de backup bloqueia a limpeza.
+- Após limpeza completa bem-sucedida, o estado do bootstrap volta a pending e o acesso ao endereço principal da plataforma apresenta novamente o wizard.
+- A operação exige proprietário, reautenticação, MFA, modo de manutenção, confirmação reforçada e auditoria. Backup e limpeza nunca são implícitos.
+- Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
