@@ -105,3 +105,6 @@ A separação deve aparecer na navegação, nos limites de código e nas permiss
 - Identidade visual, tema claro/escuro e tokens.
 - Wireframes dos fluxos prioritários.
 - Regras de dashboard e indicadores por perfil.
+
+## Ações e dashboard na listagem de produtos
+Na tabela/listagem de produtos, cada linha deverá oferecer duas ações distintas: **Editar produto** e **Ver dashboard**. A primeira abre o fluxo de edição conforme permissões; a segunda abre o dashboard analítico já filtrado para o produto/variante selecionado. O dashboard deve organizar indicadores em grupos de compras/aquisição, vendas e comportamento na loja (visualizações, visitantes, adições/remoções do carrinho, abandono estimado, checkout e compras), com filtros de período e unidade e definições claras das métricas. Ver docs/11-analytics-proprios-e-rastreamento-de-produtos.md.
