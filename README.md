@@ -43,3 +43,6 @@ O cliente compra da empresa em um único checkout e pagamento. Na primeira vers�
 
 ## Integração inicial de pedidos e documentos fiscais
 A primeira integração prevista para envio/sincronização de pedidos e retorno das informações de documentos fiscais será com o Bling, por adapter desacoplado. A confirmação da emissão dependerá de retorno verificável do provedor; detalhes de API e fluxo por estabelecimento serão validados antes da implementação. Consulte docs/04-dominio-dados-integracoes.md e docs/09-checkout-unico-e-pedidos-por-unidade.md.
+
+## Controle manual de compras e entrada de mercadorias
+Pedidos de compra são registros internos manuais, sem envio automático ao fornecedor. No fluxo de compras, nota fiscal de compra e entrada de estoque exigem pedido correspondente vinculado e conferido; não há entrada avulsa por esse módulo. Ver docs/10-compras-de-mercadorias-e-desempenho.md.
