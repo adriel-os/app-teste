@@ -71,3 +71,7 @@ O cadastro administrativo começará por um wizard que distingue peça, produto 
 
 ## Rastreabilidade por número de série
 Unidades físicas de categorias relevantes terão controle individual por serial, inicialmente baterias completas e motores quando aplicável. O sistema identificará a unidade recebida e a unidade efetivamente vendida ou usada em ordem de serviço, mantendo histórico. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+## Gestão de estoque e rastreabilidade
+O estoque será controlado por produto/variante e unidade, com razão de movimentos auditável, reservas atômicas para checkout, transferências com estado em trânsito, baixas por venda e ordem de serviço, inventários, ajustes, devoluções e quarentena. Recebimentos por compra exigem pedido interno e nota vinculada/conferida. Baterias e motores poderão ter rastreabilidade individual por número de série. Ver docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
