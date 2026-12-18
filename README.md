@@ -67,3 +67,7 @@ A loja terá navegação sem login, busca e carrinho persistentes, detalhes de p
 
 ## Cadastro estruturado de produtos, peças e serviços
 O cadastro administrativo começará por um wizard que distingue peça, produto físico e serviço, apresentando formulários próprios e atributos técnicos dinâmicos conforme a categoria (por exemplo, motores e baterias). Produtos e serviços poderão ter galeria de imagens, manuais/PDFs e vídeos, com controle de acesso e publicação. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+## Rastreabilidade por número de série
+Unidades físicas de categorias relevantes terão controle individual por serial, inicialmente baterias completas e motores quando aplicável. O sistema identificará a unidade recebida e a unidade efetivamente vendida ou usada em ordem de serviço, mantendo histórico. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
