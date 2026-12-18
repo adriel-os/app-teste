@@ -187,3 +187,9 @@ Quando a implementação começar, adotar monorepo com `apps/web`, `apps/mobile-
 
 ## Conteúdo dinâmico e design tokens
 A home será renderizada a partir de revisões publicadas de páginas e seções tipadas. Cada tipo de seção terá configuração validada/versionada e renderer responsivo Web e Mobile. O tema visual da loja será armazenado como tokens semânticos Light/Dark allowlisted e validado; Web os converte em CSS variables e React Native em estilos nativos. Não aceitar CSS, JavaScript ou HTML arbitrário vindo do banco.
+
+
+## Marketing e analytics first-party
+O monólito modular terá domínios `marketing` e `analytics`. Marketing gerencia campanhas, tracking links, QR/códigos offline, afiliados e regras de atribuição comercial. Analytics recebe eventos allowlisted em lote, deduplica, mantém sessões pseudônimas, associa sessões elegíveis após autenticação e produz agregados diários/mensais. A API fornece dashboards sobre agregados; não expõe tabelas brutas irrestritamente.
+
+Eventos de navegador/app não são fonte da verdade financeira. Compra, pagamento, cancelamento e devolução derivam dos módulos transacionais. A rotina de consolidação tem execução idempotente, lock, checkpoint, reconciliação e auditoria. Expurgo de eventos brutos é etapa separada, condicionada à verificação do agregado e à política de retenção. Ver docs/25.
