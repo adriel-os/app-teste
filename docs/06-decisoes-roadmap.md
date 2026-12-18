@@ -146,7 +146,7 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Cadastro direto e acesso/cadastro via Google e Facebook por adapters desacoplados.
 - Confirmar e-mail por código de uso único, com expiração e limites de tentativas/reenvios.
 - Permitir dados básicos, contatos, CPF, endereço residencial e múltiplos endereços de entrega.
-- Separar validação de dígitos do CPF da confirmação de titularidade e nome civil por fonte autorizada.
+- Validar localmente formato e dígitos do CPF; não realizar consulta oficial de titularidade ou confirmação externa do nome civil.
 - Não tratar nome digitado como nome fiscal confirmado sem validação confiável; validar exigências fiscais com contador/provedor.
 - Não presumir que login social fornece CPF ou endereço.
 - Proteger dados pessoais, tokens e códigos com mascaramento, controle de acesso, auditoria e cuidados LGPD.
