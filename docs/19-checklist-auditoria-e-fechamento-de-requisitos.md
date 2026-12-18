@@ -1053,3 +1053,36 @@ O documento 22 complementa este checklist; não altera automaticamente os status
 - [ ] Definir mapa de telas e matriz de paridade Cliente/Admin.
 - [ ] Definir autenticação, secure storage, push, deep links e operação offline limitada.
 - [ ] Validar Android/iOS, acessibilidade, rede instável e builds por ambiente.
+
+
+---
+
+# 13. Marketing, analytics e retenção — complemento da revisão
+
+## 13.1 Campanhas, links e afiliados — P1
+- [ ] Aprovar taxonomia de canais, fontes, mídias e campanhas.
+- [ ] Definir cadastro, status e ciclo de vida das campanhas.
+- [ ] Definir links curtos first-party, QR Codes e códigos de panfletagem por arte/lote/região/evento.
+- [ ] Definir cadastro de afiliados, termos e regras comerciais versionadas.
+- [ ] Definir janela/modelo de atribuição e prioridade de cupom/link.
+- [ ] Definir prevenção de fraude e revisão humana.
+- [ ] Definir se/como comissão será calculada e conciliada.
+
+## 13.2 Rastreamento e privacidade — P0
+- [ ] Aprovar taxonomia de eventos e payload mínimo.
+- [ ] Definir identificador anônimo first-party, sessão e expiração.
+- [ ] Definir associação anon → conta no login e comportamento no logout.
+- [ ] Validar base legal, transparência, consentimento quando aplicável e direitos do titular.
+- [ ] Separar analytics, auditoria, segurança e transações.
+- [ ] Garantir que compra/pagamento derivem do backend, nunca de pixel do navegador.
+- [ ] Definir limites de lote, rate limit, deduplicação e índices.
+
+## 13.3 KPIs e consolidação — P0
+- [ ] Aprovar catálogo de KPIs, fórmulas, denominadores, timezone e filtros.
+- [ ] Definir agregados diários/mensais por produto, categoria, campanha e canal.
+- [ ] Definir retenção por classe de dado com validação jurídica/privacidade.
+- [ ] Implementar simulação e execução idempotente de consolidação.
+- [ ] Verificar contagens/totais/checksums antes de qualquer expurgo.
+- [ ] Separar botão/ação de consolidação da ação de expurgo.
+- [ ] Testar falhas, reexecução, concorrência e divergência.
+- [ ] Garantir que dados transacionais/legais não sejam atingidos.
