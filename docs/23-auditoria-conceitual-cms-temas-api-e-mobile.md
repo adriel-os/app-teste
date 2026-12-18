@@ -450,3 +450,7 @@ A revisão não alterou branch protection, configurações Vercel, workflows, sc
 - Credenciais de banco restritas por schema e prova de isolamento no projeto Supabase compartilhado.
 
 As funcionalidades acima são parte do escopo de produto solicitado. As escolhas técnicas são a recomendação desta auditoria; devem ser confirmadas e comprovadas nas PoCs antes de produção.
+
+
+## Marketing e analytics first-party
+O módulo de Marketing e analytics é detalhado em docs/25. A API deve expor recursos versionados para campanhas, links/QR, afiliados, relatórios agregados e execução administrativa de consolidação. Endpoints de ingestão de eventos são públicos apenas no sentido de acessíveis ao cliente; exigem validação, rate limit, deduplicação e regras de privacidade. A API não expõe consulta irrestrita de eventos brutos. Execução e expurgo exigem permissões elevadas e auditoria.
