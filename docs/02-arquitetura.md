@@ -147,3 +147,8 @@ Adicionar capacidade de analytics first-party ao monólito, com ingestão de eve
 Na listagem de produtos, a interface oferecerá as ações de edição e abertura do dashboard daquele produto. O dashboard consolida compras/aquisição, vendas e eventos de comportamento (visualização, adição, alteração de quantidade, remoção, abandono estimado, checkout e compra), com segmentação permitida entre usuário autenticado e visitante anônimo pseudônimo. O servidor valida e persiste eventos; conversões financeiras derivam de eventos transacionais confirmados.
 
 Não usar fingerprinting invasivo nem enviar dados sensíveis para analytics. Aplicar retenção, minimização, autorização, consentimento/base legal quando aplicável e direitos dos titulares. Definições em docs/11-analytics-proprios-e-rastreamento-de-produtos.
+
+## Identidade de clientes e login social
+O módulo de identidade oferecerá cadastro direto e adapters independentes para Google e Facebook. A conta interna é canônica; vínculos externos usam issuer/provedor e subject estável. Validar OAuth/OIDC (state, nonce, PKCE quando aplicável, issuer, audience, assinatura e expiração); não vincular contas apenas por coincidência de e-mail. Cadastro direto confirma e-mail por código de uso único com expiração e limites. Endereços são registros associados ao cliente e pedidos guardam snapshot do endereço utilizado.
+
+CPF terá validação sintática separada de validação de titularidade/nome civil. Definir porta CpfIdentityVerificationProvider e integrar somente fontes autorizadas. Não presumir que Google/Facebook fornecem CPF ou endereço. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
