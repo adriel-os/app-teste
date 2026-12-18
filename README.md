@@ -27,7 +27,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - GitHub para versionamento
 
 ## Estado e cautelas
-O projeto Supabase escolhido é CRM Platform Development, ref dggscdehvumxtaggxmci, região sa-east-1. A restauração foi solicitada e chegou a reportar COMING_UP; confirmar ACTIVE_HEALTHY antes de qualquer operação. Inspecionar tabelas e políticas existentes para preservar o CRM antes de criar estruturas da loja.
+O projeto Supabase escolhido é CRM Platform Development, ref dggscdehvumxtaggxmci, região sa-east-1. Status verificado em 17/12/2026: ACTIVE_HEALTHY. Antes de qualquer alteração, inspecionar tabelas e políticas existentes para preservar o CRM. Inspecionar tabelas e políticas existentes para preservar o CRM antes de criar estruturas da loja.
 
 O projeto Vercel app-teste foi vinculado ao repositório, mas o primeiro deploy falhou porque o repositório estava vazio. A inclusão de código-fonte e configuração ainda é necessária.
 
