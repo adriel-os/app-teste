@@ -132,3 +132,9 @@ Guardar separadamente custo negociado, custo fiscal/documentado, descontos, fret
 O dashboard por produto/unidade/fornecedor deverá medir quantidade comprada/recebida, custos e sua evolução, lead time até primeiro recebimento e recebimento integral, atrasos, compras no prazo, giro, vendas, receita e margem estimada. Calcular métricas de prazo com datas de emissão, previsão e recebimentos reais; mostrar média, mediana e quantidade de observações, separando pedidos abertos dos concluídos.
 
 O fluxo deverá funcionar no CRM sem depender inicialmente de integração externa de compras. A integração Bling já prevista para pedidos de venda e documentos fiscais de saída não implica suporte confirmado a pedido de compra ou nota fiscal de entrada. Avaliar APIs e permissões específicas antes de automatizar esse fluxo.
+
+## Regra de controle manual e bloqueio de entrada sem pedido e nota
+
+O módulo de compras é um controle interno 100% manual: a equipe registra o pedido e atualiza seu acompanhamento, sem envio automático ao fornecedor ou workflow automatizado de aprovação. Para o fluxo de compras, a entrada de nota fiscal e a atualização do estoque exigem obrigatoriamente um pedido de compra interno correspondente e uma nota fiscal de compra vinculada e conferida.
+
+Não permitir entrada avulsa de mercadoria pelo módulo de compras. A quantidade movimentada para estoque deve corresponder às linhas da nota conciliadas com o pedido e aceitas na conferência. Notas/recebimentos parciais podem atender parte do pedido, mantendo o restante pendente. Divergências devem bloquear a efetivação da entrada até resolução autorizada e auditada. Outros tipos legítimos de movimento (ajuste, devolução, transferência) permanecem em fluxos próprios, com motivo e permissões específicos.
