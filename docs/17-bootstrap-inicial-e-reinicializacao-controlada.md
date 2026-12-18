@@ -211,3 +211,55 @@ Se o usuário escolher reabrir apenas o assistente, manter a conta proprietária
 - Confirmar os campos legais da loja que serão obrigatórios no primeiro acesso, considerando que CNPJ/razão social podem depender da formalização da empresa.
 - Definir se a conta proprietária inicial deverá obrigatoriamente ativar MFA no primeiro login ou antes de operações administrativas críticas.
 - Revisar a taxonomia e os seis produtos demonstrativos antes de executar a carga inicial.
+## Proteção reforçada contra uso malicioso ou conta comprometida
+
+A reinicialização é uma operação de alto risco e deve ser tratada como ação administrativa crítica, não como uma funcionalidade comum do painel. O objetivo é impedir que o roubo de senha, sessão, cookie, token ou mesmo de uma única conta administrativa seja suficiente para apagar a plataforma.
+
+### Separação de funções e aprovação em duas pessoas
+
+- Para **reinicialização completa**, exigir duas contas individuais distintas: um proprietário inicia a solicitação e outro administrador de segurança, previamente autorizado, aprova. O solicitante não pode aprovar a própria operação.
+- As duas pessoas devem autenticar-se novamente, cada uma com MFA próprio e sessão independente. Não aceitar duas aprovações da mesma conta, navegador ou sessão.
+- A aprovação deve estar vinculada criptograficamente à solicitação, ao ambiente, ao escopo exato, ao modo completo e ao identificador/checksum do backup. Qualquer alteração nesses dados invalida as aprovações.
+- Se não houver segundo aprovador cadastrado e validado, a reinicialização completa fica indisponível. Não criar atalho de emergência que permita a uma única conta apagar tudo.
+- Para reabertura preservando dados, exigir proprietário, reautenticação forte, MFA e confirmação reforçada; a operação também é auditada.
+
+### Autenticação forte e proteção de sessão
+
+- Exigir MFA resistente a phishing, preferencialmente passkeys/WebAuthn ou chave física FIDO2, para proprietário e aprovador. TOTP pode ser alternativa temporária com controles adicionais; SMS não deve ser fator principal para esta ação.
+- Exigir reautenticação imediatamente antes de iniciar e novamente antes da aprovação final. Não aceitar apenas uma sessão antiga já autenticada.
+- Invalidar ou rotacionar sessões após mudança de credenciais, alteração de papéis, suspeita de comprometimento e conclusão de reset.
+- Cookies Secure, HttpOnly e SameSite, proteção CSRF, validação de Origin/Host, proteção contra replay e tokens de uso único com validade curta.
+- Aplicar rate limit, detecção de tentativas anormais e bloqueio temporário com alertas; não revelar ao atacante quais verificações internas falharam.
+- Não confiar em IP, geolocalização, user-agent ou confirmação por e-mail como fator de autenticação suficiente. Esses sinais podem apoiar detecção, nunca substituir MFA e aprovação separada.
+
+### Janela de segurança e cancelamento
+
+- Depois da segunda aprovação, iniciar uma janela de espera configurável (recomendação inicial: 24 horas) antes do apagamento definitivo.
+- Durante a janela, notificar os contatos de segurança cadastrados e exibir a solicitação pendente no painel. Permitir cancelamento por qualquer proprietário autorizado ou pelo responsável de segurança.
+- Notificações devem informar ambiente, escopo, solicitante, aprovador, horário previsto e canal seguro para cancelar; nunca incluir segredos ou links que autorizem a operação sem autenticação.
+- Qualquer mudança de escopo, backup, credenciais, papéis, risco detectado ou estado do sistema cancela as aprovações e exige novo ciclo.
+- Se houver alerta de comprometimento, disputa entre administradores ou indisponibilidade de auditoria/backup, suspender a execução automaticamente.
+
+### Isolamento do mecanismo destrutivo
+
+- A rota de reset não deve ser pública nem acessível por API genérica; implementar caso de uso server-side dedicado, com autorização explícita por ação e escopo.
+- Não permitir que o frontend envie SQL, nomes de tabelas, comandos, caminhos de storage ou escopo arbitrário para exclusão. O servidor usa plano fechado e versionado de operações permitidas.
+- Credenciais capazes de apagar banco, storage ou backups não devem ficar disponíveis ao processo web normal, navegador, funções comuns ou credenciais de runtime da aplicação.
+- A execução destrutiva deve ocorrer em worker/ambiente isolado, com credencial de curta duração, privilégio mínimo, escopo limitado ao ambiente confirmado e liberação somente após validar as duas aprovações, a espera e o backup.
+- Separar credenciais de produção, homologação e desenvolvimento. Exibir o ambiente de forma destacada e exigir confirmação literal do identificador do ambiente; bloquear reset de produção por fluxo de teste.
+- Backup deve residir em conta/projeto de armazenamento separado, com criptografia, versionamento e retenção imutável/Object Lock quando suportado. A aplicação que executa o reset não pode apagar nem sobrescrever o backup.
+- As chaves de backup e destruição devem ser segregadas; nenhuma credencial única pode simultaneamente autorizar a exclusão dos dados originais e do backup.
+
+### Auditoria, alertas e resposta a incidentes
+
+- Registrar em trilha append-only fora do banco alvo: solicitação, aprovações, fatores de autenticação (sem segredos), ambiente, escopo, backup, checksum, janela, cancelamentos, início/fim e resultado por etapa.
+- Enviar alertas para canais de segurança independentes do login administrativo (por exemplo, e-mail e canal operacional separado), com opção de confirmar ou contestar a solicitação.
+- Alertar também sobre alteração de MFA, inclusão/remoção de aprovadores, mudança de papel proprietário, falhas de backup, tentativas de reset, cancelamentos e uso de credenciais de destruição.
+- Manter plano documentado de resposta a incidente: revogar sessões e tokens, suspender reset, preservar logs, rotacionar segredos e restaurar backup em ambiente limpo quando necessário.
+- Testar periodicamente restauração, controles de aprovação e cancelamento em ambiente não produtivo. Um backup não testado não deve ser considerado garantia de recuperação.
+
+### Regra de falha segura
+
+Qualquer falha ou incerteza em identidade, MFA, aprovação dupla, espera, integridade do backup, auditoria, isolamento de credenciais ou identificação do ambiente deve resultar em **não executar a limpeza**. O sistema deve manter os dados originais intactos e registrar o bloqueio. Não deve existir override por suporte, API, banco de dados ou variável de ambiente sem processo de recuperação separado, controlado e auditado.
+
+Esses controles reduzem substancialmente o risco, mas não constituem garantia absoluta contra comprometimento simultâneo de administradores, infraestrutura, provedor cloud ou credenciais privilegiadas. A segurança depende também da configuração e operação dos provedores, monitoramento e testes de recuperação.
