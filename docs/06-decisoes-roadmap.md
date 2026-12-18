@@ -198,3 +198,11 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Vendas e ordens de serviço registrarão baixas vinculadas ao pedido/OS; consumo em OS identifica peças e unidades serializadas utilizadas.
 - Ajustes, inventários, devoluções, perdas e quarentena terão fluxos separados, motivos e permissões.
 - Especificação: docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
+
+
+### Decisão — árvore de categorias em tabela auto-referenciada
+- Categorias e subcategorias usarão uma única tabela Category, com `parent_category_id` apontando para `Category.id`; raiz terá pai nulo.
+- Suportar vários níveis, ordenação de irmãs e operações administrativas para criar, mover, reordenar e arquivar categorias.
+- Impedir autorreferência e ciclos indiretos no servidor.
+- Atributos serão associados por CategoryAttribute e herdados de todos os ancestrais; subcategorias poderão acrescentar atributos específicos e ajustar configurações permitidas sem reinterpretar ou apagar valores históricos.
+- Especificação: docs/16-categorias-hierarquicas-e-atributos-herdados.md.
