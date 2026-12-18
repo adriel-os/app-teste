@@ -135,3 +135,7 @@ O pedido de compra pertence à unidade compradora. O recebimento físico gera mo
 O dashboard agrega dados de compras e vendas por produto, fornecedor e unidade, preservando datas e custos históricos. Métricas de prazo devem distinguir primeiro recebimento e recebimento integral, apresentar média/mediana e separar pedidos concluídos dos ainda abertos.
 
 A integração Bling definida anteriormente para pedidos de venda e documentos fiscais de saída não deve ser presumida como integração de compras/notas de entrada. O módulo funciona inicialmente dentro do CRM; uma integração futura dependerá de validação específica da API e da conta.
+
+## Regra do módulo de compras — operação manual e entrada condicionada
+
+O módulo purchasing é um controle interno manual: registra pedidos de compra, datas e previsões informadas pela equipe, sem integração para envio automático ao fornecedor nem aprovação automatizada. O caso de uso de entrada de mercadoria deve exigir pedido de compra correspondente e documento fiscal de compra vinculado/conferido. Bloquear entrada avulsa pelo módulo purchasing e limitar movimentos às quantidades conciliadas e aceitas. Suportar atendimento parcial, múltiplas notas vinculadas ao mesmo pedido quando aplicável e resolução auditável de divergências. Outros movimentos de estoque continuam em casos de uso próprios.
