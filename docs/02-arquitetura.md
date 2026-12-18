@@ -97,3 +97,9 @@ O domínio de parcelamento deve distinguir condições apresentadas pelo gateway
 O cadastro principal da loja no CRM será a fonte de verdade para os dados institucionais e operacionais da empresa. Esse cadastro deverá suportar uma ou mais unidades, distinguindo matriz e filiais. Cada unidade terá endereço completo, CEP, contatos, situação ativa/inativa e dados operacionais de expedição. O módulo de logística consultará essa estrutura por meio de uma porta de aplicação, sem manter endereço de origem fixo em código ou duplicar cadastro de loja.
 
 Na cotação, o caso de uso receberá a unidade de expedição selecionada para o pedido e obterá dela o endereço de origem. A seleção poderá ser automática por regra operacional ou explícita pela equipe; a política de escolha da unidade ainda será configurada. O endereço efetivamente usado será registrado como snapshot no pedido/cotação para preservar histórico mesmo que o cadastro da unidade mude.
+
+
+## Seleção da origem logística por item e otimização do frete
+O estoque será independente por unidade (matriz/filial). Para cada item do carrinho, o sistema deverá identificar as unidades que possuem quantidade disponível e reservável. Quando o mesmo SKU puder ser expedido por mais de uma unidade, o motor de fulfillment/frete deverá comparar as alternativas válidas e priorizar a opção mais vantajosa ao cliente, considerando custo total de entrega e prazo estimado, além de restrições operacionais e comerciais.
+
+A seleção pode resultar em uma única unidade expedidora para todo o pedido ou em múltiplas remessas quando isso for permitido e realmente vantajoso. A possibilidade de dividir o pedido deve considerar custo combinado, prazo por pacote, estoque, disponibilidade das transportadoras e complexidade operacional. Não prometer que dividir sempre reduz o frete. A política de otimização deverá ser configurável e explicável; o checkout mostrará o custo e o prazo finais antes da confirmação.
