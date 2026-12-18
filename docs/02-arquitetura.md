@@ -103,3 +103,11 @@ Na cotação, o caso de uso receberá a unidade de expedição selecionada para 
 O estoque será independente por unidade (matriz/filial). Para cada item do carrinho, o sistema deverá identificar as unidades que possuem quantidade disponível e reservável. Quando o mesmo SKU puder ser expedido por mais de uma unidade, o motor de fulfillment/frete deverá comparar as alternativas válidas e priorizar a opção mais vantajosa ao cliente, considerando custo total de entrega e prazo estimado, além de restrições operacionais e comerciais.
 
 A seleção pode resultar em uma única unidade expedidora para todo o pedido ou em múltiplas remessas quando isso for permitido e realmente vantajoso. A possibilidade de dividir o pedido deve considerar custo combinado, prazo por pacote, estoque, disponibilidade das transportadoras e complexidade operacional. Não prometer que dividir sempre reduz o frete. A política de otimização deverá ser configurável e explicável; o checkout mostrará o custo e o prazo finais antes da confirmação.
+
+
+## Checkout único com pedidos internos por unidade
+A compra do cliente será representada por um checkout/pedido principal (pedido-pai), que agrega todos os itens e centraliza a experiência de pagamento. Após a definição do plano de atendimento, o sistema criará pedidos operacionais filhos, um por unidade expedidora responsável pelos itens. Cada pedido-filho terá seus próprios itens/alocações, reserva de estoque, expedição, status operacional e dados fiscais do estabelecimento emissor.
+
+O pagamento será iniciado uma única vez no checkout para o total consolidado. O domínio de pagamentos manterá a transação central e suas alocações financeiras aos pedidos-filhos, permitindo conciliação, baixa de recebíveis e eventual cancelamento/reembolso parcial por unidade/item, conforme suporte do gateway. Não criar cobranças duplicadas para cada pedido-filho. A confirmação do pagamento deve atualizar o pedido-pai e propagar estados coerentes aos filhos de forma idempotente.
+
+A emissão fiscal será vinculada ao estabelecimento expedidor/pedido-filho conforme configuração fiscal validada. A estrutura técnica deve suportar documentos fiscais separados por unidade; a obrigatoriedade e os dados do emitente dependem do enquadramento, inscrição e orientação contábil/fiscal aplicáveis. Ver docs/09-checkout-unico-e-pedidos-por-unidade.md.
