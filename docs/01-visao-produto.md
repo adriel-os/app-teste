@@ -51,3 +51,9 @@ O histórico permitirá medir prazo entre emissão do pedido e chegada da mercad
 ## Regra de controle manual de compras e entrada fiscal
 
 O pedido de compra será um registro de controle interno, preenchido e acompanhado manualmente pela equipe; a plataforma não enviará pedidos automaticamente aos fornecedores nem exigirá um fluxo de aprovação automatizado. No módulo de compras, a entrada da nota fiscal de compra e a atualização do estoque somente poderão ocorrer quando houver um pedido de compra interno correspondente e a nota estiver vinculada e conferida contra ele. Não será permitida entrada avulsa de mercadoria por esse fluxo. Recebimentos parciais e notas que atendam parcialmente o pedido deverão manter o saldo pendente e histórico. Detalhes em docs/10-compras-de-mercadorias-e-desempenho.md.
+
+## Dashboard e rastreamento próprio por produto
+
+Na listagem administrativa de produtos, cada registro terá as ações **Editar produto** e **Ver dashboard**. O dashboard apresentará dados de compras, custos, vendas e comportamento na loja: visualizações, visitantes/sessões, adições e remoções do carrinho, abandono estimado, checkout e compras concluídas. Deve separar visitantes autenticados e anônimos, sem identificar nominalmente visitantes anônimos.
+
+O rastreamento será first-party e armazenado no banco de dados da própria plataforma. Não dependerá de analytics externo como fonte principal. Remoção explícita de item, abandono de carrinho e cancelamento de pedido serão métricas diferentes. A coleta respeitará privacidade, LGPD, minimização de dados, retenção e permissões. Detalhamento em docs/11-analytics-proprios-e-rastreamento-de-produtos.
