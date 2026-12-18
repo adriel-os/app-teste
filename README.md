@@ -55,4 +55,7 @@ A listagem de produtos terá ações de edição e dashboard. O dashboard reúne
 
 
 ## Cadastro e identidade dos clientes
-Cadastro direto com confirmação de e-mail por código, login social via Google/Facebook, validação local do CPF, nome completo obrigatório com pelo menos duas palavras e blacklist administrativa de nomes proibidos, além de endereços residencial e de entrega. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+Cadastro manual no MVP, validação local do CPF, nome completo obrigatório com pelo menos duas palavras e blacklist administrativa de nomes proibidos, além de endereços residencial e de entrega. Google/Facebook ficam como plugins futuros, desabilitados por padrão. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+## Escopo de cadastro no MVP
+O MVP terá cadastro manual de clientes na própria plataforma. Google e Facebook serão plugins opcionais futuros, controlados nas configurações gerais do módulo de clientes e desabilitados por padrão. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
