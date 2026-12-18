@@ -118,3 +118,26 @@ O formulário deverá oferecer uma galeria ordenável de imagens, anexos PDF (ma
 
 ## Configuração inicial e reinicialização do bootstrap
 No primeiro acesso, apresentar wizard protegido para dados da loja, administrador proprietário, revisão e inicialização. Depois de concluído, o wizard não volta a aparecer em acessos comuns. Nas configurações administrativas haverá ação restrita ao proprietário para reabrir o assistente, com explicação de impacto, reautenticação, MFA, backup e confirmação reforçada. A ação padrão preserva dados operacionais; qualquer limpeza total será separada e não habilitada no MVP. Dados da loja continuam editáveis nas configurações comuns sem reinicialização. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+---
+
+## Editor visual de páginas e home
+
+O módulo de configurações da loja incluirá um editor de páginas baseado em seções tipadas. O administrador poderá incluir, configurar, reordenar, duplicar, ocultar, excluir e publicar seções; visualizar previews em desktop, tablet e mobile; salvar rascunhos; consultar histórico e restaurar uma versão. O sistema não permitirá HTML, JavaScript ou CSS livre.
+
+Seções iniciais: banner/hero; faixa de anúncio; grade/carrossel de banners; vitrine de produtos selecionados; produtos por categoria; mais vendidos/novidades/ofertas; categorias; marcas; serviços/oficina; conteúdo editorial; benefícios; passo a passo; avaliações/depoimentos com origem verificada; FAQ e artigos/guias.
+
+Topo/barra de anúncio, cabeçalho, busca, menus, navegação mobile e rodapé são elementos globais da loja e terão editor próprio. O menu deverá suportar níveis e comportamento mobile (drawer/accordion), com rótulos, destinos, ícones opcionais e ordem. Cabeçalho e menu não podem ser arrastados para o meio da página.
+
+Todas as seções possuem layouts responsivos predefinidos. O editor oferece parâmetros limitados por breakpoint (colunas, orientação, proporção de imagem, ordem, alinhamento e espaçamento por token). No celular, reordenação deve ser possível por controles de mover para cima/baixo além de drag-and-drop.
+
+A publicação valida configurações, referências, mídia, links, texto alternativo e responsividade; produz revisão imutável; invalida cache da loja; registra autor e horário. Preview é privado, não indexável e usa token curto. Preço e disponibilidade são obtidos das fontes transacionais, não congelados dentro da configuração CMS.
+
+## Temas Light/Dark
+
+O módulo de aparência permitirá personalizar tokens semânticos do shadcn/ui separadamente para Light e Dark, com preview de componentes, presets, restauração, salvamento de rascunho, publicação, histórico e verificação de contraste. Não aceitar CSS livre ou cores não validadas. Os pares foreground/surface devem ser revisados para texto, ícones, botões, inputs, bordas, foco, estados e gráficos.
+
+A preferência individual será Light, Dark ou System e não altera a paleta global da loja. A interface administrativa também poderá alternar sua aparência. A fonte de tokens será compartilhada com os apps React Native, que converterão os mesmos tokens para estilos nativos.
+
+Detalhamento de modelo, segurança, CMS, tokens e publicação: docs/23-auditoria-conceitual-cms-temas-api-e-mobile.md.
