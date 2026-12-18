@@ -178,3 +178,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Campos estruturais como fornecedor, origem, SKU e número de série mantêm modelagem própria; serialização é por unidade física quando aplicável.
 - Produtos e serviços poderão ter galeria de imagens, manuais/PDFs e vídeos/tutoriais, com visibilidade pública ou interna e controles de upload.
 - Especificação: docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+### Decisão aprovada — rastreabilidade individual por número de série
+- Controlar o número de série de cada unidade física nas categorias em que a rastreabilidade for relevante.
+- Categorias iniciais contempladas: baterias completas e motores, conforme aplicabilidade e existência de serial do fabricante.
+- No recebimento, registrar cada unidade; na venda, transferência ou consumo em ordem de serviço, identificar a unidade exata e manter histórico de origem, localização e destino.
+- Número ausente/ilegível será tratado por exceção autorizada e auditada; não inventar serial do fabricante.
+- A regra será configurável por categoria, sem exigir serialização de todo o catálogo.
+- Especificação: docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
