@@ -125,3 +125,13 @@ A experiência comercial unificada não dispensa a identificação correta do es
 Bling será a primeira integração prevista para envio/sincronização de pedidos e retorno das informações de documentos fiscais emitidos. Implementar adapter de infraestrutura (por exemplo, `BlingAdapter`) por trás de portas independentes, como `OrderErpProvider` e `FiscalProvider`. O domínio e os casos de uso não importarão SDKs, modelos nem detalhes HTTP do Bling.
 
 O adapter fará mapeamento de dados, autenticação segura, envio, consulta/recepção de resultados, normalização, correlação de IDs e registro de status. Separar status de envio do pedido e status de emissão fiscal; só considerar nota emitida após confirmação verificável. Projetar idempotência, retentativas controladas e reconciliação. Validar documentação vigente, permissões, limites e o fluxo suportado para matriz/filiais antes de implementar; não presumir que a API realiza automaticamente a divisão fiscal por estabelecimento.
+
+## Módulo de compras de mercadorias
+
+Adicionar o módulo `purchasing` ao monólito modular, responsável por pedidos de compra a fornecedores, acompanhamento de entrega, recebimentos parciais/totais, conciliação de notas fiscais de entrada e histórico de custos. Ele coordena estoque e cadastro de fornecedores por interfaces, sem assumir a responsabilidade interna desses módulos.
+
+O pedido de compra pertence à unidade compradora. O recebimento físico gera movimentos de estoque na unidade correspondente somente para quantidades conferidas/aceitas, com idempotência e auditoria. O documento fiscal de entrada é registrado e conciliado separadamente; a regra para entrada física antes da nota será configurada após validação contábil/operacional.
+
+O dashboard agrega dados de compras e vendas por produto, fornecedor e unidade, preservando datas e custos históricos. Métricas de prazo devem distinguir primeiro recebimento e recebimento integral, apresentar média/mediana e separar pedidos concluídos dos ainda abertos.
+
+A integração Bling definida anteriormente para pedidos de venda e documentos fiscais de saída não deve ser presumida como integração de compras/notas de entrada. O módulo funciona inicialmente dentro do CRM; uma integração futura dependerá de validação específica da API e da conta.
