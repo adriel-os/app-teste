@@ -168,3 +168,7 @@ O domínio inventory controla quantidades físicas, reservadas, bloqueadas, disp
 
 ## Categorias auto-referenciadas e atributos herdados
 Category será uma única entidade/tabela com `parent_category_id` autorreferenciado e anulável para categorias-raiz, suportando profundidade arbitrária, ordenação entre irmãs e validação contra ciclos. CategoryAttribute associa AttributeDefinition à categoria; ao montar o formulário, combinar atributos locais e herdados de todos os ancestrais, consolidando pela chave estável e preservando valores históricos em mudanças na árvore. Projeções de caminho/closure, se necessárias, serão derivadas da relação canônica. Ver docs/16-categorias-hierarquicas-e-atributos-herdados.md. Não executar DDL antes de inspecionar o CRM e obter aprovação.
+
+
+## Estado de bootstrap e carga inicial
+Conceitos: PlatformBootstrapState (status, completed_at/by, bootstrap_version, seed_version e referências à loja/unidade principal), BootstrapSeedRun/SeedRegistry (chaves estáveis e versão aplicada) e configuração da loja vinculada ao cadastro central da empresa. O primeiro administrador é criado pelo Supabase Auth e associado a um perfil Owner/PlatformOwner; senha não é persistida no domínio. Seeds de categorias usam Category e parent_category_id; produtos demonstrativos usam identificadores estáveis e flag is_demo, draft e indisponível para venda, sem preço ou saldo fictício. Reinicialização administrativa reabre o wizard sem apagar dados operacionais por padrão. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
