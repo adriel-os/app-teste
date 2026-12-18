@@ -151,3 +151,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Não presumir que login social fornece CPF ou endereço.
 - Proteger dados pessoais, tokens e códigos com mascaramento, controle de acesso, auditoria e cuidados LGPD.
 - Especificação: docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+### Correção de decisão — validação de nome e CPF sem confirmação oficial
+- Não implementar consulta oficial de titularidade do CPF nem confirmação externa do nome civil.
+- Campo nome completo obrigatório, não vazio e com pelo menos duas palavras.
+- Aplicar blacklist de nomes proibidos, administrável por equipe autorizada no painel e com auditoria.
+- Normalizar caixa, acentos e espaços para comparação; inicialmente comparar o nome completo com entradas ativas, evitando bloqueio por palavra isolada sem decisão administrativa explícita.
+- CPF terá somente validação local de formato e dígitos verificadores.
+- A blacklist não comprova identidade nem garante que o nome digitado corresponda ao nome civil oficial; não apresentar o cadastro como oficialmente verificado.
+- Detalhes revisados em docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
