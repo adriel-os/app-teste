@@ -1,6 +1,6 @@
 # 19 — Checklist de Auditoria e Fechamento de Requisitos
 
-**Status geral:** Em elaboração  
+**Status geral:** Em elaboração — DEC-001 confirmada; controles técnicos dos ambientes ainda pendentes  
 **Objetivo:** fechar as lacunas dos documentos 01–18 antes do desenvolvimento funcional, com decisões explícitas, critérios de aceite e rastreabilidade.
 
 ## Como usar este documento
@@ -34,29 +34,31 @@ Para cada decisão relevante, registrar: ID, contexto, opções consideradas, op
 
 ## 1.1 Ambientes DEV, STAGING e PROD
 **Prioridade:** P0  
-**Status:** Aguardando confirmação
+**Status:** Decisão de topologia confirmada; controles e validação técnica pendentes
 
 Checklist:
 - [ ] Definir onde roda o desenvolvimento local.
-- [ ] Definir se DEV e STAGING usarão Supabase local ou projeto(s) cloud.
+- [x] Definir separação por schemas no mesmo projeto Supabase: `app_dev`, `app_staging` e `public`.
 - [ ] Definir o isolamento de banco, Auth, Storage, Edge Functions e segredos por ambiente.
-- [ ] Definir o papel do projeto Supabase novo `app-teste-production`.
+- [x] Definir o projeto `app-teste-production` como projeto Supabase que hospeda os três schemas.
 - [ ] Definir a associação entre Vercel Development, Preview e Production.
 - [ ] Definir branches e regras de promoção entre ambientes.
 - [ ] Definir dados fictícios/anonimizados para DEV e STAGING.
 - [ ] Proibir uso de dados reais de clientes em ambientes não produtivos sem base e controles aprovados.
 
 Estratégia:
-1. Comparar custo, isolamento e complexidade de Supabase local versus projetos cloud separados.
-2. Avaliar explicitamente o risco de schemas diferentes no mesmo projeto: schemas não isolam automaticamente Auth, Storage, funções, recursos e credenciais.
-3. Escolher uma topologia que evite que testes afetem produção.
-4. Documentar matriz ambiente × aplicação × banco × Auth × Storage × secrets.
-5. Validar a topologia com um teste de conexão e uma prova de isolamento antes de criar tabelas de negócio.
+1. Manter a decisão aprovada: um projeto Supabase com schemas `app_dev`, `app_staging` e `public`.
+2. Definir explicitamente como cada aplicação/ambiente seleciona seu schema, sem depender de configuração implícita.
+3. Tratar Auth, Storage, Edge Functions, credenciais e recursos compartilhados como riscos separados: schemas não garantem isolamento desses serviços.
+4. Definir controles para impedir que DEV/STAGING executem operações sobre dados de produção.
+5. Documentar a matriz ambiente × aplicação × schema × Auth × Storage × secrets.
+6. Validar o isolamento com testes negativos e positivos antes de criar tabelas de negócio.
 
 Critério de confirmação:
-- [ ] Diagrama de ambientes aprovado.
-- [ ] Matriz de isolamento aprovada.
-- [ ] Teste demonstra que ações de DEV/STAGING não alteram dados nem recursos de PROD.
+- [x] Topologia aprovada: `app_dev`, `app_staging` e `public` no projeto `app-teste-production`.
+- [ ] Diagrama e matriz de responsabilidades/isolamento documentados.
+- [ ] Testes demonstram que ações de DEV/STAGING não alteram dados de PROD.
+- [ ] Riscos de Auth, Storage, Edge Functions e credenciais compartilhados tratados e aceitos.
 
 ## 1.2 Estratégia de migrations e banco
 **Prioridade:** P0  
@@ -966,7 +968,7 @@ Critério de confirmação:
 
 Os itens abaixo devem ser discutidos em sessões curtas, por bloco. As perguntas devem ser respondidas uma de cada vez, com uma recomendação e impactos apresentados antes da confirmação.
 
-- [ ] **DEC-001 — Ambientes Supabase:** DEV/STAGING locais ou projetos cloud separados? Não considerar schemas distintos no mesmo projeto como isolamento completo.
+- [x] **DEC-001 — Ambientes Supabase:** confirmado pelo responsável pelo produto: um projeto `app-teste-production` com schemas `app_dev` (DEV), `app_staging` (STAGING) e `public` (PROD). A decisão de topologia está fechada; permanecem pendentes os controles técnicos de isolamento, seleção de schema e recursos compartilhados.
 - [ ] **DEC-002 — Vercel:** confirmar fluxo Development local, Preview para staging e Production para main, com regras de branch e aprovação.
 - [ ] **DEC-003 — Migrations:** aprovar ferramenta/runner após prova de conceito de seleção segura do schema e ledger.
 - [ ] **DEC-004 — Papéis:** confirmar quais perfis de equipe existirão no MVP e quais ações cada um executa.
