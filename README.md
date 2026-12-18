@@ -90,3 +90,8 @@ A reinicialização completa terá proteção reforçada contra ataques: exige s
 
 
 Quando existir somente uma conta administrativa, haverá um fluxo excepcional com código temporário enviado ao e-mail verificado do proprietário. Esse código será de uso único e não será uma senha; reautenticação, MFA, janela de espera, alertas e backup continuam obrigatórios. A aprovação por duas pessoas permanece preferencial. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+## Prioridade — rastreabilidade de releases e migrations
+
+Cada deploy deverá ser rastreável ao commit Git, à versão do release e à última migration aplicada no schema do ambiente. O controle será registrado em `system_configuration` em cada schema (`app_dev`, `app_staging` e `public`), incluindo data/hora da atualização do código e do banco. Nenhum deploy de produção poderá avançar sem validar a compatibilidade e o estado das migrations. Esta é uma prioridade de fundação; ver `docs/18-versionamento-de-releases-e-migrations.md`.
