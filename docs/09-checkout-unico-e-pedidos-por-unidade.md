@@ -1,0 +1,67 @@
+# 09 — Checkout único e pedidos por unidade
+
+## Objetivo
+Definir como uma compra com itens atendidos por matriz e/ou filiais será apresentada ao cliente como uma única compra, enquanto a operação interna será dividida por unidade responsável.
+
+## Regra de experiência do cliente
+- O cliente monta um único carrinho, informa endereço e escolhe as condições de entrega no mesmo checkout.
+- O sistema consolida produtos, descontos, frete e total.
+- O cliente realiza uma única ação de pagamento pelo valor consolidado.
+- O cliente acompanha a compra em uma única área e recebe uma visão unificada, com detalhamento de pacotes, prazos, unidades e documentos fiscais quando aplicável.
+- Não exigir que o cliente repita checkout ou pagamento por filial.
+
+## Estrutura de pedidos
+### Pedido principal (pedido-pai)
+Representa a compra comercial completa. Consolida cliente, carrinho, valores, endereço, pagamento, aceite, status geral e referências aos pedidos internos.
+
+### Pedidos internos (pedidos-filhos)
+Será criado um pedido-filho para cada unidade que efetivamente atender itens da compra. Cada filho contém os itens e quantidades alocados à unidade, reservas de estoque, separação, expedição, rastreio, status operacional e referência ao estabelecimento responsável.
+
+Exemplo: se uma compra tiver itens expedidos pela matriz e por duas filiais, haverá um pedido principal e três pedidos-filhos. Cada unidade trabalha somente os itens que lhe foram atribuídos.
+
+## Pagamento único e alocação interna
+- Criar uma única transação/intenção de pagamento para o total do pedido principal, conforme suporte do gateway.
+- Pedidos-filhos não criam cobranças independentes.
+- Registrar alocações financeiras internas para relacionar valores de itens, descontos e fretes aos pedidos-filhos.
+- Processar webhooks de forma autenticada e idempotente; refletir o estado da transação principal nos filhos segundo as regras de negócio.
+- Cancelamentos e reembolsos parciais devem apontar para os itens/pedido-filho correspondentes e permanecer vinculados à transação original.
+- A capacidade de estorno parcial depende do gateway escolhido; quando não suportada, a limitação deve ser tratada claramente.
+
+## Estoque, frete e expedição
+- O fulfillment define a unidade que atenderá cada item/quantidade antes da criação dos pedidos-filhos.
+- Reservar estoque por unidade de forma atômica e revalidar antes da confirmação.
+- Cada pedido-filho terá sua própria origem logística, obtida do cadastro central do CRM.
+- Cotações e remessas podem ser diferentes por filho; o pedido principal consolida o total e apresenta os pacotes/prazos ao cliente.
+- Se uma mesma linha de produto for dividida entre unidades, registrar alocação por quantidade, sem perder o vínculo com a linha original do carrinho.
+- O plano de atendimento escolhido, as cotações e os snapshots de origem precisam ser preservados para auditoria.
+
+## Documentos fiscais
+A estrutura deverá suportar documentos fiscais vinculados aos pedidos-filhos e ao estabelecimento responsável pela venda/expedição, permitindo mais de um documento fiscal associado a uma única compra do cliente. A intenção operacional é que cada unidade responsável emita a documentação correspondente aos itens que atende.
+
+A regra fiscal final precisa ser validada com contador e provedor fiscal considerando cadastro real da matriz/filiais, CNPJ e inscrições estaduais, regime tributário, local de saída, natureza da operação e regras aplicáveis. Não presumir que a emissão por unidade é automaticamente obrigatória ou válida em todos os cenários. A aplicação deve permitir configurar o estabelecimento emitente e armazenar as referências fiscais necessárias (chave, número, série, protocolo, status e referência ao XML/documento), com controles de acesso e retenção apropriados.
+
+## Entidades conceituais
+- `ParentOrder` / `CheckoutOrder`: pedido comercial consolidado.
+- `ChildOrder` / `StoreOrder`: pedido operacional por unidade.
+- `OrderItemAllocation`: alocação de item/quantidade para uma unidade.
+- `PaymentTransaction`: transação única vinculada ao pedido principal.
+- `PaymentAllocation`: alocação financeira interna entre pedidos-filhos.
+- `FiscalDocument`: documento fiscal associado ao pedido-filho e estabelecimento emitente.
+- `Shipment` e `FulfillmentPlan`: expedições e plano de atendimento, relacionados aos filhos.
+
+Esses nomes são conceitos de domínio, não autorização para criar tabelas. Antes de qualquer DDL, inspecionar o CRM Supabase existente, preservar estruturas e dados, propor isolamento e obter aprovação.
+
+## Consistência e falhas
+- Criação do pedido principal, filhos, alocações e reservas deve ser transacional ou coordenada por fluxo idempotente com compensações claras.
+- Não marcar pagamento como aprovado com base apenas no retorno do navegador.
+- Evitar pedido-filho órfão ou reserva duplicada em retentativas.
+- Se uma unidade não conseguir atender antes da confirmação, recalcular o plano e atualizar o checkout.
+- Se houver falha após pagamento, manter estado rastreável para reconciliação e recuperação, sem duplicar cobrança.
+- O status do pedido principal deve ser agregado a partir dos filhos, distinguindo processamento parcial, expedição parcial, concluído e problemas.
+
+## Pendências antes de produção
+- Escolher gateway e validar cobrança única, webhooks, conciliação e reembolso parcial.
+- Definir regra de rateio interno de frete, descontos e valores entre pedidos-filhos.
+- Validar emissão fiscal por estabelecimento com contador e provedor fiscal.
+- Definir comunicação ao cliente para remessas e notas fiscais múltiplas.
+- Definir política para cancelamento parcial de itens/unidades.
