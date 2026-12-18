@@ -104,3 +104,18 @@ O fluxo será:
 A unidade expedidora poderá ser escolhida por regra operacional ou pela equipe. A regra exata ainda não foi decidida. Opções a avaliar: matriz como padrão, filial que possui o estoque disponível, unidade selecionada manualmente ou regra combinada. O cálculo deve usar a unidade real que vai despachar o pacote, não necessariamente a matriz.
 
 A arquitetura terá uma porta para consultar unidades/locais de expedição no CRM, por exemplo `FulfillmentLocationProvider`. O adapter fará a leitura do cadastro existente sem acoplar o domínio de frete ao esquema específico do CRM. Antes de qualquer alteração no banco, inspecionar tabelas e relacionamentos existentes e propor reaproveitamento/isolamento, preservando os dados atuais.
+
+
+## Estoque por unidade e seleção da melhor alternativa de entrega
+Cada matriz e filial terá seu próprio saldo de estoque por produto/variante. No cálculo do frete, o sistema consultará as unidades com quantidade disponível e reservável para os itens do carrinho. O endereço de origem de cada cotação será obtido do cadastro central do CRM para a unidade considerada.
+
+Quando o mesmo produto existir em duas ou mais lojas, o sistema deverá comparar as alternativas de expedição e oferecer ao cliente a opção mais vantajosa. Regra inicial proposta: minimizar o custo total de entrega do pedido; usar prazo estimado como critério secundário/desempate e respeitar cobertura, restrições, estoque, capacidade e regras comerciais. A política deverá ser configurável para que futuramente seja possível oferecer, por exemplo, menor preço, entrega mais rápida ou equilíbrio entre preço e prazo.
+
+O motor poderá comparar:
+- Expedir todos os itens de uma única unidade que tenha estoque completo;
+- Expedir itens de unidades diferentes em remessas separadas;
+- Outras combinações elegíveis quando o custo combinado e a operação justificarem.
+
+Não dividir o pedido automaticamente só porque há estoque em unidades diferentes. Comparar o frete total e o prazo por remessa; mostrar claramente ao cliente quando a compra será dividida, quantos pacotes haverá e os prazos estimados. A alternativa escolhida deve ser a melhor entre as opções realmente cotadas e disponíveis, não uma promessa de menor preço absoluto em todo o mercado.
+
+O estoque será reservado por unidade, com controle de concorrência. Na confirmação do pedido, revalidar saldos e cotações no servidor. Se a alternativa escolhida deixar de existir ou mudar de preço/prazo, atualizar o resumo e pedir nova confirmação quando houver diferença material. Registrar no pedido as unidades de origem, itens/quantidades alocados, snapshots de endereços, cotações e custos por remessa.
