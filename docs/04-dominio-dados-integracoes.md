@@ -81,3 +81,19 @@ Conceitos adicionais: `FulfillmentPlan` (plano de atendimento do pedido), `Fulfi
 O caso de uso compara opções elegíveis: uma unidade com todos os itens, combinações de unidades e, quando suportado, serviços de entrega. O critério primário para “mais vantajoso ao cliente” será o menor custo total de entrega para a cesta; prazo estimado será critério secundário/desempate ou poderá compor uma política configurável. A política final deverá considerar também prazo máximo aceitável, disponibilidade real, cobertura, restrições do pacote, custo operacional e se a divisão cria frete adicional. O cliente deve ver o custo e o prazo totais e, quando houver múltiplos pacotes, a informação de que a compra será enviada separadamente.
 
 A alocação e reserva de estoque por unidade devem ser atômicas/consistentes para evitar vender o mesmo saldo duas vezes. Revalidar disponibilidade e cotações no servidor no fechamento. Registrar no pedido o plano escolhido, unidades, itens/quantidades, snapshots dos endereços de origem, cotações, serviços, custos e prazos por remessa. Se o plano deixar de ser válido, recalcular e solicitar confirmação do cliente quando o total ou prazo mudar materialmente.
+
+
+## Pedido principal, pedidos-filhos, pagamento único e documentos fiscais
+Separar a visão comercial do cliente da execução por unidade:
+- `CheckoutOrder` ou `ParentOrder`: registro principal da compra, com cliente, carrinho consolidado, endereço de entrega, valores totais, pagamento central, aceite e status agregado.
+- `StoreOrder` ou `ChildOrder`: pedido operacional associado a uma única unidade/estabelecimento expedidor, contendo apenas os itens e quantidades alocados àquela unidade, reservas, separação, expedição, status e referência fiscal.
+- `OrderItemAllocation`: vínculo entre item comercial e unidade, inclusive quando a quantidade de um mesmo SKU for dividida entre unidades.
+- `PaymentTransaction`: uma transação de pagamento para o total do checkout, vinculada ao pedido principal.
+- `PaymentAllocation`: rateio contábil interno do valor pago entre pedidos-filhos/itens, sem representar novas cobranças no gateway.
+- `FiscalDocument`: documento fiscal relacionado ao pedido-filho e ao estabelecimento emissor, com chave, número, série, protocolo e status quando aplicável. Armazenar somente dados necessários e referências seguras ao XML/documento.
+
+O cliente verá um checkout e fará uma única ação de pagamento pelo valor consolidado. Internamente, serão criados tantos pedidos-filhos quantas forem as unidades que efetivamente atenderem a compra. Cada filho terá seu próprio ciclo operacional e poderá ter expedição e documento fiscal separados. O pedido principal apresentará ao cliente o resumo unificado e o acompanhamento consolidado, com detalhamento por pacote/unidade quando necessário.
+
+O pagamento não deve ser duplicado por pedido-filho. O gateway recebe uma única cobrança/intent para o total, se suportado pelo provedor escolhido. O sistema registra alocações internas por filho e trata eventos/webhooks uma única vez. Cancelamentos, devoluções e reembolsos parciais precisam referenciar o pedido-filho e os itens afetados, mantendo o vínculo com a transação principal; executar reembolso parcial depende da capacidade do gateway e da política comercial.
+
+A emissão de nota fiscal deverá ser associada ao estabelecimento responsável pelos itens/pedido-filho. A aplicação suportará múltiplos documentos fiscais vinculados ao pedido principal. A regra fiscal concreta — inclusive se cada unidade deve emitir documento próprio, dados do emitente e tratamento de venda entre estabelecimentos — deverá ser validada com contador e provedor fiscal conforme CNPJ/inscrições e operação real antes de produção. Não assumir que toda filial é contribuinte/emitente independente sem essa validação.
