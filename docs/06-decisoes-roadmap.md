@@ -129,3 +129,15 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Movimentar apenas quantidades de itens conciliadas com a nota e aceitas na conferência; permitir atendimento parcial, mantendo saldo pendente.
 - Divergências de fornecedor, unidade destinatária, produto, quantidade ou valor bloqueiam a efetivação até resolução autorizada e auditada.
 - Movimentos legítimos fora de compras (ajustes, devoluções e transferências) permanecem em fluxos separados.
+
+### Nova decisão — dashboard e rastreamento first-party por produto
+
+- A listagem de produtos terá as ações Editar produto e Ver dashboard.
+- O dashboard reunirá dados de compras/aquisição, vendas e comportamento do produto na loja virtual.
+- Rastrear visualizações, visitantes/sessões, adições, alterações de quantidade, remoções do carrinho, abandono estimado, checkout e compras concluídas.
+- Distinguir visitantes autenticados e visitantes anônimos por identificadores first-party pseudônimos; não identificar nominalmente visitantes anônimos.
+- Eventos e agregações serão armazenados no banco próprio da plataforma (PostgreSQL/Supabase), sem dependência de analytics externo como fonte principal.
+- Remoção explícita do carrinho, abandono por inatividade e cancelamento de pedido são métricas diferentes.
+- Eventos financeiros e transacionais devem vir de confirmação no servidor; eventos de navegação podem ser recebidos por endpoint próprio validado.
+- Aplicar minimização, transparência, base legal/consentimento quando exigido, retenção, controle de acesso e direitos LGPD.
+- Especificação: docs/11-analytics-proprios-e-rastreamento-de-produtos.
