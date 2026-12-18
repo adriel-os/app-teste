@@ -111,3 +111,11 @@ A compra do cliente será representada por um checkout/pedido principal (pedido-
 O pagamento será iniciado uma única vez no checkout para o total consolidado. O domínio de pagamentos manterá a transação central e suas alocações financeiras aos pedidos-filhos, permitindo conciliação, baixa de recebíveis e eventual cancelamento/reembolso parcial por unidade/item, conforme suporte do gateway. Não criar cobranças duplicadas para cada pedido-filho. A confirmação do pagamento deve atualizar o pedido-pai e propagar estados coerentes aos filhos de forma idempotente.
 
 A emissão fiscal será vinculada ao estabelecimento expedidor/pedido-filho conforme configuração fiscal validada. A estrutura técnica deve suportar documentos fiscais separados por unidade; a obrigatoriedade e os dados do emitente dependem do enquadramento, inscrição e orientação contábil/fiscal aplicáveis. Ver docs/09-checkout-unico-e-pedidos-por-unidade.md.
+
+## Política inicial de seleção automática da unidade
+
+Na primeira versão, a unidade expedidora será selecionada automaticamente pelo motor de fulfillment; o cliente não escolherá matriz ou filial. A experiência será de compra com um único lojista (a empresa), com checkout e pagamento únicos. As unidades são tratadas internamente como locais de estoque, atendimento e expedição, e não como vendedores distintos na interface.
+
+A seleção automática considera estoque reservável, cobertura e restrições logísticas, custo total de entrega e prazo estimado. A política inicial prioriza o menor custo total e usa prazo como critério secundário/desempate. O checkout deve apresentar o resultado consolidado e informar eventuais múltiplas remessas. A escolha manual pelo cliente fica como possibilidade futura, fora do escopo inicial.
+
+A experiência comercial unificada não dispensa a identificação correta do estabelecimento responsável nem a validação das regras fiscais aplicáveis a matriz e filiais.
