@@ -15,6 +15,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/08-produto-checkout-frete-e-transportadoras.md
 - docs/09-checkout-unico-e-pedidos-por-unidade.md
 - docs/10-compras-de-mercadorias-e-desempenho.md
+- docs/11-analytics-proprios-e-rastreamento-de-produtos.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
@@ -46,3 +47,7 @@ A primeira integração prevista para envio/sincronização de pedidos e retorno
 
 ## Controle manual de compras e entrada de mercadorias
 Pedidos de compra são registros internos manuais, sem envio automático ao fornecedor. No fluxo de compras, nota fiscal de compra e entrada de estoque exigem pedido correspondente vinculado e conferido; não há entrada avulsa por esse módulo. Ver docs/10-compras-de-mercadorias-e-desempenho.md.
+
+
+## Analytics próprio por produto
+A listagem de produtos terá ações de edição e dashboard. O dashboard reúne compras, vendas e comportamento na loja virtual; eventos serão registrados no banco próprio, com distinção entre visitantes autenticados e anônimos pseudônimos e cuidados de privacidade. Ver docs/11-analytics-proprios-e-rastreamento-de-produtos.md.
