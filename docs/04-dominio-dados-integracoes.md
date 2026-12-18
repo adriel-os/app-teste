@@ -97,3 +97,24 @@ O cliente verá um checkout e fará uma única ação de pagamento pelo valor co
 O pagamento não deve ser duplicado por pedido-filho. O gateway recebe uma única cobrança/intent para o total, se suportado pelo provedor escolhido. O sistema registra alocações internas por filho e trata eventos/webhooks uma única vez. Cancelamentos, devoluções e reembolsos parciais precisam referenciar o pedido-filho e os itens afetados, mantendo o vínculo com a transação principal; executar reembolso parcial depende da capacidade do gateway e da política comercial.
 
 A emissão de nota fiscal deverá ser associada ao estabelecimento responsável pelos itens/pedido-filho. A aplicação suportará múltiplos documentos fiscais vinculados ao pedido principal. A regra fiscal concreta — inclusive se cada unidade deve emitir documento próprio, dados do emitente e tratamento de venda entre estabelecimentos — deverá ser validada com contador e provedor fiscal conforme CNPJ/inscrições e operação real antes de produção. Não assumir que toda filial é contribuinte/emitente independente sem essa validação.
+
+## Integração fiscal e operacional com Bling (diretriz inicial)
+
+A plataforma deverá utilizar o **Bling como sistema inicial de apoio à integração de pedidos e emissão de documentos fiscais**, por meio de um adapter dedicado. A aplicação enviará ao Bling os dados dos pedidos necessários ao fluxo fiscal/operacional e receberá de volta as informações e referências dos documentos fiscais emitidos pelo Bling, vinculando-as ao pedido principal e, principalmente, ao pedido-filho/unidade e estabelecimento emitente correspondentes.
+
+A integração deve ser desacoplada por uma porta de aplicação, por exemplo `FiscalProvider` e/ou `OrderErpProvider`, com implementação `BlingAdapter` em infrastructure. O domínio não deve importar SDK, cliente HTTP, modelos ou códigos específicos do Bling. A solução deve permitir substituir ou acrescentar outro provedor no futuro sem reescrever as regras centrais do domínio.
+
+Responsabilidades previstas do adapter:
+- Mapear os pedidos internos e seus itens para o formato aceito pelo serviço externo, preservando identificadores internos e referências de correlação.
+- Enviar pedidos ao Bling conforme o fluxo definido, evitando duplicidade em retentativas por meio de idempotência/conciliação.
+- Consultar ou receber atualizações do processamento e da emissão fiscal, conforme os mecanismos efetivamente disponíveis na API/conta contratada.
+- Normalizar o retorno em um modelo interno independente do fornecedor.
+- Registrar identificadores externos, situação de sincronização, tentativas, erros recuperáveis e histórico de eventos.
+- Associar o documento fiscal retornado ao pedido-filho e à unidade/estabelecimento emitente; manter no pedido principal a visão consolidada dos documentos relacionados.
+- Preservar referências seguras ao XML/PDF e metadados fiscais necessários, com controles de acesso e auditoria.
+
+O envio de pedido ao Bling não significa que a nota foi emitida. O estado deve distinguir, no mínimo, pendente de envio, enviado, processamento/aguardando emissão, emitido, rejeitado/cancelado e erro de integração, ajustando os estados finais às respostas reais do provedor. A confirmação de emissão só ocorrerá após retorno verificável do Bling, nunca por inferência a partir do envio.
+
+A integração deverá ser resiliente: processamento assíncrono quando necessário, retentativas controladas, chaves de idempotência/correlação, tratamento de limites e indisponibilidade, logs sem credenciais/dados sensíveis e rotina de reconciliação para localizar pedidos enviados sem retorno ou documentos não vinculados. Credenciais OAuth/tokens e segredos serão mantidos exclusivamente no servidor, com armazenamento seguro, escopo mínimo e rotação.
+
+A escolha do Bling é a diretriz inicial, não uma afirmação de que todos os fluxos, campos, eventos ou requisitos fiscais já foram confirmados. Antes da implementação, validar documentação vigente da API, permissões e plano/conta, homologação, limites, forma de autenticação, operações de pedidos e notas, callbacks/webhooks ou consultas de status, além da configuração fiscal de cada estabelecimento com contador e provedor fiscal.
