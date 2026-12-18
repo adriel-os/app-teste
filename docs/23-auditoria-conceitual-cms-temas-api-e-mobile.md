@@ -403,3 +403,24 @@ Nenhum gate implica autorização para DDL, criação de buckets, alteração de
 - OpenAPI Specification: https://spec.openapis.org/oas/latest.html
 
 **Estado final:** a arquitetura proposta preserva o monólito modular e o projeto Supabase único decidido pelo responsável, mas acrescenta contratos claros para CMS, temas, API e apps. A implementação continua pendente de aprovação, planejamento de dados, PoCs e critérios de segurança.
+
+
+---
+
+## 9. Achados adicionais do repositório GitHub
+
+Na inspeção do repositório:
+- A raiz contém README e documentação; não foram encontrados arquivos da aplicação, manifesto de dependências, diretórios de código ou workflows de CI.
+- A única branch identificada foi `main`, com proteção desativada.
+- O README anterior referenciava incorretamente o projeto Supabase antigo do CRM. Essa informação foi substituída pela topologia aprovada do projeto `app-teste-production`.
+
+### Ações necessárias antes do desenvolvimento
+
+1. Criar a estrutura inicial do monorepo e registrar a stack e versões em ADR.
+2. Proteger `main`; criar branches de integração e regras de PR conforme governança aprovada.
+3. Configurar CI com lint, typecheck, testes, verificações de dependências e análise de migrations.
+4. Definir raiz de build da Vercel para `apps/web` quando o monorepo for criado; confirmar que Preview e Production usam APIs/credenciais próprias e schema fixo.
+5. Configurar o pipeline Expo/EAS separadamente para apps móveis, com perfis por ambiente.
+6. Não considerar o projeto pronto para desenvolvimento funcional antes de concluir a PoC de schema, API e autenticação.
+
+A revisão não alterou branch protection, configurações Vercel, workflows, schemas, credenciais ou recursos Supabase. As ações acima são pendências, não mudanças já realizadas.
