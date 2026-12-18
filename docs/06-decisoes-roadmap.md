@@ -119,3 +119,13 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Manter histórico de custo negociado e custo efetivo documentado, com despesas e regras de rateio auditáveis.
 - Criar indicadores por produto, fornecedor e unidade: custos, quantidades, prazo médio de entrega, atrasos, recebimento no prazo, giro e desempenho de vendas.
 - O CRM deve suportar o processo mesmo antes de qualquer integração de compras com Bling. A API e os recursos de compra/nota de entrada do Bling precisam ser validados separadamente.
+
+### Decisão complementar — compras manuais e entrada condicionada
+
+- O módulo de compras é 100% manual e serve como controle interno; não envia pedido automaticamente ao fornecedor e não exige aprovação automatizada.
+- A equipe registra o pedido, a data de emissão/registro e a previsão de entrega, e atualiza manualmente o acompanhamento.
+- No fluxo de compras, só permitir lançar/conferir nota fiscal de compra e atualizar estoque quando houver pedido de compra interno correspondente e nota vinculada/conferida.
+- Bloquear entrada avulsa de mercadorias pelo módulo de compras.
+- Movimentar apenas quantidades de itens conciliadas com a nota e aceitas na conferência; permitir atendimento parcial, mantendo saldo pendente.
+- Divergências de fornecedor, unidade destinatária, produto, quantidade ou valor bloqueiam a efetivação até resolução autorizada e auditada.
+- Movimentos legítimos fora de compras (ajustes, devoluções e transferências) permanecem em fluxos separados.
