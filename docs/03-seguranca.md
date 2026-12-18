@@ -75,3 +75,6 @@ Definir retenção, controle de acesso, minimização, anonimização/exclusão 
 
 ## Proteção dos dados cadastrais dos clientes
 CPF, nome civil, e-mail, telefone e endereços são dados pessoais. Restringir acesso por finalidade e perfil, mascarar CPF, proteger dados em trânsito e repouso, avaliar criptografia de campo e gerenciar chaves no servidor. Não registrar CPF, códigos de verificação ou tokens em logs, URLs ou analytics. Códigos devem expirar, ser de uso único e ter tentativas/reenvios limitados. Fluxos OAuth/OIDC validam state, nonce, issuer, audience, assinatura e expiração. Dígitos verificadores não comprovam titularidade ou nome oficial; consultas devem usar fonte autorizada. Definir retenção, transparência, base legal e direitos LGPD. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+## Blacklist de nomes no cadastro
+A lista de nomes proibidos será mantida somente por usuários administrativos autorizados, com auditoria de inclusão, alteração, ativação e desativação. Não expor a blacklist em endpoints públicos nem permitir que usuários comuns a consultem. Validar o nome no servidor, normalizar antes da comparação e evitar mensagens de erro que revelem o conteúdo da lista. A blacklist é uma regra de moderação cadastral, não um mecanismo de verificação de identidade.
