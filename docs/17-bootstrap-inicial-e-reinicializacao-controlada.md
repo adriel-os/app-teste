@@ -263,3 +263,19 @@ A reinicialização é uma operação de alto risco e deve ser tratada como aç�
 Qualquer falha ou incerteza em identidade, MFA, aprovação dupla, espera, integridade do backup, auditoria, isolamento de credenciais ou identificação do ambiente deve resultar em **não executar a limpeza**. O sistema deve manter os dados originais intactos e registrar o bloqueio. Não deve existir override por suporte, API, banco de dados ou variável de ambiente sem processo de recuperação separado, controlado e auditado.
 
 Esses controles reduzem substancialmente o risco, mas não constituem garantia absoluta contra comprometimento simultâneo de administradores, infraestrutura, provedor cloud ou credenciais privilegiadas. A segurança depende também da configuração e operação dos provedores, monitoramento e testes de recuperação.
+
+### Exceção controlada quando existe somente uma conta administrativa
+
+O produto deverá oferecer um caminho alternativo quando houver apenas uma conta administrativa ativa e válida, sem exigir a criação fictícia de um segundo usuário. Essa exceção não enviará uma senha permanente por e-mail: enviará um **código temporário, de uso único e vinculado à solicitação específica de reinicialização**.
+
+- O código será enviado exclusivamente ao endereço de e-mail previamente verificado da conta proprietária. Alterar o e-mail de recuperação exige processo separado, reautenticação forte, MFA e período de segurança; não poderá ser feito durante a solicitação de reset.
+- O código será aleatório, de alta entropia, válido por no máximo 10 minutos, aceito uma única vez e vinculado ao identificador da solicitação, modo, ambiente, escopo e backup aprovado. Não poderá ser reutilizado em outra operação.
+- Armazenar somente hash seguro do código no servidor; nunca persistir ou registrar o código em logs, analytics, banco em texto puro ou URLs. Invalidar após uso, expiração, cancelamento ou alteração da solicitação.
+- A digitação do código não substitui a senha da conta, a reautenticação nem o MFA. Todos continuam obrigatórios. O código por e-mail funciona como confirmação adicional de posse da caixa postal cadastrada.
+- Após a validação, manter a janela de espera recomendada de 24 horas, enviar notificação de solicitação e de execução prevista e oferecer cancelamento por canal seguro. A confirmação por e-mail não dispara a limpeza imediatamente.
+- Aplicar limites estritos de emissão e tentativas, cooldown, detecção de abuso e alertas. Respostas externas não devem revelar se um endereço existe ou se o código está correto. Muitas falhas bloqueiam a operação e exigem revisão.
+- Se o e-mail não estiver verificado, o provedor de envio falhar, a conta estiver sob suspeita, o MFA estiver indisponível, houver alteração recente de credenciais ou qualquer verificação não puder ser concluída, bloquear a reinicialização completa.
+- A exceção de conta única deve ser registrada como nível de garantia inferior à aprovação por duas pessoas. Exibir aviso claro ao proprietário e manter a aprovação dupla como caminho preferencial assim que houver segundo aprovador cadastrado.
+- A reabertura preservando dados pode seguir o mesmo desafio por e-mail quando houver uma única conta, mas deve continuar exigindo reautenticação, MFA e auditoria.
+
+O código enviado por e-mail **não é uma senha de administrador** e não deve ser reutilizável. E-mail sozinho não é fator suficiente para autorizar apagamento: se a caixa postal e a conta administrativa forem comprometidas simultaneamente, o atacante poderá tentar satisfazer ambos os fatores. A janela de espera, alertas independentes, MFA resistente a phishing, backup imutável e bloqueio por risco continuam obrigatórios.
