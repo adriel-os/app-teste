@@ -154,21 +154,35 @@ A conclusão deve ser atômica quanto à mudança de estado e idempotente quanto
 
 ## Reinicialização pelo painel administrativo
 
-Disponibilizar uma ação explícita **Configurações administrativas → Plataforma → Reinicializar assistente de configuração**. Ela não deve aparecer para clientes nem para administradores sem permissão de proprietário.
+Disponibilizar em **Configurações administrativas → Plataforma → Reinicializar plataforma** uma escolha explícita entre dois modos:
 
-Controles obrigatórios:
+- **Reabrir bootstrap preservando dados:** mantém clientes, pedidos, pagamentos, estoque, OS, documentos fiscais, usuários e histórico. Reabre somente as etapas de configuração permitidas, sem limpar os dados operacionais.
+- **Reinicialização completa (apagar dados):** cria backup completo do banco antes da limpeza, verifica a integridade e a possibilidade de restauração e, somente depois da confirmação final, executa a limpeza do escopo selecionado. Ao terminar, grava o estado como pending e o acesso ao endereço principal da plataforma apresenta novamente o wizard de bootstrap.
+
+A escolha do modo ocorre a cada solicitação de reinicialização; não é uma configuração permanente que possa causar apagamentos futuros automaticamente.
+
+### Controles obrigatórios para os dois modos
 
 1. Somente papel Owner/PlatformOwner pode iniciar; exigir sessão recente, reautenticação e MFA.
-2. Exibir resumo claro do impacto, ambiente e escopo; exigir confirmação digitando uma frase de segurança e confirmação final separada.
-3. Criar e verificar backup/restauração possível antes de qualquer operação destrutiva.
-4. Registrar solicitação, ator, data/hora, motivo, escopo, resultado e identificador do backup em auditoria imutável.
-5. Entrar em modo de manutenção durante operações que alterem estado global e bloquear execuções concorrentes.
-6. Não apagar dados operacionais silenciosamente. O comportamento padrão da ação deve reabrir o assistente preservando pedidos, clientes, pagamentos, estoque, OS, documentos fiscais e histórico.
-7. Reconfiguração da loja, troca de administrador e recarga de categorias/produtos de demonstração devem ser ações separadas e com escopo explícito.
-8. Uma limpeza total de dados deve ser uma operação distinta, desabilitada por padrão no MVP, com backup testado, confirmação reforçada e política de retenção/legal validada. Nunca executar como efeito implícito de 'reinicializar bootstrap'.
-9. A senha anterior nunca é recuperada nem reapresentada; para trocar credenciais, usar fluxo de redefinição/alteração de senha do Supabase Auth.
+2. Exibir resumo claro do impacto, ambiente, modo e escopo; exigir confirmação digitando uma frase de segurança e confirmação final separada.
+3. Registrar solicitação, ator, data/hora, motivo, modo, escopo, resultado e identificador do backup em auditoria protegida.
+4. Entrar em modo de manutenção e bloquear execuções concorrentes durante a operação.
+5. A senha anterior nunca é recuperada nem reapresentada; para trocar credenciais, usar fluxo de redefinição/alteração de senha do Supabase Auth.
+6. Não iniciar limpeza se o backup falhar, estiver incompleto ou não passar nas verificações. Exibir erro e manter o sistema sem alterações destrutivas.
 
-Se o usuário escolher reabrir apenas o assistente, manter a conta proprietária atual e autenticação ativa; o wizard pode atualizar dados da loja e, se autorizado, cadastrar um novo administrador e revogar o anterior somente após confirmação e teste de acesso do novo usuário. A política exata de substituição do proprietário deve ser configurada sem risco de deixar a plataforma sem administrador.
+### Regras adicionais para reinicialização completa
+
+- O backup deve ser completo para o escopo acordado e armazenado fora do banco/projeto que será apagado, em destino protegido, com criptografia, acesso restrito e retenção definida. Backup no mesmo banco que será limpo não é suficiente.
+- Registrar metadados do backup: data/hora, projeto/ambiente, escopo, versão do esquema, tamanho, checksum/integridade, destino lógico e resultado da verificação. Não expor credenciais nem URLs assinadas em logs.
+- Verificar integridade e, quando tecnicamente viável, realizar teste de restauração em ambiente isolado antes de autorizar o apagamento. A mera existência de um arquivo de backup não comprova que ele é restaurável.
+- Se não houver mecanismo de backup/restauração verificável disponível, bloquear a reinicialização completa e oferecer apenas reabertura preservando dados.
+- A limpeza deve afetar somente o ambiente e o escopo exibidos na confirmação. Excluir/limpar dados operacionais, dados de autenticação e arquivos de storage exige plano explícito; não presumir que apagar tabelas também apaga objetos externos.
+- Preservar o backup fora do ambiente apagado até o fim do prazo de retenção aprovado. A restauração deve ser uma operação administrativa separada, documentada e auditada.
+- Depois de limpar com sucesso, reiniciar o estado persistente do bootstrap para pending, invalidar sessões e credenciais anteriores conforme o escopo, e garantir que uma visita ao domínio/URL principal caia no wizard antes de qualquer rota da loja ou painel.
+- O novo bootstrap cria um novo administrador proprietário e reaplica os seeds versionados uma única vez. Não recriar usuários antigos nem dados reais por inferência.
+- Se a limpeza falhar parcialmente, manter modo de manutenção, registrar o estado de recuperação e impedir acesso normal até restauração ou conclusão segura; nunca anunciar sucesso parcial como reset concluído.
+
+Se o usuário escolher reabrir apenas o assistente, manter a conta proprietária atual e autenticação ativa; o wizard pode atualizar dados da loja e, se autorizado, cadastrar um novo administrador e revogar o anterior somente após confirmação e teste de acesso do novo usuário. A política de substituição do proprietário deve impedir que a plataforma fique sem administrador.
 
 ## Fora do escopo do bootstrap
 
@@ -193,7 +207,7 @@ Se o usuário escolher reabrir apenas o assistente, manter a conta proprietária
 
 ## Decisões pendentes antes da implementação
 
-- Confirmar se a reinicialização desejada deve apenas reabrir o assistente preservando todos os dados (recomendado) ou se também deverá oferecer uma opção separada de limpeza total.
+- Definir provedor/destino de backup externo, política de retenção, método de verificação e procedimento de teste de restauração.
 - Confirmar os campos legais da loja que serão obrigatórios no primeiro acesso, considerando que CNPJ/razão social podem depender da formalização da empresa.
 - Definir se a conta proprietária inicial deverá obrigatoriamente ativar MFA no primeiro login ou antes de operações administrativas críticas.
 - Revisar a taxonomia e os seis produtos demonstrativos antes de executar a carga inicial.
