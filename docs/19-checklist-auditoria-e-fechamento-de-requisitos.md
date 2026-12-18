@@ -62,34 +62,39 @@ Critério de confirmação:
 
 ## 1.2 Estratégia de migrations e banco
 **Prioridade:** P0  
-**Status:** Estratégia corporativa proposta em `docs/20-governanca-corporativa-banco-de-dados-e-migrations.md`; aguardando aprovação e prova de conceito
+**Status:** Plano de implementação e PoC detalhado em `docs/21-plano-implementacao-poc-migrations-item-1-2.md`; aguardando aprovação e execução controlada
 
 Checklist:
-- [ ] Definir ferramenta e versão do runner de migrations.
+- [ ] Aprovar formalmente o plano de implementação/PoC do documento 21.
+- [ ] Definir ferramenta e versões do runner de migrations.
 - [ ] Confirmar como cada ambiente recebe migrations e como o schema-alvo é selecionado.
 - [ ] Definir convenção de nomes, ordenação e imutabilidade dos arquivos SQL.
 - [ ] Definir mecanismo de lock para impedir migrations concorrentes.
 - [ ] Definir ledger de migrations executadas por ambiente/schema.
 - [ ] Definir tratamento de falhas e retomada segura.
 - [ ] Definir política de rollback e estratégia expand-and-contract.
+- [ ] Validar execução em ambiente descartável e, mediante autorização, em DEV/STAGING remoto.
+- [ ] Simular a promoção para PROD sem executar DDL em `public`.
 - [ ] Definir processo de revisão de SQL antes de produção.
 - [ ] Garantir que alterações estruturais não sejam feitas manualmente no painel de produção.
 
 Estratégia:
-1. Aplicar o modelo de governança corporativa proposto no documento 20: segregação de funções, classificação de risco, PRs, revisão técnica/segurança e aprovação de produção.
-2. Fazer prova de conceito com runner que valide projeto e schema por allowlist, lock, ledger por schema e checksum.
-3. Promover o mesmo artefato imutável DEV → STAGING → PROD, sem editar SQL entre ambientes.
-4. Simular reexecução, concorrência, checksum divergente, destino incorreto e falha parcial.
-5. Validar backup/restauração, evidências e reconciliação antes de migrations de negócio.
+1. Seguir as fases, matriz de testes e critérios de aprovação de `docs/21-plano-implementacao-poc-migrations-item-1-2.md`.
+2. Aplicar o modelo de governança corporativa do documento 20: segregação de funções, classificação de risco, PRs, revisão técnica/segurança e aprovação de produção.
+3. Testar primeiro a CLI e seu histórico por schema; não presumir que o histórico padrão atende à topologia compartilhada.
+4. Se necessário, implementar runner complementar com allowlist de projeto/schema, lock, ledger por schema e checksum.
+5. Promover o mesmo artefato imutável DEV → STAGING; validar PROD por simulação até haver autorização específica.
+6. Simular reexecução, concorrência, checksum divergente, destino incorreto e falha parcial.
+7. Validar permissões, evidências, backup/restauração e reconciliação antes de migrations de negócio.
 
 Critério de confirmação:
-- [ ] Runner aprovado e testado conforme documento 20.
+- [ ] Runner/mecanismo aprovado e testado conforme documentos 20 e 21.
 - [ ] Execução repetida não reaplica migration já registrada.
 - [ ] Falha é detectada sem marcar migration como concluída.
 - [ ] Destino incorreto, checksum divergente e concorrência são bloqueados.
 - [ ] Log identifica ambiente, projeto, schema, versão, commit, checksum, aprovadores e resultado.
 - [ ] Procedimento de recuperação testado.
-
+- [ ] Nenhuma migration de negócio foi executada em PROD antes da aprovação formal do item.
 ## 1.3 Rastreabilidade de release e configuração
 **Prioridade:** P0  
 **Status:** Especificado em parte no documento 18; implementação pendente
