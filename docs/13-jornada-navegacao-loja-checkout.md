@@ -175,3 +175,12 @@ Busca direta, produto, adicionar, checkout e confirmação podem reduzir o camin
 - Total, estoque, frete e pagamento são revalidados no servidor.
 - Cliente conclui uma única compra e um único pagamento consolidado, mesmo com remessas por unidade.
 - Área do cliente apresenta pedido e remessas de forma unificada.
+
+
+## Jornada equivalente no App Cliente
+
+O App Cliente será uma aplicação nativa React Native, mantendo a jornada pública sem login e o checkout de visitante aprovado para o MVP. A home usa as mesmas seções CMS publicadas e o mesmo tema Light/Dark da loja; busca, categorias, detalhes, compatibilidade, carrinho, checkout, pedidos, remessas, veículos e assistência usam a API única da plataforma.
+
+A aplicação deve permitir acompanhar os pedidos e ordens de serviço após autenticação/autorização. Notificações push podem sinalizar alterações, mas o status canônico será sempre consultado pela API. Deep links para produto, pedido e OS exigem revalidação de acesso no backend.
+
+O App Equipe/Admin é especificado separadamente e deverá executar todas as ações administrativas aprovadas. Ver docs/24-especificacao-implementacao-mobile-react-native.md.
