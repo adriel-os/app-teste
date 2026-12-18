@@ -92,3 +92,9 @@ As seções serão responsivas por padrão, com layouts predefinidos e campos po
 
 ## Temas e aparência
 O administrador poderá configurar os tokens semânticos de cores da loja separadamente para Light e Dark, com preview, validação de contraste, rascunho, publicação e histórico. Clientes e administradores poderão selecionar Light, Dark ou System como preferência individual. Tema visual da marca e preferência do usuário são configurações distintas. A mesma paleta será consumida pelo Web e pelos apps por meio de tokens compartilhados. Ver documento 23.
+
+
+## Marketing próprio e inteligência comercial
+A plataforma terá módulo administrativo de Marketing para campanhas, links rastreáveis, QR Codes, panfletagem, afiliados, atribuição de pedidos, indicadores de produtos/categorias e relatórios. O analytics first-party distinguirá visitantes anônimos pseudônimos e usuários autenticados, com minimização de eventos e respeito às políticas de privacidade.
+
+Dados brutos serão temporários e consolidados em indicadores diários/mensais. O Admin poderá simular e executar consolidações, reprocessar períodos e expurgar logs vencidos em operação separada, somente após verificação dos agregados. Pedidos, pagamentos, estoque e registros legais nunca serão eliminados por rotinas de analytics. Ver docs/11 e docs/25.
