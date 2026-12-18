@@ -1020,3 +1020,36 @@ O detalhamento estratégico consolidado de todas as frentes pendentes, incluindo
 - [Documento 22 — Plano Mestre de Estratégias para Fechamento das Pendências](22-plano-mestre-estrategias-pendencias-mvp-e-mercado.md)
 
 O documento 22 complementa este checklist; não altera automaticamente os status dos itens. Cada frente só poderá ser marcada como aprovada após decisões, implementação e evidências de aceite. A estratégia não autoriza alterações remotas no Supabase nem execução de migrations.
+
+
+---
+
+# 12. Pendências acrescentadas pela revisão conceitual (docs 23 e 24)
+
+## 12.1 API e canais — P0
+- [ ] Definir OpenAPI versionado, autenticação Web/Mobile, SDK e política de compatibilidade.
+- [ ] Definir matriz de endpoints × papéis × escopos × auditoria.
+- [ ] Provar que cada deployment usa exclusivamente o schema permitido.
+- [ ] Proibir CRUD de tabelas de negócio por clientes Mobile/Web.
+- [ ] Definir matriz de paridade entre Web Admin e App Admin.
+- [ ] Definir ambientes e build profiles dos apps.
+
+## 12.2 CMS / editor visual — P1
+- [ ] Definir tipos de seção, slots globais e tipos de navegação.
+- [ ] Definir modelo de página, revisão, draft, preview, publicação e restauração.
+- [ ] Definir configurações responsivas e preview desktop/tablet/mobile.
+- [ ] Definir permissões e auditoria de publicação.
+- [ ] Testar invalidação de cache e renderização mobile.
+
+## 12.3 Temas e design tokens — P1
+- [ ] Definir tokens semânticos Light/Dark e fonte JSON versionada.
+- [ ] Implementar editor de tema e preview.
+- [ ] Validar contraste e acessibilidade.
+- [ ] Definir preferência Light/Dark/System por usuário/dispositivo.
+- [ ] Validar a mesma paleta no Web e nos dois apps React Native.
+
+## 12.4 Aplicativos React Native — P1
+- [ ] Aprovar especificação de handoff do documento 24.
+- [ ] Definir mapa de telas e matriz de paridade Cliente/Admin.
+- [ ] Definir autenticação, secure storage, push, deep links e operação offline limitada.
+- [ ] Validar Android/iOS, acessibilidade, rede instável e builds por ambiente.
