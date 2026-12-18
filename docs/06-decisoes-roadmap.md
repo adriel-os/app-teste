@@ -38,7 +38,6 @@
 - Identidade visual e conteúdo inicial.
 - Serviços, preços, duração e capacidade.
 - Orçamento e aprovação de reparos.
-- Compra como visitante ou conta obrigatória.
 - Domínio próprio e estratégia de publicação.
 
 ## Roadmap
@@ -241,3 +240,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Manter janela de espera recomendada de 24 horas, notificações independentes, cancelamento, rate limit e bloqueio por suspeita/falha.
 - Esse fluxo é exceção com garantia inferior à aprovação por duas pessoas; aprovação dupla permanece preferencial quando houver segundo administrador de segurança.
 - Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+### Decisão aprovada — checkout como visitante no MVP
+- Permitir que o cliente conclua uma compra sem criar conta ou senha.
+- Login de cliente existente é opcional e serve para recuperar dados/endereço, sem bloquear checkout.
+- Oferecer criação de conta após a compra, também opcional.
+- Coletar no checkout os dados mínimos necessários à operação, entrega e emissão fiscal, com validações definidas no domínio de clientes.
+- Preservar pedido e acesso de acompanhamento por meio seguro (por exemplo, link/token de acompanhamento com expiração e proteção contra enumeração), sem expor dados pessoais.
+- Especificação: docs/13-jornada-navegacao-loja-checkout.md.
