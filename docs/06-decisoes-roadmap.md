@@ -249,3 +249,24 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Coletar no checkout os dados mínimos necessários à operação, entrega e emissão fiscal, com validações definidas no domínio de clientes.
 - Preservar pedido e acesso de acompanhamento por meio seguro (por exemplo, link/token de acompanhamento com expiração e proteção contra enumeração), sem expor dados pessoais.
 - Especificação: docs/13-jornada-navegacao-loja-checkout.md.
+
+### Decisão prioritária — versionamento coordenado de código, releases e migrations
+
+- **Prioridade de fundação (P0):** implementar rastreabilidade e compatibilidade entre cada release do código e o estado do banco de dados antes de habilitar deploys automatizados de produção.
+- Cada deploy deve registrar versão do aplicativo/release, SHA do commit Git, ambiente/schema de destino e última migration aplicada naquele schema.
+- Manter um único projeto Supabase com schemas isolados por ambiente: `app_dev` para Development, `app_staging` para Preview/Staging e `public` para Production. Auth e Storage são recursos compartilhados do projeto; não presumir isolamento entre eles.
+- Criar a tabela `system_configuration` em cada schema, com uma linha identificando o ambiente e, no mínimo: `environment`, `release_version`, `git_commit_sha`, `last_migration_version`, `app_updated_at`, `database_updated_at` e `updated_at`.
+- `app_updated_at` registra quando a versão do código foi efetivamente publicada naquele ambiente; `database_updated_at` registra quando a última migration daquele schema terminou com sucesso. `updated_at` registra a última atualização da linha de configuração.
+- A linha de configuração deve ser atualizada pelo pipeline/runner confiável, nunca pelo navegador ou por usuário comum. Não armazenar segredos nessa tabela.
+- A execução e o histórico de migrations devem ser independentes por schema. O pipeline deverá identificar o destino, comparar migrations versionadas no repositório com o histórico daquele schema, aplicar somente as pendentes e validar o resultado.
+- Não presumir que o histórico padrão do Supabase CLI, isoladamente, controla três schemas-alvo. Antes da implementação, definir e testar um runner compatível com a estratégia de schemas, mantendo registro por `(schema, migration_version)` e evitando reaplicação ou divergência.
+- Toda migration deve ser versionada no Git, imutável após aplicação em qualquer ambiente compartilhado; correções devem ser feitas por nova migration. Cada migration deve ser revisada e testada antes de avançar para staging e produção.
+- O deploy deve seguir a ordem segura: validar commit e migrations → aplicar migrations pendentes no schema de destino → verificar sucesso e atualizar metadados de banco → publicar/ativar código compatível → registrar versão e horário do deploy. Quando a estratégia exigir publicação coordenada, usar janela/etapas que impeçam código novo de operar contra schema incompatível.
+- Adotar Expand and Contract para alterações incompatíveis: expandir schema mantendo compatibilidade, migrar dados, publicar código compatível, validar e só então remover estruturas antigas em migration posterior.
+- Rollback de código não reverte automaticamente o banco. Toda alteração destrutiva exige plano de recuperação/backup, aprovação explícita e procedimento de restauração ou migration compensatória.
+- Bloquear promoção para produção quando migration falhar, quando o estado registrado divergir do histórico real, quando a versão do código não for compatível ou quando a identidade do ambiente/schema não puder ser comprovada.
+- A tabela de configuração é um resumo operacional da versão atual; o histórico completo e imutável das migrations continua sendo mantido separadamente para auditoria.
+
+**Critério de aceite:** em qualquer ambiente, deve ser possível consultar sem ambiguidade a versão/release implantada, o commit Git, a última migration concluída e as datas/horas independentes da atualização do aplicativo e do banco.
+
+Especificação: `docs/18-versionamento-de-releases-e-migrations.md`.
