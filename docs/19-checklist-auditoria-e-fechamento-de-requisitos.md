@@ -62,7 +62,7 @@ Critério de confirmação:
 
 ## 1.2 Estratégia de migrations e banco
 **Prioridade:** P0  
-**Status:** Pendente
+**Status:** Estratégia corporativa proposta em `docs/20-governanca-corporativa-banco-de-dados-e-migrations.md`; aguardando aprovação e prova de conceito
 
 Checklist:
 - [ ] Definir ferramenta e versão do runner de migrations.
@@ -76,16 +76,18 @@ Checklist:
 - [ ] Garantir que alterações estruturais não sejam feitas manualmente no painel de produção.
 
 Estratégia:
-1. Fazer prova de conceito com uma migration descartável em ambiente isolado.
-2. Executar duas vezes para validar idempotência/controle de versão e comportamento esperado.
-3. Simular falha no meio do processo e documentar recuperação.
-4. Validar que o runner não aplica SQL no schema ou projeto errado.
-5. Só então aprovar o padrão e iniciar o schema de negócio.
+1. Aplicar o modelo de governança corporativa proposto no documento 20: segregação de funções, classificação de risco, PRs, revisão técnica/segurança e aprovação de produção.
+2. Fazer prova de conceito com runner que valide projeto e schema por allowlist, lock, ledger por schema e checksum.
+3. Promover o mesmo artefato imutável DEV → STAGING → PROD, sem editar SQL entre ambientes.
+4. Simular reexecução, concorrência, checksum divergente, destino incorreto e falha parcial.
+5. Validar backup/restauração, evidências e reconciliação antes de migrations de negócio.
 
 Critério de confirmação:
+- [ ] Runner aprovado e testado conforme documento 20.
 - [ ] Execução repetida não reaplica migration já registrada.
 - [ ] Falha é detectada sem marcar migration como concluída.
-- [ ] Log identifica ambiente, projeto, schema, versão, commit e resultado.
+- [ ] Destino incorreto, checksum divergente e concorrência são bloqueados.
+- [ ] Log identifica ambiente, projeto, schema, versão, commit, checksum, aprovadores e resultado.
 - [ ] Procedimento de recuperação testado.
 
 ## 1.3 Rastreabilidade de release e configuração
@@ -970,7 +972,7 @@ Os itens abaixo devem ser discutidos em sessões curtas, por bloco. As perguntas
 
 - [x] **DEC-001 — Ambientes Supabase:** confirmado pelo responsável pelo produto: um projeto `app-teste-production` com schemas `app_dev` (DEV), `app_staging` (STAGING) e `public` (PROD). A decisão de topologia está fechada; permanecem pendentes os controles técnicos de isolamento, seleção de schema e recursos compartilhados.
 - [ ] **DEC-002 — Vercel:** confirmar fluxo Development local, Preview para staging e Production para main, com regras de branch e aprovação.
-- [ ] **DEC-003 — Migrations:** aprovar ferramenta/runner após prova de conceito de seleção segura do schema e ledger.
+- [ ] **DEC-003 — Migrations:** aprovar a estratégia corporativa do documento 20 e selecionar/validar o runner após prova de conceito de schema allowlist, ledger, checksum, lock e promoção do mesmo artefato.
 - [ ] **DEC-004 — Papéis:** confirmar quais perfis de equipe existirão no MVP e quais ações cada um executa.
 - [ ] **DEC-005 — Pagamentos:** confirmar meios de pagamento, parcelamento e política de juros.
 - [ ] **DEC-006 — Logística:** confirmar regiões, entrega, retirada e frete grátis.
