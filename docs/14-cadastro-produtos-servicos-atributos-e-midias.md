@@ -131,3 +131,7 @@ A implementação poderá normalizar ou ajustar nomes conforme o modelo existent
 - Definir limites de tamanho, formatos de imagem/PDF/vídeo e estratégia de hospedagem de vídeos.
 - Configurar a matriz inicial de categorias com rastreabilidade obrigatória e o procedimento de exceção para serial ausente/ilegível.
 - Definir campos fiscais específicos por tipo de item com contador/provedor, sem presumir regra única.
+
+
+## Categorias hierárquicas e formulários por herança
+Categorias e subcategorias serão armazenadas em uma única tabela auto-referenciada por `parent_category_id`. A categoria selecionada no wizard determina a composição do formulário: atributos definidos nos ancestrais são herdados e a subcategoria pode acrescentar campos mais específicos. Por exemplo, Motores define características comuns; Motores sem escova acrescenta atributos técnicos próprios. A associação e configuração por categoria ficam em CategoryAttribute; definições tipadas permanecem em AttributeDefinition e valores preenchidos em ProductAttributeValue. Ver docs/16-categorias-hierarquicas-e-atributos-herdados.md.
