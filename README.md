@@ -13,6 +13,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/06-decisoes-roadmap.md
 - docs/07-ux-ui-painel-administrativo.md
 - docs/08-produto-checkout-frete-e-transportadoras.md
+- docs/09-checkout-unico-e-pedidos-por-unidade.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
@@ -35,7 +36,6 @@ O projeto Vercel app-teste foi vinculado ao repositório, mas o primeiro deploy 
 6. Não armazenar dados completos de cartão.
 7. Nunca versionar chaves secretas ou service-role.
 
-- docs/09-checkout-unico-e-pedidos-por-unidade.md
 
 ## Regra comercial e seleção de unidade
 O cliente compra da empresa em um único checkout e pagamento. Na primeira versão, a escolha automática da unidade de estoque/expedição prioriza o menor custo total de entrega, considerando também prazo e restrições. A escolha manual pelo cliente poderá ser avaliada futuramente. Ver docs/09-checkout-unico-e-pedidos-por-unidade.md.
