@@ -78,3 +78,17 @@ A criação de um novo item no painel começará por um wizard no qual o adminis
 
 ## Rastreabilidade individual de unidades serializadas
 Será mantido controle por número de série para cada unidade física nas categorias em que isso for relevante. A decisão inicial contempla baterias completas e motores, com possibilidade de configurar outras categorias. O recebimento registra cada unidade; venda ou utilização em ordem de serviço identifica a unidade exata, preservando origem, localização, movimentações e destino. Exceções para número ausente/ilegível exigem autorização e auditoria. Não será uma exigência indiscriminada para todo produto. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+## Canais digitais: Web e aplicativos nativos
+A plataforma terá quatro superfícies de acesso sobre o mesmo backend: loja Web pública, painel Web administrativo, App Cliente e App Equipe/Admin. Os apps nativos serão desenvolvidos em React Native com Expo, em projetos/builds distintos. O App Cliente permitirá navegar no catálogo, comprar, acompanhar pedidos e acompanhar/agendar serviços e ordens de serviço. O App Equipe/Admin deverá permitir executar todas as ações administrativas aprovadas, com interface adaptada ao celular e as mesmas permissões e trilhas de auditoria do painel Web.
+
+As quatro superfícies reutilizam os mesmos casos de uso e contratos HTTP. Nenhum aplicativo móvel implementará regras independentes de estoque, preço, pagamento, frete, pedido ou assistência. Ver docs/23-auditoria-conceitual-cms-temas-api-e-mobile.md e docs/24-especificacao-implementacao-mobile-react-native.md.
+
+## Home visualmente configurável e navegação global
+O administrador terá um editor visual da home, com seções tipadas (vitrines de produtos, produtos por categoria, banners, campanhas, categorias, marcas, serviços, conteúdo editorial, benefícios, FAQ e outros componentes aprovados). Poderá adicionar, configurar, duplicar, ocultar, excluir e reordenar seções, visualizar desktop/tablet/mobile, salvar rascunho, publicar e restaurar versões. Topo/barra de anúncio, cabeçalho, menus e rodapé terão configurações globais próprias, não serão blocos arbitrários misturados ao corpo da página.
+
+As seções serão responsivas por padrão, com layouts predefinidos e campos por breakpoint, sem permitir HTML/CSS/JavaScript livre. Ver documento 23.
+
+## Temas e aparência
+O administrador poderá configurar os tokens semânticos de cores da loja separadamente para Light e Dark, com preview, validação de contraste, rascunho, publicação e histórico. Clientes e administradores poderão selecionar Light, Dark ou System como preferência individual. Tema visual da marca e preferência do usuário são configurações distintas. A mesma paleta será consumida pelo Web e pelos apps por meio de tokens compartilhados. Ver documento 23.
