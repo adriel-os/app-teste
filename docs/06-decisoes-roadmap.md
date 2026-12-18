@@ -187,3 +187,14 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Número ausente/ilegível será tratado por exceção autorizada e auditada; não inventar serial do fabricante.
 - A regra será configurável por categoria, sem exigir serialização de todo o catálogo.
 - Especificação: docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+### Nova especificação — gestão de estoque, movimentações e rastreabilidade
+- Estoque independente por unidade, produto e variante; distinguir físico, reservado, bloqueado, disponível e em trânsito.
+- Toda alteração será registrada por movimento auditável; não editar saldos diretamente e não permitir saldo negativo no comportamento inicial.
+- Recebimentos por compras exigem pedido interno, nota fiscal vinculada/conferida e recebimento físico aceito; parciais e divergências terão controle próprio.
+- Reservas de checkout serão temporárias, atômicas e idempotentes; liberações e baixas serão ligadas ao pedido principal e pedidos-filhos.
+- Transferências terão expedição, trânsito e conferência no destino; diferenças ficam pendentes e auditadas.
+- Vendas e ordens de serviço registrarão baixas vinculadas ao pedido/OS; consumo em OS identifica peças e unidades serializadas utilizadas.
+- Ajustes, inventários, devoluções, perdas e quarentena terão fluxos separados, motivos e permissões.
+- Especificação: docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
