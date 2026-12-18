@@ -75,3 +75,21 @@ O motor de fulfillment escolherá automaticamente a combinação elegível de un
 A possibilidade de o cliente escolher uma unidade de preferência fica fora do escopo inicial. Poderá ser avaliada futuramente, sem alterar o princípio de checkout e pagamento únicos.
 
 A expressão "mesmo lojista" descreve a experiência comercial unificada e a marca/empresa apresentada ao cliente. O cadastro fiscal e a identificação do estabelecimento responsável em cada operação devem continuar corretos; a interface única não elimina obrigações fiscais ou cadastrais próprias de matriz e filiais. A configuração final deve ser validada com contador e provedor fiscal.
+
+## Integração inicial com Bling para pedidos e documentos fiscais
+
+A diretriz inicial é utilizar o **Bling** como sistema integrado para receber os dados dos pedidos e realizar o fluxo de emissão fiscal. A plataforma deverá enviar ao Bling os pedidos/dados necessários e receber as informações de retorno dos documentos fiscais emitidos, relacionando cada documento ao pedido-filho e ao estabelecimento emitente correspondente. O pedido principal manterá uma visão consolidada dos documentos fiscais associados à compra.
+
+A integração será implementada por adapter, sem acoplamento do domínio ao fornecedor. Contratos internos candidatos: `OrderErpProvider` para operações de pedido e `FiscalProvider` para emissão/consulta de documentos. O adapter específico será `BlingAdapter`, responsável por autenticação, transformação dos dados, comunicação com a API e conversão das respostas para os modelos internos.
+
+Regras obrigatórias:
+- Preservar IDs internos do pedido principal e de cada pedido-filho, além dos identificadores externos retornados pelo Bling.
+- Definir explicitamente quais registros serão enviados (pedido principal, pedidos-filhos ou representação consolidada com separação por estabelecimento) após validar o fluxo suportado pelo Bling e o modelo fiscal aprovado. Não presumir que o ERP tratará automaticamente a divisão por filial.
+- Evitar duplicidade em retentativas, usando idempotência e referências de correlação.
+- Distinguir status de envio/sincronização do status de emissão fiscal. Pedido enviado não é nota emitida.
+- Receber/consultar o resultado da emissão e armazenar status, chave, número, série, protocolo e referências seguras ao XML/PDF quando disponíveis e necessários.
+- Vincular cada documento ao pedido-filho e estabelecimento corretos; agregar a visualização no pedido principal.
+- Tratar rejeições, cancelamentos, falhas de comunicação, retentativas e reconciliação sem marcar emissão como concluída antes da confirmação do provedor.
+- Guardar tokens e credenciais exclusivamente no servidor, com acesso restrito, rotação e logs sem segredos.
+
+Os mecanismos concretos de retorno (webhook/callback, consulta de status ou outro recurso) serão definidos conforme a documentação vigente e os recursos disponíveis na conta Bling. Antes de desenvolver, validar autenticação, permissões, limites, operações de pedidos e notas, homologação e compatibilidade do fluxo com matriz/filiais. A regra fiscal final continua dependendo da validação com contador e provedor fiscal.
