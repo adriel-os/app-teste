@@ -141,3 +141,16 @@ O módulo de aparência permitirá personalizar tokens semânticos do shadcn/ui 
 A preferência individual será Light, Dark ou System e não altera a paleta global da loja. A interface administrativa também poderá alternar sua aparência. A fonte de tokens será compartilhada com os apps React Native, que converterão os mesmos tokens para estilos nativos.
 
 Detalhamento de modelo, segurança, CMS, tokens e publicação: docs/23-auditoria-conceitual-cms-temas-api-e-mobile.md.
+
+
+---
+
+## Módulo Marketing
+
+Adicionar **Marketing** à navegação principal do Admin, com submenus Visão geral, Campanhas, Links e QR Codes, Afiliados e parceiros, Origem e atribuição, Produtos e categorias, Relatórios, Consolidação e retenção e Configurações.
+
+A tela de campanhas permitirá criar uma campanha e vários links rastreáveis, com canal, fonte, mídia, criativo, destino, validade e afiliado opcional. O sistema gerará URLs curtas first-party e QR Codes. Códigos de panfletagem devem permitir separar arte, lote, evento e ponto de distribuição sem rastrear localização precisa do visitante.
+
+A área de Afiliados administrará status, links/códigos, campanhas, regras de comissão versionadas e desempenho. Comissão não é calculada apenas por clique: depende de pedido elegível confirmado e das regras financeiras aprovadas.
+
+A área de consolidação apresentará volume de dados, períodos pendentes, retenção, simulação, execução, reprocessamento e expurgo em ações separadas. Expurgo exige permissão específica, confirmação, auditoria e agregados previamente verificados. Ver documento 25.
