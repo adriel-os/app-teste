@@ -163,3 +163,7 @@ Manter portas/adapters desacoplados para permitir implementação posterior sem 
 
 ## Catálogo configurável, atributos dinâmicos e mídia
 O módulo catalog suportará tipos explícitos de item (peça, produto físico e serviço), categorias e atributos tipados configuráveis por categoria. O formulário administrativo poderá ser renderizado a partir das definições de atributos, mas validação e autorização permanecem no servidor. Campos estruturais como fornecedor, SKU, origem e número de série manterão semântica própria; serialização será por unidade física quando aplicável. Mídias e documentos usarão porta MediaStorage e adapters, com validação de arquivos e controle de acesso. Regras operacionais de serviços permanecem no módulo services. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+## Rastreabilidade de unidades físicas por número de série
+O domínio de estoque deverá suportar entidades de unidade serializada, ligadas ao produto/variante e à unidade de estoque, sem confundir o número de série da unidade com atributos do SKU. O recebimento registra cada unidade serializada; os casos de uso de venda, transferência e consumo em ordem de serviço selecionam e movimentam a unidade exata e preservam histórico e destino. A obrigatoriedade é configurada por categoria (inicialmente baterias completas e motores quando aplicável), não global. Persistência e integridade serão implementadas por portas/adapters e validadas no servidor. Ver docs/04-dominio-dados-integracoes.md e docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
