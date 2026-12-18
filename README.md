@@ -63,3 +63,7 @@ O MVP terá cadastro manual de clientes na própria plataforma. Google e Faceboo
 
 ## Jornada de navegação e checkout
 A loja terá navegação sem login, busca e carrinho persistentes, detalhes de produto com recomendações contextuais, painel lateral ao adicionar ao carrinho e checkout curto. Metas de UX: 6–7 ações para cliente recorrente com dados salvos e 7–8 para primeiro pedido, além do preenchimento dos dados. Compra como visitante aprovada para o MVP, sem conta ou senha obrigatória; criação de conta opcional após a compra. O momento de confirmação de e-mail segue pendente. Ver docs/13-jornada-navegacao-loja-checkout.md.
+
+
+## Cadastro estruturado de produtos, peças e serviços
+O cadastro administrativo começará por um wizard que distingue peça, produto físico e serviço, apresentando formulários próprios e atributos técnicos dinâmicos conforme a categoria (por exemplo, motores e baterias). Produtos e serviços poderão ter galeria de imagens, manuais/PDFs e vídeos, com controle de acesso e publicação. Ver docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
