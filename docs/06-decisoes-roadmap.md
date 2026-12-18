@@ -99,3 +99,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Critério inicial: menor custo total de entrega; prazo estimado como critério secundário, sujeito a política configurável e restrições operacionais.
 - Avaliar envio de uma unidade ou múltiplas remessas; não dividir automaticamente sem comparar custo/prazo e informar o cliente.
 - Reservar estoque por unidade e registrar alocações, remessas e snapshots das cotações/endereço no pedido.
+
+
+### Nova decisão — checkout único e pedidos internos por unidade
+- O cliente realizará uma única compra e uma única ação de pagamento no checkout pelo total consolidado.
+- O sistema criará um pedido principal para a experiência comercial e acompanhamento do cliente.
+- Serão criados pedidos internos filhos separados por unidade que atenderá/expedirá os itens; cada filho terá itens, estoque, separação, expedição e status próprios.
+- O pagamento será centralizado no pedido principal, com alocações internas por pedido-filho; não criar uma cobrança independente para cada filial.
+- A estrutura suportará documentos fiscais separados por estabelecimento/pedido-filho, sujeitos à validação contábil/fiscal da operação e dos cadastros de cada unidade.
+- A visão do cliente continuará unificada, com detalhamento de remessas e documentos fiscais por unidade quando aplicável.
