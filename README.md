@@ -14,6 +14,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/07-ux-ui-painel-administrativo.md
 - docs/08-produto-checkout-frete-e-transportadoras.md
 - docs/09-checkout-unico-e-pedidos-por-unidade.md
+- docs/10-compras-de-mercadorias-e-desempenho.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
