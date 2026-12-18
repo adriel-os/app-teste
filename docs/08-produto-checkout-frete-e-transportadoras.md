@@ -141,3 +141,11 @@ A regra fiscal final precisa ser validada com o contador e com o provedor fiscal
 
 ## Exemplo ilustrativo
 Um cliente compra três itens no mesmo checkout. Dois itens são separados pela matriz e um pela filial. O sistema cria um pedido principal, dois pedidos-filhos, uma única transação de pagamento e, conforme validação fiscal, documentos fiscais emitidos pelos estabelecimentos correspondentes. O cliente acompanha tudo em uma única área, mas a equipe da matriz e da filial executa suas respectivas tarefas.
+
+## Experiência unificada e seleção automática da unidade
+
+Na primeira versão, o cliente compra da empresa como um único lojista e não precisa escolher matriz ou filial. A unidade ou combinação de unidades que atenderá os itens será definida automaticamente pelo sistema, considerando estoque reservável, cobertura e restrições logísticas, custo total de frete e prazo estimado. A regra inicial prioriza o menor custo total de entrega e usa o prazo como critério secundário/desempate.
+
+Se a otimização resultar em mais de uma remessa, o checkout deve informar de forma clara a quantidade de pacotes e os respectivos prazos/custos antes da confirmação. A escolha manual de unidade pelo cliente poderá ser considerada futuramente, mas não faz parte da primeira versão.
+
+A apresentação de um único lojista é uma decisão de experiência comercial; não substitui a identificação fiscal correta do estabelecimento responsável por cada operação.
