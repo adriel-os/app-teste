@@ -175,3 +175,15 @@ O módulo inventory manterá saldos por unidade/produto/variante e um razão imu
 
 ## Bootstrap de primeiro acesso e seeds versionados
 O módulo de configuração da plataforma terá um caso de uso de bootstrap executado apenas quando o estado persistente estiver pending. Ele configura a loja/unidade principal, cria o primeiro usuário proprietário pelo adapter Supabase Auth, aplica seeds versionados de categorias e produtos de demonstração e grava o estado completed. Execução concorrente deve ser serializada e idempotente. Depois da conclusão, a rota pública é bloqueada; reabertura só ocorre por comando administrativo autorizado, com escopo e auditoria. Não executar DDL antes de inspecionar o CRM e obter aprovação. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+## API de aplicação como contrato único
+A aplicação terá uma API HTTP versionada (base proposta: `/api/v1`) como limite entre interfaces e casos de uso. Route Handlers do Next.js podem ser adaptadores HTTP, mas não devem conter regras de negócio. Web pública, painel administrativo e apps React Native consumirão os mesmos casos de uso e DTOs. A especificação OpenAPI será versionada, validada em CI e usada para gerar o SDK TypeScript compartilhado. Nenhum app mobile ou componente de navegador fará CRUD direto nas tabelas de negócio por meio da Data API do Supabase.
+
+O cliente não escolhe o schema. Cada deployment de backend tem destino fixo e allowlisted: DEV → `app_dev`, STAGING → `app_staging`, PROD → `public`. A seleção é exclusivamente server-side; schema enviado em query/body/header é rejeitado. A PoC precisa provar que credenciais operacionais de DEV/STAGING não conseguem ler ou escrever nos outros schemas. Ver docs/21 e docs/23.
+
+## Canais móveis e organização do repositório
+Quando a implementação começar, adotar monorepo com `apps/web`, `apps/mobile-customer`, `apps/mobile-admin` e pacotes compartilhados para OpenAPI/SDK, DTOs e design tokens. React Native não reutiliza componentes DOM; compartilha contratos e tokens, não telas Web. O domínio e seus casos de uso permanecem no backend do monólito modular. O aplicativo Cliente e o aplicativo Equipe/Admin terão navegação e distribuição próprias, mas o mesmo backend, autenticação e política de autorização.
+
+## Conteúdo dinâmico e design tokens
+A home será renderizada a partir de revisões publicadas de páginas e seções tipadas. Cada tipo de seção terá configuração validada/versionada e renderer responsivo Web e Mobile. O tema visual da loja será armazenado como tokens semânticos Light/Dark allowlisted e validado; Web os converte em CSS variables e React Native em estilos nativos. Não aceitar CSS, JavaScript ou HTML arbitrário vindo do banco.
