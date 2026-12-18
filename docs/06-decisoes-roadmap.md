@@ -226,7 +226,7 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 
 
 ### Decisão — proteção reforçada contra ataque ao recurso de reinicialização
-- Reinicialização completa exige solicitante e aprovador distintos em contas independentes; sem segundo aprovador habilitado, a opção fica bloqueada.
+- Reinicialização completa prefere solicitante e aprovador distintos em contas independentes; quando houver apenas um administrador, aplicar o fluxo excepcional de código temporário por e-mail verificado, com MFA, reautenticação e janela de espera, conforme documentado.
 - Exigir MFA resistente a phishing, reautenticação em cada etapa, aprovação vinculada a ambiente/escopo/backup e janela de espera configurável (recomendação inicial de 24 horas) com notificação e cancelamento.
 - Execução destrutiva isolada em worker dedicado, credenciais efêmeras e privilégio mínimo; credenciais do reset não podem apagar o backup externo.
 - Backup criptografado, separado do ambiente alvo, versionado e imutável quando suportado; auditoria append-only fora do banco alvo e alertas independentes.
