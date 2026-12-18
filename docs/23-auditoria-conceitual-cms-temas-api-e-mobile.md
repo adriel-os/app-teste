@@ -424,3 +424,29 @@ Na inspeção do repositório:
 6. Não considerar o projeto pronto para desenvolvimento funcional antes de concluir a PoC de schema, API e autenticação.
 
 A revisão não alterou branch protection, configurações Vercel, workflows, schemas, credenciais ou recursos Supabase. As ações acima são pendências, não mudanças já realizadas.
+
+
+---
+
+## 10. Separação entre requisitos confirmados e decisões técnicas propostas
+
+### Requisitos de produto confirmados nesta revisão
+- A home pode ser personalizada no Admin por editor visual, com seções e conteúdos reordenáveis.
+- Existem diferentes tipos de seção, incluindo vitrines de produtos, banners, topo e navegação/menu.
+- O conteúdo publicado deve ser responsivo em desktop, tablet e celular.
+- O administrador pode configurar as cores semânticas da interface para Light e Dark.
+- O usuário pode alternar entre Light, Dark e preferência do sistema.
+- Haverá aplicativo móvel para clientes e aplicativo móvel para administração/equipe.
+- O App Admin deve permitir realizar todas as ações administrativas aprovadas, não apenas consultar dados.
+- Cliente deve poder navegar por produtos e acompanhar pedidos e ordens de serviço no aplicativo.
+
+### Decisões de implementação que são recomendações e precisam de validação técnica
+- Dois aplicativos/builds Expo separados em monorepo.
+- Expo Router como navegação.
+- OpenAPI como contrato e geração de SDK.
+- CMS com seções tipadas, revisões imutáveis e publicação explícita.
+- Tokens JSON compartilhados entre CSS variables Web e estilos React Native.
+- API própria como única entrada de dados de negócio, sem CRUD direto do mobile/navegador nas tabelas Supabase.
+- Credenciais de banco restritas por schema e prova de isolamento no projeto Supabase compartilhado.
+
+As funcionalidades acima são parte do escopo de produto solicitado. As escolhas técnicas são a recomendação desta auditoria; devem ser confirmadas e comprovadas nas PoCs antes de produção.
