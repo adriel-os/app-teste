@@ -64,3 +64,13 @@ O servidor calcula e valida preço dos itens, descontos, frete e total. O navega
 A origem das cotações será obtida do cadastro principal da loja no CRM, que manterá matriz e filiais. A unidade que efetivamente separa/expede o pedido será a origem logística. O sistema buscará seu endereço e CEP no cadastro, sem exigir que o cliente informe a origem e sem fixar o endereço da loja no código.
 
 A unidade de expedição deverá estar ativa e habilitada para expedir. A política para selecionar a unidade (matriz por padrão, filial mais adequada, disponibilidade de estoque ou escolha operacional) será configurável e ainda precisa ser definida. A cotação e o pedido guardarão snapshot da unidade e endereço de origem usados, para manter o histórico mesmo após alterações cadastrais.
+
+
+## Estoque em matriz e filiais e escolha do melhor frete
+Cada matriz/filial terá estoque independente por produto. Ao consultar o frete ou fechar o pedido, o sistema identificará em quais unidades cada item está realmente disponível e poderá ser expedido.
+
+Se o mesmo produto existir em duas ou mais unidades, o sistema comparará as opções de origem e oferecerá ao cliente a alternativa de entrega mais vantajosa. A regra inicial será priorizar o menor custo total de frete para o carrinho, considerando prazo estimado como critério secundário, sem ignorar cobertura, disponibilidade, dimensões/peso, restrições e viabilidade operacional. A política poderá ser ajustada para equilibrar preço e prazo.
+
+Quando todos os itens puderem sair de uma única unidade, essa opção será comparada com alternativas de atendimento. Se produtos estiverem em unidades diferentes, o sistema poderá avaliar consolidar em uma unidade (quando houver transferência viável) ou dividir em remessas separadas. A divisão só será escolhida se o custo e o prazo combinados forem melhores ou se for necessária por disponibilidade, e deverá ser explicada no checkout. O cliente verá o valor final do frete e o prazo estimado antes de confirmar.
+
+O estoque será reservado por unidade e por item de forma segura no servidor. Se a disponibilidade ou a cotação mudar antes da confirmação, o checkout recalculará e apresentará qualquer diferença ao cliente antes de concluir a compra.
