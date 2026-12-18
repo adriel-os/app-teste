@@ -169,3 +169,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Quando desabilitado, o provedor não pode iniciar autenticação nem aparecer na loja. Desativar impede novos fluxos.
 - Manter arquitetura preparada para adapters, sem obrigar a implementação dos provedores sociais no MVP.
 - Especificação: docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+
+
+### Nova decisão — wizard de cadastro de catálogo, atributos por categoria e mídia
+- A criação de novos itens no painel começará por wizard com escolha explícita: peça, produto físico (objeto) ou serviço.
+- Cada tipo terá formulário, validações e campos próprios; serviço não será tratado como mercadoria de estoque.
+- A categoria selecionada carrega atributos técnicos padrão; administrador autorizado pode adicionar, configurar, reordenar e desassociar atributos sem apagar valores históricos.
+- Campos estruturais como fornecedor, origem, SKU e número de série mantêm modelagem própria; serialização é por unidade física quando aplicável.
+- Produtos e serviços poderão ter galeria de imagens, manuais/PDFs e vídeos/tutoriais, com visibilidade pública ou interna e controles de upload.
+- Especificação: docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
