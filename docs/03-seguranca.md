@@ -66,3 +66,9 @@ Mapear dados, finalidade, base legal, compartilhamento, retenção e direitos do
 - [ ] Logs sem segredos e com acesso restrito.
 - [ ] Privacidade e termos revisados.
 - [ ] Testes de segurança e dependências executados.
+
+## Privacidade e segurança do rastreamento analítico first-party
+
+Eventos analíticos de produtos serão armazenados no banco próprio e limitados às finalidades informadas. Usar visitor_id aleatório e pseudônimo para visitantes não autenticados, sem fingerprinting invasivo; associar a conta somente após autenticação e conforme base legal, transparência e consentimento quando exigido. Não coletar senhas, conteúdo de formulários, dados de pagamento ou dados sensíveis para analytics.
+
+Definir retenção, controle de acesso, minimização, anonimização/exclusão quando cabível e separação entre analytics, auditoria e logs de segurança. Evitar armazenar IP em eventos analíticos; qualquer uso para segurança deve ser separado, restrito e ter retenção própria. Eventos de compra, pagamento e cancelamento devem ser confirmados no servidor a partir dos registros transacionais, não confiados ao navegador. Consultar docs/11-analytics-proprios-e-rastreamento-de-produtos.
