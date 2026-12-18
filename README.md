@@ -87,3 +87,6 @@ No primeiro acesso, um wizard coleta os dados da loja e cria o primeiro administ
 A reinicialização será configurável a cada execução: reabrir o bootstrap preservando dados ou reinicializar completamente. A opção completa exige backup integral armazenado fora do banco/projeto, verificação de integridade e possibilidade de restauração antes de apagar; ao concluir, o estado volta a pending e o endereço principal apresenta o wizard. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
 
 A reinicialização completa terá proteção reforçada contra ataques: exige solicitante e aprovador distintos, MFA resistente a phishing, reautenticação, janela de espera/cancelamento, backup imutável externo e execução isolada com credenciais segregadas. Falha em qualquer verificação bloqueia o apagamento. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+Quando existir somente uma conta administrativa, haverá um fluxo excepcional com código temporário enviado ao e-mail verificado do proprietário. Esse código será de uso único e não será uma senha; reautenticação, MFA, janela de espera, alertas e backup continuam obrigatórios. A aprovação por duas pessoas permanece preferencial. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
