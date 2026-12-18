@@ -171,3 +171,7 @@ O domínio de estoque deverá suportar entidades de unidade serializada, ligadas
 
 ## Módulo de estoque e razão de movimentações
 O módulo inventory manterá saldos por unidade/produto/variante e um razão imutável de movimentos; saldo consultável poderá ser projeção reconciliável com os movimentos confirmados. Reservas, liberações, baixas e transferências devem ser atômicas, idempotentes e validadas no servidor. Compras, pedidos e OS integram-se por casos de uso/portas, sem acoplar domínio a provedores. O modelo suporta unidades serializadas e, opcionalmente, lotes por categoria. Ver docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
+
+
+## Bootstrap de primeiro acesso e seeds versionados
+O módulo de configuração da plataforma terá um caso de uso de bootstrap executado apenas quando o estado persistente estiver pending. Ele configura a loja/unidade principal, cria o primeiro usuário proprietário pelo adapter Supabase Auth, aplica seeds versionados de categorias e produtos de demonstração e grava o estado completed. Execução concorrente deve ser serializada e idempotente. Depois da conclusão, a rota pública é bloqueada; reabertura só ocorre por comando administrativo autorizado, com escopo e auditoria. Não executar DDL antes de inspecionar o CRM e obter aprovação. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
