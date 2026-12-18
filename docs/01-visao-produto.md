@@ -47,3 +47,7 @@ Ao selecionar um produto na vitrine, o cliente acessará uma página de detalhes
 A área administrativa terá um fluxo de compras de mercadorias dentro do próprio CRM. Cada unidade cadastrada poderá emitir pedidos de compra para fornecedores, acompanhar previsão e prazo de entrega, registrar recebimentos parciais ou totais e lançar/conferir a nota fiscal de entrada correspondente. O estoque só será movimentado conforme recebimento físico conferido e política operacional/fiscal configurada, nunca apenas pela emissão do pedido.
 
 O histórico permitirá medir prazo entre emissão do pedido e chegada da mercadoria, acompanhar custos de aquisição, fornecedores e desempenho por produto. O modelo começa com uma unidade, mas deverá suportar múltiplas lojas/unidades. Detalhamento em docs/10-compras-de-mercadorias-e-desempenho.md.
+
+## Regra de controle manual de compras e entrada fiscal
+
+O pedido de compra será um registro de controle interno, preenchido e acompanhado manualmente pela equipe; a plataforma não enviará pedidos automaticamente aos fornecedores nem exigirá um fluxo de aprovação automatizado. No módulo de compras, a entrada da nota fiscal de compra e a atualização do estoque somente poderão ocorrer quando houver um pedido de compra interno correspondente e a nota estiver vinculada e conferida contra ele. Não será permitida entrada avulsa de mercadoria por esse fluxo. Recebimentos parciais e notas que atendam parcialmente o pedido deverão manter o saldo pendente e histórico. Detalhes em docs/10-compras-de-mercadorias-e-desempenho.md.
