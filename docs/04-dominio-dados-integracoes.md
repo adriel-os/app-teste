@@ -118,3 +118,17 @@ O envio de pedido ao Bling não significa que a nota foi emitida. O estado deve 
 A integração deverá ser resiliente: processamento assíncrono quando necessário, retentativas controladas, chaves de idempotência/correlação, tratamento de limites e indisponibilidade, logs sem credenciais/dados sensíveis e rotina de reconciliação para localizar pedidos enviados sem retorno ou documentos não vinculados. Credenciais OAuth/tokens e segredos serão mantidos exclusivamente no servidor, com armazenamento seguro, escopo mínimo e rotação.
 
 A escolha do Bling é a diretriz inicial, não uma afirmação de que todos os fluxos, campos, eventos ou requisitos fiscais já foram confirmados. Antes da implementação, validar documentação vigente da API, permissões e plano/conta, homologação, limites, forma de autenticação, operações de pedidos e notas, callbacks/webhooks ou consultas de status, além da configuração fiscal de cada estabelecimento com contador e provedor fiscal.
+
+## Compras de mercadorias, recebimento e notas de entrada
+
+O módulo de compras será interno ao CRM e voltado à aquisição de mercadorias. Cada unidade compradora poderá criar e emitir seus pedidos a fornecedores, mantendo vínculo entre pedido, recebimentos físicos, documento fiscal de entrada e movimentos de estoque.
+
+Entidades conceituais: PurchaseOrder, PurchaseOrderItem, PurchaseOrderStatusHistory, PurchaseReceipt, PurchaseReceiptItem, SupplierInvoice/IncomingFiscalDocument, SupplierInvoiceItem, PurchaseInvoiceMatch e SupplierDeliveryEvent. Um pedido pode ter vários recebimentos e documentos/itens conciliados conforme o processo aprovado; recebimento parcial deve ser suportado.
+
+A emissão do pedido não gera entrada no estoque. A entrada deve refletir quantidades efetivamente recebidas e aceitas, por unidade, com movimentos idempotentes e auditáveis. A nota de entrada deve ser vinculada ao pedido e ao recebimento, com conferência de fornecedor, destinatário, itens, quantidades, valores e divergências. A política para permitir entrada física antes da nota e os tratamentos fiscais/contábeis serão validados antes de produção.
+
+Guardar separadamente custo negociado, custo fiscal/documentado, descontos, frete/despesas e componentes tributários. O custo final de aquisição e rateios dependem de parametrização validada pelo contador. Não reescrever histórico de custos quando o cadastro do produto for atualizado.
+
+O dashboard por produto/unidade/fornecedor deverá medir quantidade comprada/recebida, custos e sua evolução, lead time até primeiro recebimento e recebimento integral, atrasos, compras no prazo, giro, vendas, receita e margem estimada. Calcular métricas de prazo com datas de emissão, previsão e recebimentos reais; mostrar média, mediana e quantidade de observações, separando pedidos abertos dos concluídos.
+
+O fluxo deverá funcionar no CRM sem depender inicialmente de integração externa de compras. A integração Bling já prevista para pedidos de venda e documentos fiscais de saída não implica suporte confirmado a pedido de compra ou nota fiscal de entrada. Avaliar APIs e permissões específicas antes de automatizar esse fluxo.
