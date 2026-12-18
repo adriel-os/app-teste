@@ -149,3 +149,13 @@ Na primeira versão, o cliente compra da empresa como um único lojista e não p
 Se a otimização resultar em mais de uma remessa, o checkout deve informar de forma clara a quantidade de pacotes e os respectivos prazos/custos antes da confirmação. A escolha manual de unidade pelo cliente poderá ser considerada futuramente, mas não faz parte da primeira versão.
 
 A apresentação de um único lojista é uma decisão de experiência comercial; não substitui a identificação fiscal correta do estabelecimento responsável por cada operação.
+
+## Integração com ERP/fiscal: Bling como primeira opção
+
+A diretriz inicial é integrar a plataforma ao **Bling** por meio de um adapter de infraestrutura. A plataforma enviará ao Bling os dados dos pedidos que precisarem seguir o fluxo externo e receberá as informações de retorno da emissão fiscal realizada pelo Bling. O cliente continuará vendo uma compra consolidada; os documentos retornados serão relacionados aos pedidos-filhos e aos respectivos estabelecimentos emitentes, compondo também a visão do pedido principal.
+
+O contrato interno deve ser independente do Bling (por exemplo, `OrderErpProvider` e `FiscalProvider`), com um `BlingAdapter` responsável por autenticação, mapeamento, comunicação com a API e normalização das respostas. Não colocar chamadas à API do Bling diretamente no checkout, nos componentes React ou no domínio.
+
+O fluxo deverá distinguir envio do pedido e emissão da nota: enviar o pedido não equivale a nota emitida. Registrar identificadores internos/externos, status de sincronização e emissão, tentativas, erros e referências do documento. Confirmar a emissão somente após retorno verificável do Bling. Projetar retentativas e reconciliação idempotentes para não criar pedidos ou documentos duplicados.
+
+A documentação vigente da API, os recursos habilitados na conta, autenticação, limites, operações disponíveis, eventos/callbacks e o fluxo por matriz/filial precisam ser validados antes da implementação. O enquadramento fiscal e o estabelecimento emitente permanecem sujeitos à validação contábil/fiscal.
