@@ -588,3 +588,21 @@ O detalhamento normativo está nos documentos 23 e 24. A ordem recomendada é AP
 - [ ] CMS publica apenas revisões válidas e responsivas.
 - [ ] Tema Light/Dark passa validação de contraste e funciona no RN.
 - [ ] Matriz de paridade prova que todas as ações administrativas aprovadas estão disponíveis no App Admin.
+
+
+---
+
+## 11. Módulo Marketing e analytics eficiente
+
+O documento 25 especifica o módulo de Marketing: campanhas, links rastreáveis, QR Codes, panfletagem, afiliados, atribuição, KPIs e consolidação. A implementação deve começar depois de definir finalidades/privacidade e o contrato da API.
+
+Ordem recomendada:
+1. Aprovar taxonomia de eventos, campanhas, KPIs, atribuição e retenção.
+2. Implementar ingestão enxuta em lote e identificação pseudônima.
+3. Implementar campanhas, redirecionador, QR e códigos offline.
+4. Implementar afiliados e atribuição de pedidos baseada em transações confirmadas.
+5. Implementar agregados diários/mensais e dashboards.
+6. Implementar consolidação manual com simulação, lock, idempotência e reconciliação.
+7. Habilitar expurgo separado somente após verificação e aprovação da política de retenção.
+
+Não implementar coleta excessiva nem exclusão automática no primeiro ciclo. Primeiro medir volume real e provar a consistência dos agregados.
