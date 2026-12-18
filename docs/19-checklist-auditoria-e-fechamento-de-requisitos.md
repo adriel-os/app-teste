@@ -1009,3 +1009,14 @@ O desenvolvimento funcional do MVP só deve começar quando:
 ## Observação importante
 
 Este checklist reduz retrabalho e risco, mas não promete software sem bugs ou sem futuras mudanças. O objetivo é evitar decisões estruturais implícitas, detectar riscos cedo e tornar toda mudança rastreável.
+
+
+---
+
+# 11. Plano mestre de estratégias
+
+O detalhamento estratégico consolidado de todas as frentes pendentes, incluindo a topologia de um único projeto Supabase com os schemas `app_dev`, `app_staging` e `public`, está em:
+
+- [Documento 22 — Plano Mestre de Estratégias para Fechamento das Pendências](22-plano-mestre-estrategias-pendencias-mvp-e-mercado.md)
+
+O documento 22 complementa este checklist; não altera automaticamente os status dos itens. Cada frente só poderá ser marcada como aprovada após decisões, implementação e evidências de aceite. A estratégia não autoriza alterações remotas no Supabase nem execução de migrations.
