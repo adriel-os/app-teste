@@ -70,7 +70,9 @@ Nem toda informação deve ser armazenada como atributo dinâmico:
 - SKU, código de barras, preço, peso, dimensões logísticas, status e saldos de estoque devem manter campos próprios quando participarem de regras e integrações.
 - Tensão, potência, corrente, conectores e outras especificações podem ser atributos tipados, com unidade e validação adequadas.
 
-O sistema deve suportar rastreabilidade individual por número de série quando a categoria ou a política operacional exigir, sem tornar esse campo obrigatório para todos os produtos.
+**Decisão aprovada:** controlar número de série individual por unidade física nas categorias em que a rastreabilidade é relevante, incluindo como exemplos iniciais baterias completas e motores. No recebimento, cada unidade serializada terá seu próprio registro; na venda ou uso em ordem de serviço, o sistema identificará exatamente qual unidade saiu e para onde foi destinada. A exigência será configurável por categoria e poderá ser aplicada a outras categorias quando necessário. Não tornar o número de série obrigatório para todo o catálogo.
+
+Para cada unidade serializada, registrar quando disponível: número de série do fabricante, identificador interno, produto/variante, unidade/estoque, recebimento e documento/pedido de origem, estado operacional, movimentações, vínculo de venda ou ordem de serviço, cliente/destino quando aplicável e informações de garantia. Validar duplicidade conforme fabricante/modelo e política definida; permitir registrar ausência/ilegibilidade do serial somente por exceção autorizada e auditada, sem inventar identificadores do fabricante. A movimentação e baixa da unidade devem ser transacionais e manter histórico.
 
 ## Galeria de imagens, PDFs e vídeos
 
@@ -115,6 +117,7 @@ A implementação poderá normalizar ou ajustar nomes conforme o modelo existent
 - Novo cadastro inicia por wizard e exige escolha explícita entre peça, produto físico e serviço.
 - Categoria selecionada carrega atributos padrão correspondentes e específicos.
 - Administrador autorizado pode adicionar, configurar, reordenar e desassociar atributos sem apagar valores históricos.
+- Categorias configuradas para rastreabilidade exigem registro individual das unidades por número de série, incluindo baterias completas e motores quando aplicável; venda/uso em ordem de serviço identifica a unidade exata e preserva histórico.
 - Campos estruturais (fornecedor, origem, SKU e serialização) mantêm semântica e relações adequadas.
 - Formulário de serviço é próprio e não exibe campos de estoque/logística de mercadoria sem necessidade.
 - Produtos e serviços aceitam galeria de imagens, PDFs e vídeos, com controle de visibilidade e acesso.
@@ -126,5 +129,5 @@ A implementação poderá normalizar ou ajustar nomes conforme o modelo existent
 
 - Definir lista inicial de categorias e atributos obrigatórios por categoria com a equipe técnica.
 - Definir limites de tamanho, formatos de imagem/PDF/vídeo e estratégia de hospedagem de vídeos.
-- Definir se números de série serão exigidos por categoria, tipo de item ou política de estoque/garantia.
+- Configurar a matriz inicial de categorias com rastreabilidade obrigatória e o procedimento de exceção para serial ausente/ilegível.
 - Definir campos fiscais específicos por tipo de item com contador/provedor, sem presumir regra única.
