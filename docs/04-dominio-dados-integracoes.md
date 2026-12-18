@@ -138,3 +138,11 @@ O fluxo deverá funcionar no CRM sem depender inicialmente de integração exter
 O módulo de compras é um controle interno 100% manual: a equipe registra o pedido e atualiza seu acompanhamento, sem envio automático ao fornecedor ou workflow automatizado de aprovação. Para o fluxo de compras, a entrada de nota fiscal e a atualização do estoque exigem obrigatoriamente um pedido de compra interno correspondente e uma nota fiscal de compra vinculada e conferida.
 
 Não permitir entrada avulsa de mercadoria pelo módulo de compras. A quantidade movimentada para estoque deve corresponder às linhas da nota conciliadas com o pedido e aceitas na conferência. Notas/recebimentos parciais podem atender parte do pedido, mantendo o restante pendente. Divergências devem bloquear a efetivação da entrada até resolução autorizada e auditada. Outros tipos legítimos de movimento (ajuste, devolução, transferência) permanecem em fluxos próprios, com motivo e permissões específicos.
+
+## Analytics próprio e eventos de produto
+
+Conceitos analíticos: AnalyticsEvent, AnalyticsSession, ProductAnalyticsDaily, ProductAnalyticsAttribution e referência a preferências/consentimento quando aplicável. Eventos canônicos incluem product_viewed, product_added_to_cart, product_quantity_changed, product_removed_from_cart, cart_abandoned (derivado), checkout_started, checkout_cancelled, purchase_completed, order_item_cancelled e order_item_returned.
+
+Eventos de navegação e carrinho podem ser recebidos por endpoint próprio, validados e persistidos no PostgreSQL. Eventos de compra, pagamento, cancelamento de pedido e estoque devem derivar das operações transacionais confirmadas no servidor. Identificadores de visitante anônimo devem ser first-party, aleatórios e pseudônimos; não usar fingerprinting. Após login, associação histórica depende da política de privacidade e base legal aplicáveis.
+
+O dashboard do produto combina analytics com fontes oficiais de compras, recebimentos, vendas e estoque. Separar eventos, sessões, visitantes únicos, contas autenticadas e unidades de produto. Remoção explícita do carrinho não é abandono nem cancelamento de pedido. Agregar dados para leitura eficiente e documentar fórmulas e janelas de atribuição. Ver docs/11-analytics-proprios-e-rastreamento-de-produtos.
