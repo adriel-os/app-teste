@@ -108,3 +108,9 @@ A separação deve aparecer na navegação, nos limites de código e nas permiss
 
 ## Ações e dashboard na listagem de produtos
 Na tabela/listagem de produtos, cada linha deverá oferecer duas ações distintas: **Editar produto** e **Ver dashboard**. A primeira abre o fluxo de edição conforme permissões; a segunda abre o dashboard analítico já filtrado para o produto/variante selecionado. O dashboard deve organizar indicadores em grupos de compras/aquisição, vendas e comportamento na loja (visualizações, visitantes, adições/remoções do carrinho, abandono estimado, checkout e compras), com filtros de período e unidade e definições claras das métricas. Ver docs/11-analytics-proprios-e-rastreamento-de-produtos.md.
+
+
+## Wizard de cadastro de produtos e serviços
+A ação de criar item no catálogo iniciará um wizard curto e adaptativo: tipo do item, categoria, identificação, características, dados comerciais/operacionais, mídias/documentos e revisão. A seleção entre peça, produto físico e serviço determina o formulário; ao escolher uma categoria, os atributos padrão correspondentes aparecem automaticamente. O administrador autorizado poderá ajustar atributos quando necessário. O wizard deve permitir rascunho, navegação entre etapas sem perda de dados, validações por etapa e resumo antes de publicar. A edição posterior usará seções específicas do tipo, sem reiniciar o wizard.
+
+O formulário deverá oferecer uma galeria ordenável de imagens, anexos PDF (manuais/fichas técnicas) e vídeos tutoriais, com título, descrição, autoria/origem e visibilidade pública ou interna. Somente mídias publicadas e explicitamente públicas serão exibidas na loja. Uploads terão limites, validação de tipo/tamanho e permissões no servidor. Detalhes de domínio e dados em docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
