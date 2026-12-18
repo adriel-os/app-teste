@@ -206,3 +206,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Impedir autorreferência e ciclos indiretos no servidor.
 - Atributos serão associados por CategoryAttribute e herdados de todos os ancestrais; subcategorias poderão acrescentar atributos específicos e ajustar configurações permitidas sem reinterpretar ou apagar valores históricos.
 - Especificação: docs/16-categorias-hierarquicas-e-atributos-herdados.md.
+
+
+### Decisão — bootstrap de primeiro acesso e reinicialização controlada
+- Primeiro acesso executará wizard para dados da loja e criação do primeiro administrador proprietário, com senha gerida exclusivamente pelo Supabase Auth.
+- Bootstrap carregará taxonomia inicial hierárquica e produtos demonstrativos identificados, em rascunho, não vendáveis e sem preço/estoque fictício.
+- Estado completed persistido no banco bloqueia nova execução em acessos e deploys normais; seeds serão versionados e idempotentes.
+- Reabertura será possível somente por ação explícita no painel administrativo, exclusiva do proprietário, com reautenticação, MFA, backup, confirmação reforçada e auditoria.
+- Reabrir o assistente preserva dados operacionais por padrão; limpeza total será ação separada, desabilitada no MVP.
+- Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
