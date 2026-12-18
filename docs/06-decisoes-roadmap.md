@@ -108,3 +108,14 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - O pagamento será centralizado no pedido principal, com alocações internas por pedido-filho; não criar uma cobrança independente para cada filial.
 - A estrutura suportará documentos fiscais separados por estabelecimento/pedido-filho, sujeitos à validação contábil/fiscal da operação e dos cadastros de cada unidade.
 - A visão do cliente continuará unificada, com detalhamento de remessas e documentos fiscais por unidade quando aplicável.
+
+### Nova decisão — compras de mercadorias dentro do CRM
+
+- Criar fluxo interno de pedido de compra de mercadorias para fornecedores, não limitado a serviços ou despesas.
+- Cada unidade/loja cadastrada poderá emitir e acompanhar seus próprios pedidos de compra; a operação começa com uma unidade, mas o modelo será multiunidade.
+- O pedido emitido fica em acompanhamento até recebimento e conferência; deve registrar datas de emissão, previsão, entregas parciais e recebimento integral.
+- A equipe registra/importa e confere a nota fiscal de entrada correspondente ao pedido, conciliando fornecedor, destinatário, produtos, quantidades e custos.
+- Entrada no estoque será vinculada ao recebimento físico conferido e à unidade compradora; emissão do pedido por si só não aumenta estoque.
+- Manter histórico de custo negociado e custo efetivo documentado, com despesas e regras de rateio auditáveis.
+- Criar indicadores por produto, fornecedor e unidade: custos, quantidades, prazo médio de entrega, atrasos, recebimento no prazo, giro e desempenho de vendas.
+- O CRM deve suportar o processo mesmo antes de qualquer integração de compras com Bling. A API e os recursos de compra/nota de entrada do Bling precisam ser validados separadamente.
