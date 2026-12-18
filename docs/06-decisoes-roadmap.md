@@ -232,3 +232,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Backup criptografado, separado do ambiente alvo, versionado e imutável quando suportado; auditoria append-only fora do banco alvo e alertas independentes.
 - Falha ou incerteza em identidade, MFA, aprovação, espera, backup, auditoria ou ambiente bloqueia a limpeza.
 - Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+### Decisão — fluxo excepcional de e-mail quando houver administrador único
+- Se houver apenas uma conta administrativa, permitir confirmação adicional por código temporário enviado ao e-mail previamente verificado do proprietário, em vez de exigir um segundo usuário inexistente.
+- O código não será senha: será de uso único, validade máxima de 10 minutos, vinculado à solicitação/ambiente/escopo/backup, armazenado somente como hash e nunca registrado em logs.
+- Reautenticação e MFA resistente a phishing continuam obrigatórios; código por e-mail não autoriza sozinho a reinicialização.
+- Manter janela de espera recomendada de 24 horas, notificações independentes, cancelamento, rate limit e bloqueio por suspeita/falha.
+- Esse fluxo é exceção com garantia inferior à aprovação por duas pessoas; aprovação dupla permanece preferencial quando houver segundo administrador de segurança.
+- Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
