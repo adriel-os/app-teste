@@ -55,4 +55,4 @@ A listagem de produtos terá ações de edição e dashboard. O dashboard reúne
 
 
 ## Cadastro e identidade dos clientes
-Cadastro direto com confirmação de e-mail por código, login social via Google/Facebook, CPF com validação de titularidade separada dos dígitos verificadores e gestão de endereços residencial e de entrega. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
+Cadastro direto com confirmação de e-mail por código, login social via Google/Facebook, validação local do CPF, nome completo obrigatório com pelo menos duas palavras e blacklist administrativa de nomes proibidos, além de endereços residencial e de entrega. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
