@@ -393,3 +393,9 @@ As fases organizam execução; a decisão de release deve considerar a matriz de
 - Não há chave privilegiada ou secret no bundle.
 
 **Nota para o agente:** se o contrato da API, os papéis ou a regra de negócio estiverem indefinidos, registre a lacuna e proponha ajuste ao documento de domínio. Não crie regra própria no app para contornar ausência de endpoint.
+
+
+## Marketing e analytics nos aplicativos
+O App Cliente pode gerar eventos first-party relevantes usando o SDK compartilhado e a API, respeitando preferências de privacidade, consentimento quando aplicável, lotes e deduplicação. Não coletar eventos de interação contínua nem dados digitados. Links de campanhas e afiliados devem manter atribuição first-party sem expor dados pessoais.
+
+O App Equipe/Admin deverá permitir as ações administrativas de Marketing aprovadas: consultar indicadores, gerir campanhas, links/QR, afiliados e regras conforme permissões, além de simular/executar consolidação e expurgo apenas para papéis explicitamente autorizados. A interface móvel deve apresentar resumo do impacto e confirmação reforçada. Não executar rotinas pesadas localmente; chamar jobs server-side e acompanhar status. Ver docs/25.
