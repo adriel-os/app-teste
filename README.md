@@ -75,3 +75,7 @@ Unidades físicas de categorias relevantes terão controle individual por serial
 
 ## Gestão de estoque e rastreabilidade
 O estoque será controlado por produto/variante e unidade, com razão de movimentos auditável, reservas atômicas para checkout, transferências com estado em trânsito, baixas por venda e ordem de serviço, inventários, ajustes, devoluções e quarentena. Recebimentos por compra exigem pedido interno e nota vinculada/conferida. Baterias e motores poderão ter rastreabilidade individual por número de série. Ver docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
+
+
+## Categorias hierárquicas e atributos herdados
+Categorias e subcategorias serão mantidas em uma única tabela auto-referenciada por `parent_category_id`, com múltiplos níveis, ordenação entre irmãs e proteção contra ciclos. Formulários herdam atributos dos ancestrais e podem acrescentar campos específicos em subcategorias. Ver docs/16-categorias-hierarquicas-e-atributos-herdados.md.
