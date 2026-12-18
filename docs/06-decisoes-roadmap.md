@@ -223,3 +223,12 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Após limpeza completa bem-sucedida, o estado do bootstrap volta a pending e o acesso ao endereço principal da plataforma apresenta novamente o wizard.
 - A operação exige proprietário, reautenticação, MFA, modo de manutenção, confirmação reforçada e auditoria. Backup e limpeza nunca são implícitos.
 - Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
+
+
+### Decisão — proteção reforçada contra ataque ao recurso de reinicialização
+- Reinicialização completa exige solicitante e aprovador distintos em contas independentes; sem segundo aprovador habilitado, a opção fica bloqueada.
+- Exigir MFA resistente a phishing, reautenticação em cada etapa, aprovação vinculada a ambiente/escopo/backup e janela de espera configurável (recomendação inicial de 24 horas) com notificação e cancelamento.
+- Execução destrutiva isolada em worker dedicado, credenciais efêmeras e privilégio mínimo; credenciais do reset não podem apagar o backup externo.
+- Backup criptografado, separado do ambiente alvo, versionado e imutável quando suportado; auditoria append-only fora do banco alvo e alertas independentes.
+- Falha ou incerteza em identidade, MFA, aprovação, espera, backup, auditoria ou ambiente bloqueia a limpeza.
+- Especificação: docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
