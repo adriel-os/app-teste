@@ -79,3 +79,7 @@ O estoque será controlado por produto/variante e unidade, com razão de movimen
 
 ## Categorias hierárquicas e atributos herdados
 Categorias e subcategorias serão mantidas em uma única tabela auto-referenciada por `parent_category_id`, com múltiplos níveis, ordenação entre irmãs e proteção contra ciclos. Formulários herdam atributos dos ancestrais e podem acrescentar campos específicos em subcategorias. Ver docs/16-categorias-hierarquicas-e-atributos-herdados.md.
+
+
+## Bootstrap inicial e reinicialização controlada
+No primeiro acesso, um wizard coleta os dados da loja e cria o primeiro administrador proprietário via Supabase Auth; carrega categorias hierárquicas e produtos demonstrativos não publicados, sem preço ou estoque fictício. Concluído o bootstrap, a rota fica bloqueada e não roda novamente em deploys. Somente o proprietário poderá reabrir o assistente pelo painel, com reautenticação, MFA, backup e confirmação. A reinicialização preserva dados operacionais por padrão; limpeza total é separada e fora do MVP. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
