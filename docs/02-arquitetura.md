@@ -139,3 +139,11 @@ A integração Bling definida anteriormente para pedidos de venda e documentos f
 ## Regra do módulo de compras — operação manual e entrada condicionada
 
 O módulo purchasing é um controle interno manual: registra pedidos de compra, datas e previsões informadas pela equipe, sem integração para envio automático ao fornecedor nem aprovação automatizada. O caso de uso de entrada de mercadoria deve exigir pedido de compra correspondente e documento fiscal de compra vinculado/conferido. Bloquear entrada avulsa pelo módulo purchasing e limitar movimentos às quantidades conciliadas e aceitas. Suportar atendimento parcial, múltiplas notas vinculadas ao mesmo pedido quando aplicável e resolução auditável de divergências. Outros movimentos de estoque continuam em casos de uso próprios.
+
+## Analytics first-party e dashboard de produto
+
+Adicionar capacidade de analytics first-party ao monólito, com ingestão de eventos pela própria aplicação e persistência no PostgreSQL/Supabase. O domínio analítico não será acoplado a fornecedor externo. Uma porta como ProductAnalyticsEventRecorder recebe eventos validados; repositórios consultam eventos e agregados para compor o dashboard de produto. Preferir agregações periódicas/diárias para consultas eficientes, sem substituir as fontes transacionais oficiais de vendas, pagamentos e estoque.
+
+Na listagem de produtos, a interface oferecerá as ações de edição e abertura do dashboard daquele produto. O dashboard consolida compras/aquisição, vendas e eventos de comportamento (visualização, adição, alteração de quantidade, remoção, abandono estimado, checkout e compra), com segmentação permitida entre usuário autenticado e visitante anônimo pseudônimo. O servidor valida e persiste eventos; conversões financeiras derivam de eventos transacionais confirmados.
+
+Não usar fingerprinting invasivo nem enviar dados sensíveis para analytics. Aplicar retenção, minimização, autorização, consentimento/base legal quando aplicável e direitos dos titulares. Definições em docs/11-analytics-proprios-e-rastreamento-de-produtos.
