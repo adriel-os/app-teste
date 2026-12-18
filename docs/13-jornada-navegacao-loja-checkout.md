@@ -81,9 +81,9 @@ Revalidar preço e disponibilidade no servidor; sinalizar alterações antes de 
 O MVP terá cadastro manual. No checkout, oferecer:
 - Entrar, para clientes existentes.
 - Criar cadastro manual, para novos clientes.
-- Definir se compra como visitante será permitida antes do lançamento. Recomendação de UX: permitir checkout como visitante com coleta dos dados necessários e oferecer criação de senha/conta ao final, caso as regras operacionais e fiscais permitam; se a empresa optar por conta obrigatória, manter criação de conta inline sem redirecionar para uma jornada separada.
+- **Decisão aprovada para o MVP: permitir compra como visitante.** Não exigir criação de conta nem senha para concluir o pedido. Oferecer criação de conta opcional após a compra, sem bloquear a confirmação.
 
-Não pedir login para navegar, pesquisar, ver produto ou adicionar ao carrinho. Se a autenticação for necessária, preservar o carrinho e retornar o cliente ao mesmo passo após entrar/criar conta.
+Não pedir login para navegar, pesquisar, ver produto, adicionar ao carrinho ou concluir a compra como visitante. Clientes existentes podem entrar para recuperar dados e endereços, mas o login é opcional. Se entrar durante o checkout, preservar o carrinho e retornar ao mesmo passo.
 
 Dados conforme aplicável: nome completo (obrigatório, mínimo duas palavras e blacklist), CPF com validação local, e-mail, telefone e destinatário. A confirmação de e-mail por código será exigida conforme política de cadastro definida. Não exigir repetição de campos já existentes e verificados.
 
@@ -123,19 +123,17 @@ As quantidades abaixo são metas de UX, não garantias técnicas. Contam cliques
 
 Meta: aproximadamente 6–7 ações após iniciar a busca, podendo cair para 5–6 com endereço e preferência de entrega já selecionados. A quantidade depende do provedor de pagamento e das validações necessárias.
 
-### Primeiro pedido, cliente novo
+### Primeiro pedido, cliente novo (compra como visitante)
 1. Pesquisar/abrir categoria.
 2. Abrir produto.
 3. Adicionar ao carrinho.
 4. Ir para checkout.
-5. Selecionar criar cadastro ou continuar como visitante, se permitido.
-6. Preencher dados pessoais e endereço.
-7. Confirmar e-mail por código, se exigido.
-8. Escolher entrega.
-9. Selecionar pagamento e revisar.
-10. Confirmar pedido/pagamento.
+5. Preencher contato, identificação exigida para a operação e endereço de entrega.
+6. Escolher entrega.
+7. Selecionar pagamento e revisar.
+8. Confirmar pedido/pagamento.
 
-Meta: aproximadamente 8–10 ações de navegação/confirmação, além da digitação e validação do formulário. Reduzir para menos etapas agrupando cadastro, endereço e contato no mesmo formulário, sem retirar validações importantes.
+Meta: aproximadamente 7–8 ações de navegação/confirmação, além da digitação e validação do formulário. Agrupar contato, identificação e endereço em uma etapa clara, sem retirar validações necessárias. A criação de conta será oferecida depois, de forma opcional.
 
 ### Cliente que já sabe o produto
 Busca direta, produto, adicionar, checkout e confirmação podem reduzir o caminho a aproximadamente 5–6 ações com dados salvos.
@@ -160,8 +158,8 @@ Busca direta, produto, adicionar, checkout e confirmação podem reduzir o camin
 - Priorizar relevância e utilidade; limitar a quantidade para não distrair nem atrasar checkout.
 - Medir impressões, cliques e conversões das recomendações por analytics first-party, respeitando LGPD e sem misturar impressão com compra efetiva.
 
-## Decisões ainda necessárias antes de fechar o checkout
-- Compra como visitante será permitida ou será obrigatória a criação de conta? Recomendação: visitante permitido, com criação de conta opcional ao final, sujeito a validação fiscal/operacional.
+## Decisões aprovadas e pendências antes de fechar o checkout
+- **Compra como visitante aprovada para o MVP:** não exigir conta ou senha antes do pagamento; oferecer criação de conta opcional após a compra.
 - Em que momento a confirmação de e-mail será exigida: antes do pagamento, após pedido ou somente para conta? Definir política de risco e operação.
 - Quais métodos de pagamento e formas de entrega/retirada estarão ativos no lançamento.
 - Quais recomendações podem ser automáticas com base em compatibilidade confirmada e quais serão configuradas manualmente.
@@ -173,6 +171,7 @@ Busca direta, produto, adicionar, checkout e confirmação podem reduzir o camin
 - Produto oferece alternativas/complementos relevantes sem afirmações falsas de compatibilidade.
 - Adicionar ao carrinho abre painel lateral com opções de continuar ou finalizar.
 - Checkout não repete dados e mantém estado após login/validação.
+- Compra como visitante pode ser concluída sem criação de conta ou senha; a oferta de conta posterior é opcional.
 - Total, estoque, frete e pagamento são revalidados no servidor.
 - Cliente conclui uma única compra e um único pagamento consolidado, mesmo com remessas por unidade.
 - Área do cliente apresenta pedido e remessas de forma unificada.
