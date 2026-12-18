@@ -167,3 +167,7 @@ O módulo catalog suportará tipos explícitos de item (peça, produto físico e
 
 ## Rastreabilidade de unidades físicas por número de série
 O domínio de estoque deverá suportar entidades de unidade serializada, ligadas ao produto/variante e à unidade de estoque, sem confundir o número de série da unidade com atributos do SKU. O recebimento registra cada unidade serializada; os casos de uso de venda, transferência e consumo em ordem de serviço selecionam e movimentam a unidade exata e preservam histórico e destino. A obrigatoriedade é configurada por categoria (inicialmente baterias completas e motores quando aplicável), não global. Persistência e integridade serão implementadas por portas/adapters e validadas no servidor. Ver docs/04-dominio-dados-integracoes.md e docs/14-cadastro-produtos-servicos-atributos-e-midias.md.
+
+
+## Módulo de estoque e razão de movimentações
+O módulo inventory manterá saldos por unidade/produto/variante e um razão imutável de movimentos; saldo consultável poderá ser projeção reconciliável com os movimentos confirmados. Reservas, liberações, baixas e transferências devem ser atômicas, idempotentes e validadas no servidor. Compras, pedidos e OS integram-se por casos de uso/portas, sem acoplar domínio a provedores. O modelo suporta unidades serializadas e, opcionalmente, lotes por categoria. Ver docs/15-gestao-de-estoque-movimentacoes-e-rastreabilidade.md.
