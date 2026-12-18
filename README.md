@@ -16,6 +16,7 @@ A plataforma reunirá loja virtual de peças e acessórios, catálogo de serviç
 - docs/09-checkout-unico-e-pedidos-por-unidade.md
 - docs/10-compras-de-mercadorias-e-desempenho.md
 - docs/11-analytics-proprios-e-rastreamento-de-produtos.md
+- docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md
 
 ## Stack proposta
 - Next.js, React e TypeScript
@@ -51,3 +52,7 @@ Pedidos de compra são registros internos manuais, sem envio automático ao forn
 
 ## Analytics próprio por produto
 A listagem de produtos terá ações de edição e dashboard. O dashboard reúne compras, vendas e comportamento na loja virtual; eventos serão registrados no banco próprio, com distinção entre visitantes autenticados e anônimos pseudônimos e cuidados de privacidade. Ver docs/11-analytics-proprios-e-rastreamento-de-produtos.md.
+
+
+## Cadastro e identidade dos clientes
+Cadastro direto com confirmação de e-mail por código, login social via Google/Facebook, CPF com validação de titularidade separada dos dígitos verificadores e gestão de endereços residencial e de entrega. Ver docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
