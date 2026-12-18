@@ -141,3 +141,13 @@ Testes de segurança e ponta a ponta, backup/restauração, monitoramento, prote
 - Eventos financeiros e transacionais devem vir de confirmação no servidor; eventos de navegação podem ser recebidos por endpoint próprio validado.
 - Aplicar minimização, transparência, base legal/consentimento quando exigido, retenção, controle de acesso e direitos LGPD.
 - Especificação: docs/11-analytics-proprios-e-rastreamento-de-produtos.
+
+### Nova decisão — cadastro rápido e validação cadastral
+- Cadastro direto e acesso/cadastro via Google e Facebook por adapters desacoplados.
+- Confirmar e-mail por código de uso único, com expiração e limites de tentativas/reenvios.
+- Permitir dados básicos, contatos, CPF, endereço residencial e múltiplos endereços de entrega.
+- Separar validação de dígitos do CPF da confirmação de titularidade e nome civil por fonte autorizada.
+- Não tratar nome digitado como nome fiscal confirmado sem validação confiável; validar exigências fiscais com contador/provedor.
+- Não presumir que login social fornece CPF ou endereço.
+- Proteger dados pessoais, tokens e códigos com mascaramento, controle de acesso, auditoria e cuidados LGPD.
+- Especificação: docs/12-cadastro-clientes-login-social-e-validacao-cadastral.md.
