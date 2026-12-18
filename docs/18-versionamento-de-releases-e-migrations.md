@@ -88,3 +88,8 @@ Regras adicionais:
 - `docs/03-seguranca.md`: segurança, permissões e exposição de schemas.
 - `docs/06-decisoes-roadmap.md`: decisão aprovada e prioridade P0.
 - `README.md`: resumo executivo e link para esta especificação.
+
+
+## Governança corporativa de mudanças
+
+A execução, revisão, classificação de risco, segregação de funções, runner, checksums, ledger, promoção entre ambientes, backup, recuperação e evidências devem seguir também `docs/20-governanca-corporativa-banco-de-dados-e-migrations.md`. O documento 20 complementa esta especificação; não substitui a topologia e os campos de configuração definidos aqui.
