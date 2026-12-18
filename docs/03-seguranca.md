@@ -78,3 +78,7 @@ CPF, nome civil, e-mail, telefone e endereços são dados pessoais. Restringir a
 
 ## Blacklist de nomes no cadastro
 A lista de nomes proibidos será mantida somente por usuários administrativos autorizados, com auditoria de inclusão, alteração, ativação e desativação. Não expor a blacklist em endpoints públicos nem permitir que usuários comuns a consultem. Validar o nome no servidor, normalizar antes da comparação e evitar mensagens de erro que revelem o conteúdo da lista. A blacklist é uma regra de moderação cadastral, não um mecanismo de verificação de identidade.
+
+
+## Segurança do bootstrap e reinicialização da plataforma
+A senha do primeiro administrador será recebida apenas por formulário HTTPS e processada pelo Supabase Auth; não armazenar senha, hash próprio, tokens ou segredos em tabelas de perfil, seeds, logs, analytics, arquivos ou variáveis públicas. A rota de primeiro acesso deve validar no servidor estado persistente pending e impedir concorrência/duplicação. Após completed, bloquear reentrada pública. A reabertura exige papel proprietário, sessão recente, reautenticação, MFA, backup verificado, confirmação reforçada e auditoria. O comportamento padrão preserva pedidos, clientes, pagamentos, estoque, OS e documentos fiscais. Limpeza total é operação separada, desabilitada no MVP. Ver docs/17-bootstrap-inicial-e-reinicializacao-controlada.md.
