@@ -99,3 +99,4 @@ Os quatro canais (loja Web, painel Web, App Cliente e App Equipe/Admin) comparti
 ## Estado de implementação
 
 Os documentos descrevem decisões e requisitos, não comprovam que tabelas, schemas, policies, APIs, apps ou integrações já existam. Não executar alterações remotas no Supabase nem migrations sem autorização específica e evidência de aprovação dos gates aplicáveis.
+\n- [25 — Marketing, campanhas, afiliados, analytics e consolidação](docs/25-marketing-campanhas-afiliados-analytics-e-consolidacao.md)\n
