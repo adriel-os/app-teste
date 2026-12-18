@@ -563,3 +563,28 @@ Cada frente deve manter:
 - aprovação necessária.
 
 **Status inicial deste plano:** todas as frentes permanecem pendentes até que suas evidências e aprovações sejam registradas. A existência deste documento não significa que qualquer item foi implementado ou aprovado.
+
+
+---
+
+## 10. Complemento da auditoria conceitual: CMS, API, temas e mobile
+
+A revisão conceitual acrescentou frentes obrigatórias que devem ser tratadas dentro da sequência principal, não como projetos independentes:
+
+1. **API central:** OpenAPI versionado, SDK gerado e endpoints comuns para Web, App Cliente e App Admin; backend fixa o schema por deployment.
+2. **CMS visual:** home composta por seções tipadas, responsivas e versionadas; topo, header, menus e footer como configuração global; preview, publicação atômica, histórico e restauração.
+3. **Temas:** tokens semânticos configuráveis em Light/Dark, editor administrativo, validação de contraste e preferência individual System/Light/Dark; a paleta deve ser compartilhável com React Native.
+4. **App Cliente:** navegação, compra como visitante, pedidos, remessas, veículos e assistência.
+5. **App Equipe/Admin:** paridade funcional com as ações administrativas aprovadas na Web, com telas móveis adaptadas, mesma API, mesma autorização e auditoria.
+6. **Repositório:** planejar monorepo com apps separados e pacotes compartilhados de API/tokens; não compartilhar UI Web com React Native.
+
+O detalhamento normativo está nos documentos 23 e 24. A ordem recomendada é API/segurança do schema → contratos e modelos CMS/tema → SDK compartilhado → app Cliente e app Admin. O mobile não deve começar integração com banco antes do contrato da API.
+
+### Novos gates de aceite
+
+- [ ] Schema não pode ser selecionado pelo cliente.
+- [ ] Credenciais de DEV/STAGING comprovadamente sem acesso a PROD.
+- [ ] OpenAPI e SDK utilizados por Web e Mobile.
+- [ ] CMS publica apenas revisões válidas e responsivas.
+- [ ] Tema Light/Dark passa validação de contraste e funciona no RN.
+- [ ] Matriz de paridade prova que todas as ações administrativas aprovadas estão disponíveis no App Admin.
