@@ -41,3 +41,9 @@ O cliente deve conseguir explorar produtos, comprar peças avulsas e agendar ass
 
 ## Experiência de compra e logística
 Ao selecionar um produto na vitrine, o cliente acessará uma página de detalhes com imagens, descrição, especificações, compatibilidade confirmada, preço, disponibilidade, opções de pagamento e cálculo de frete. O checkout apresentará o resumo dos itens, frete, descontos aplicáveis e total final antes da confirmação. O cliente poderá consultar opções de entrega/transportadora, prazo e custo conforme CEP/endereço e características do pacote. A plataforma terá módulos próprios para frete, transportadoras, cálculo de preços e pagamentos, desacoplados de provedores específicos.
+
+## Compras de mercadorias e reposição de estoque
+
+A área administrativa terá um fluxo de compras de mercadorias dentro do próprio CRM. Cada unidade cadastrada poderá emitir pedidos de compra para fornecedores, acompanhar previsão e prazo de entrega, registrar recebimentos parciais ou totais e lançar/conferir a nota fiscal de entrada correspondente. O estoque só será movimentado conforme recebimento físico conferido e política operacional/fiscal configurada, nunca apenas pela emissão do pedido.
+
+O histórico permitirá medir prazo entre emissão do pedido e chegada da mercadoria, acompanhar custos de aquisição, fornecedores e desempenho por produto. O modelo começa com uma unidade, mas deverá suportar múltiplas lojas/unidades. Detalhamento em docs/10-compras-de-mercadorias-e-desempenho.md.
